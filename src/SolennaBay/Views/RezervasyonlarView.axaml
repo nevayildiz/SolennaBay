@@ -1,0 +1,107 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SolennaBay.ViewModels"
+             x:Class="SolennaBay.Views.RezervasyonlarView"
+             x:DataType="vm:RezervasyonlarViewModel">
+
+    <DockPanel Margin="32,28">
+
+        <!-- ===== Başlık ===== -->
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,16">
+            <StackPanel Spacing="4">
+                <TextBlock Classes="soluk" Text="{Binding Ozet}" />
+                <TextBlock Classes="baslik" Text="Rezervasyonlar" />
+            </StackPanel>
+            <Button Grid.Column="1" Classes="birincil" Content="+ Yeni Rezervasyon" VerticalAlignment="Bottom"
+                    Command="{Binding YeniRezervasyonCommand}" />
+        </Grid>
+
+        <!-- ===== Arama ve filtre ===== -->
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,12,180,12,Auto" Margin="0,0,0,12">
+            <TextBox Text="{Binding Arama}" Watermark="Rezervasyon no, misafir adı veya oda numarası…">
+                <TextBox.KeyBindings>
+                    <KeyBinding Gesture="Enter" Command="{Binding YukleCommand}" />
+                </TextBox.KeyBindings>
+            </TextBox>
+            <ComboBox Grid.Column="2" ItemsSource="{Binding DurumSecenekleri}" SelectedItem="{Binding SeciliDurum}"
+                      HorizontalAlignment="Stretch" MinHeight="46" VerticalContentAlignment="Center" CornerRadius="10" />
+            <Button Grid.Column="4" Classes="ikincil" Content="Ara" Command="{Binding YukleCommand}" />
+        </Grid>
+
+        <Border DockPanel.Dock="Top" Background="#FBE9E3" CornerRadius="10" Padding="14,10" Margin="0,0,0,8"
+                IsVisible="{Binding HataMesaji, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <TextBlock Text="{Binding HataMesaji}" Foreground="#8C3F21" TextWrapping="Wrap" />
+        </Border>
+        <ProgressBar DockPanel.Dock="Top" IsIndeterminate="True" Height="3" Margin="0,0,0,8"
+                     IsVisible="{Binding Yukleniyor}" />
+
+        <Grid ColumnDefinitions="*,24,420">
+
+            <!-- ===== Liste ===== -->
+            <Border Classes="kart" Padding="8">
+                <DockPanel>
+                    <Grid DockPanel.Dock="Top" ColumnDefinitions="80,*,110" Margin="12,6,12,8">
+                        <TextBlock Classes="soluk" FontSize="12" Text="Oda" />
+                        <TextBlock Grid.Column="1" Classes="soluk" FontSize="12" Text="Misafir ve tarihler" />
+                        <TextBlock Grid.Column="2" Classes="soluk" FontSize="12" Text="Durum / Tutar" />
+                    </Grid>
+                    <TextBlock DockPanel.Dock="Top" Classes="soluk" Margin="12" IsVisible="{Binding SonucYok}"
+                               Text="Aramaya uygun rezervasyon bulunamadı." />
+                    <ScrollViewer>
+                        <ItemsControl ItemsSource="{Binding Satirlar}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:RezervasyonSatiri">
+                                    <Button Classes="satir" Classes.secili="{Binding Secili}" Command="{Binding SecCommand}">
+                                        <Grid ColumnDefinitions="80,*,110">
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding OdaNo}" FontSize="16" FontWeight="Bold" />
+                                                <TextBlock Text="{Binding OdaTipi}" FontSize="10" Foreground="#6E625A"
+                                                           TextTrimming="CharacterEllipsis" MaxWidth="72" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <TextBlock Text="{Binding Misafir}" FontWeight="SemiBold" />
+                                                    <Border Classes="rozet bekliyor" Padding="6,1" IsVisible="{Binding Vip}">
+                                                        <TextBlock Text="VIP" FontSize="10" />
+                                                    </Border>
+                                                </StackPanel>
+                                                <TextBlock FontSize="12" Foreground="#6E625A">
+                                                    <Run Text="{Binding Tarihler}" />
+                                                    <Run Text=" · " />
+                                                    <Run Text="{Binding Gece}" />
+                                                    <Run Text=" · " />
+                                                    <Run Text="{Binding RezervasyonNo}" />
+                                                </TextBlock>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2" Spacing="4" VerticalAlignment="Center">
+                                                <Border Classes="rdurum" Classes.konakliyor="{Binding Konakliyor}"
+                                                        Classes.onayli="{Binding Onayli}" Classes.opsiyonlu="{Binding Opsiyonlu}"
+                                                        Classes.tamamlandi="{Binding Tamamlandi}" Classes.iptal="{Binding Iptal}">
+                                                    <TextBlock Text="{Binding DurumAdi}" />
+                                                </Border>
+                                                <TextBlock Text="{Binding Tutar}" FontSize="12" Foreground="#6E625A" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <!-- ===== Folyo (seçili rezervasyon) ===== -->
+            <Panel Grid.Column="2">
+                <Border Classes="kart" VerticalAlignment="Top"
+                        IsVisible="{Binding Folyo, Converter={x:Static ObjectConverters.IsNull}}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Classes="altbaslik" Text="Rezervasyon detayı" />
+                        <TextBlock Classes="soluk" TextWrapping="Wrap" FontSize="14"
+                                   Text="Soldaki listeden bir rezervasyon seçin. Hesap dökümü, ödemeler ve işlemler burada görünür." />
+                    </StackPanel>
+                </Border>
+                <ContentControl Content="{Binding Folyo}" />
+            </Panel>
+        </Grid>
+    </DockPanel>
+</UserControl>

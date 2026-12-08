@@ -1,0 +1,15 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SolennaBay.ViewModels"
+             x:Class="SolennaBay.Views.YapimAsamasindaView"
+             x:DataType="vm:YapimAsamasindaViewModel">
+    <StackPanel Margin="32,28" Spacing="12">
+        <TextBlock Classes="baslik" Text="{Binding Baslik}" />
+        <Border Classes="kart" HorizontalAlignment="Left" MaxWidth="560">
+            <StackPanel Spacing="6">
+                <TextBlock Classes="altbaslik" Text="Bu ekran sıradaki adımlarda kodlanacak" />
+                <TextBlock Classes="soluk" FontSize="14" TextWrapping="Wrap" Text="{Binding Aciklama}" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,145 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SolennaBay.ViewModels"
+             xmlns:sys="using:System"
+             x:Class="SolennaBay.Views.MisafirOdalarView"
+             x:DataType="vm:MisafirOdalarViewModel">
+
+    <ScrollViewer>
+        <StackPanel Margin="40,24,40,40" Spacing="20">
+
+            <!-- ===== Başlık + adımlar ===== -->
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="4">
+                    <TextBlock Classes="baslik" Text="Uygun Odalar" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Classes="soluk" FontSize="14" Text="{Binding AramaOzeti}" VerticalAlignment="Center" />
+                        <Button Classes="ikincil" Content="Değiştir" MinHeight="30" Padding="12,0" FontSize="12"
+                                Command="{Binding AramayiDegistirCommand}" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <Border Classes="adim aktif"><TextBlock Text="1 · Oda Seçimi" FontSize="13" FontWeight="SemiBold" /></Border>
+                    <Border Classes="adim"><TextBlock Text="2 · Bilgiler" FontSize="13" /></Border>
+                    <Border Classes="adim"><TextBlock Text="3 · Ödeme" FontSize="13" /></Border>
+                    <Border Classes="adim"><TextBlock Text="4 · Onay" FontSize="13" /></Border>
+                </StackPanel>
+            </Grid>
+
+            <ProgressBar IsIndeterminate="True" Height="3" IsVisible="{Binding Yukleniyor}" />
+            <Border Background="#FBE9E3" CornerRadius="10" Padding="14,10"
+                    IsVisible="{Binding HataMesaji, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock Text="{Binding HataMesaji}" Foreground="#8C3F21" TextWrapping="Wrap" />
+            </Border>
+
+            <Grid ColumnDefinitions="260,24,*">
+
+                <!-- ===== Filtreler ===== -->
+                <StackPanel Spacing="16" VerticalAlignment="Top">
+                    <Border Classes="kart">
+                        <StackPanel Spacing="12">
+                            <TextBlock Classes="altbaslik" Text="Filtrele" />
+                            <CheckBox Content="Deniz manzarası" IsChecked="{Binding SadeceDeniz}" />
+                            <CheckBox Content="Balkonlu" IsChecked="{Binding SadeceBalkonlu}" />
+                            <CheckBox Content="Kahvaltı dahil" IsChecked="{Binding SadeceKahvaltili}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#F8EAE1" CornerRadius="14" Padding="16"
+                            IsVisible="{Binding Oneri, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                        <StackPanel Spacing="6">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <PathIcon Width="14" Height="14" Foreground="#A94F2C"
+                                          Data="F1 M12,2L14.5,9.5L22,12L14.5,14.5L12,22L9.5,14.5L2,12L9.5,9.5Z" />
+                                <TextBlock Text="Sole'nin önerisi" FontWeight="Bold" FontSize="13" Foreground="#8C3F21" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding Oneri}" TextWrapping="Wrap" FontSize="13" LineHeight="19" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="kart">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Esnek iptal" FontWeight="SemiBold" FontSize="13" />
+                            <TextBlock Classes="soluk" TextWrapping="Wrap"
+                                       Text="Girişinize 2 gün kalana kadar Rezervasyonlarım sayfasından ücretsiz iptal edebilirsiniz." />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- ===== Sonuçlar ===== -->
+                <StackPanel Grid.Column="2" Spacing="16">
+                    <Border Classes="kart" IsVisible="{Binding SonucYok}">
+                        <StackPanel Spacing="6">
+                            <TextBlock Classes="altbaslik" Text="Uygun oda bulunamadı" />
+                            <TextBlock Classes="soluk" FontSize="14" TextWrapping="Wrap"
+                                       Text="Bu tarihlerde aradığınız özelliklerde boş oda yok. Filtreleri kaldırmayı veya farklı tarihleri denemeyi önerebiliriz." />
+                        </StackPanel>
+                    </Border>
+
+                    <ItemsControl ItemsSource="{Binding Odalar}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:MisafirOdaKarti">
+                                <Border Classes="kart" Padding="0" Margin="0,0,0,16" ClipToBounds="True">
+                                    <Grid ColumnDefinitions="230,*,Auto">
+                                        <Border Background="{Binding GorselRengi}" MinHeight="170" Padding="14">
+                                            <Panel>
+                                                <Viewbox Width="130" Height="86" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                                                         Opacity="0.55">
+                                                    <Canvas Width="120" Height="80">
+                                                        <Rectangle Canvas.Left="20" Canvas.Top="4" Width="80" Height="34" RadiusX="4" RadiusY="4"
+                                                                   Stroke="White" StrokeThickness="3" />
+                                                        <Path Stroke="White" StrokeThickness="3" Data="M60,4 V38 M20,21 H100" />
+                                                        <Rectangle Canvas.Left="10" Canvas.Top="50" Width="100" Height="22" RadiusX="6" RadiusY="6"
+                                                                   Fill="White" />
+                                                        <Rectangle Canvas.Left="16" Canvas.Top="44" Width="28" Height="10" RadiusX="4" RadiusY="4"
+                                                                   Fill="White" />
+                                                    </Canvas>
+                                                </Viewbox>
+                                                <Border Classes="rozet" VerticalAlignment="Top" Background="White"
+                                                        IsVisible="{Binding AzKaldi}">
+                                                    <TextBlock Text="{Binding KalanMetni}" Foreground="#8C3F21" />
+                                                </Border>
+                                            </Panel>
+                                        </Border>
+
+                                        <StackPanel Grid.Column="1" Margin="22,18" Spacing="8">
+                                            <TextBlock Text="{Binding Ad}" FontSize="19" FontWeight="Bold" />
+                                            <TextBlock Classes="soluk" Text="{Binding Bilgi}" />
+                                            <ItemsControl ItemsSource="{Binding Ozellikler}">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <WrapPanel />
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="sys:String">
+                                                        <Border Background="#F1E8DC" CornerRadius="12" Padding="10,4" Margin="0,0,6,6">
+                                                            <TextBlock Text="{Binding}" FontSize="12" Foreground="#5A4B42" />
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                            <TextBlock Text="✓ Girişe 2 gün kalana kadar ücretsiz iptal" FontSize="12"
+                                                       FontWeight="SemiBold" Foreground="#55612F" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="2" Margin="0,18,22,18" HorizontalAlignment="Right"
+                                                    VerticalAlignment="Center" Spacing="4">
+                                            <TextBlock Text="{Binding ToplamMetni}" FontSize="24" FontWeight="Bold"
+                                                       HorizontalAlignment="Right" />
+                                            <TextBlock Classes="soluk" Text="{Binding GecelikMetni}" HorizontalAlignment="Right" />
+                                            <TextBlock Text="KDV hariç" FontSize="11" Foreground="#6E625A" HorizontalAlignment="Right" />
+                                            <TextBlock Text="{Binding KalanMetni}" FontSize="12" Foreground="#55612F"
+                                                       HorizontalAlignment="Right" Margin="0,4,0,8" />
+                                            <Button Classes="birincil" Content="Bu Odayı Seç" Command="{Binding SecCommand}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

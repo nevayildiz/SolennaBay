@@ -1,0 +1,167 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SolennaBay.ViewModels"
+             x:Class="SolennaBay.Views.MisafirRezervasyonView"
+             x:DataType="vm:MisafirRezervasyonViewModel">
+
+    <ScrollViewer>
+        <StackPanel Margin="40,24,40,40" Spacing="20" MaxWidth="1100">
+
+            <!-- ===== Başlık + adımlar ===== -->
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="4">
+                    <TextBlock Classes="baslik" Text="Rezervasyonunuzu tamamlayın" />
+                    <TextBlock Classes="soluk" FontSize="14" Text="{Binding OdaTipiAdi}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <Border Classes="adim tamam"><TextBlock Text="1 · Oda Seçimi" FontSize="13" FontWeight="SemiBold" /></Border>
+                    <Border Classes="adim" Classes.aktif="{Binding Adim2}" Classes.tamam="{Binding Adim2Tamam}">
+                        <TextBlock Text="2 · Bilgiler" FontSize="13" FontWeight="SemiBold" />
+                    </Border>
+                    <Border Classes="adim" Classes.aktif="{Binding Adim3}" Classes.tamam="{Binding Adim3Tamam}">
+                        <TextBlock Text="3 · Ödeme" FontSize="13" FontWeight="SemiBold" />
+                    </Border>
+                    <Border Classes="adim" Classes.aktif="{Binding Adim4}">
+                        <TextBlock Text="4 · Onay" FontSize="13" FontWeight="SemiBold" />
+                    </Border>
+                </StackPanel>
+            </Grid>
+
+            <Border Background="#FBE9E3" CornerRadius="10" Padding="14,10"
+                    IsVisible="{Binding HataMesaji, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock Text="{Binding HataMesaji}" Foreground="#8C3F21" TextWrapping="Wrap" />
+            </Border>
+            <ProgressBar IsIndeterminate="True" Height="3" IsVisible="{Binding Mesgul}" />
+
+            <Grid ColumnDefinitions="*,24,340" IsVisible="{Binding !Adim4}">
+
+                <!-- ===== Sol: adım içeriği ===== -->
+                <StackPanel Spacing="16">
+
+                    <!-- 2. Bilgiler -->
+                    <Border Classes="kart" Padding="24" IsVisible="{Binding Adim2}">
+                        <StackPanel Spacing="16">
+                            <TextBlock Classes="altbaslik" Text="Misafir bilgileri" />
+                            <Border Background="{DynamicResource Krem}" CornerRadius="12" Padding="16">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="{Binding MisafirAdi}" FontWeight="SemiBold" FontSize="15" />
+                                    <TextBlock Classes="soluk" Text="{Binding MisafirIletisim}" />
+                                    <TextBlock Classes="soluk" FontSize="12" Margin="0,6,0,0"
+                                               Text="Rezervasyon bu hesap adına yapılacak. Onay bilgileri e-posta adresinize de gönderilir." />
+                                </StackPanel>
+                            </Border>
+                            <StackPanel>
+                                <TextBlock Classes="etiket" Text="ÖZEL İSTEK (İSTEĞE BAĞLI)" />
+                                <TextBox Text="{Binding OzelIstek}" AcceptsReturn="True" TextWrapping="Wrap" Height="90"
+                                         VerticalContentAlignment="Top" Padding="14,10"
+                                         Watermark="ör. Balayı, yüksek kat, bebek yatağı, geç varış saati…" />
+                            </StackPanel>
+                            <CheckBox IsChecked="{Binding KosullarOnay}">
+                                <TextBlock TextWrapping="Wrap" FontSize="13"
+                                           Text="Rezervasyon koşullarını okudum: giriş 14:00, çıkış 12:00; girişe 2 gün kalana kadar ücretsiz iptal. Oda fiyatlarına %10 KDV çıkışta eklenir." />
+                            </CheckBox>
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Button Classes="ikincil" Content="‹ Odalara dön" Command="{Binding GeriCommand}" />
+                                <Button Classes="birincil" Content="Devam: Ödeme" Command="{Binding BilgilerDevamCommand}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- 3. Ödeme -->
+                    <Border Classes="kart" Padding="24" IsVisible="{Binding Adim3}">
+                        <StackPanel Spacing="16">
+                            <TextBlock Classes="altbaslik" Text="Ödeme" />
+                            <StackPanel Spacing="8">
+                                <RadioButton GroupName="odeme" IsChecked="{Binding OnOdemeSecili}" Content="{Binding OnOdemeMetni}" />
+                                <RadioButton GroupName="odeme" IsChecked="{Binding TamaminiOde}" Content="{Binding TamamiMetni}" />
+                            </StackPanel>
+
+                            <Border Background="#FBF1DE" CornerRadius="10" Padding="12,9">
+                                <TextBlock Foreground="#8A5A0B" FontSize="12" TextWrapping="Wrap"
+                                           Text="Bu bir ödev projesidir; gerçek ödeme alınmaz ve kart bilgileri kaydedilmez. Test için 4242 4242 4242 4242 numarasını kullanabilirsiniz." />
+                            </Border>
+
+                            <StackPanel>
+                                <TextBlock Classes="etiket" Text="KART ÜZERİNDEKİ İSİM" />
+                                <TextBox Text="{Binding KartSahibi}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Classes="etiket" Text="KART NUMARASI" />
+                                <TextBox Text="{Binding KartNo}" MaxLength="19" Watermark="0000 0000 0000 0000" />
+                            </StackPanel>
+                            <Grid ColumnDefinitions="*,14,*">
+                                <StackPanel>
+                                    <TextBlock Classes="etiket" Text="SON KULLANMA (AA/YY)" />
+                                    <TextBox Text="{Binding SonKullanma}" MaxLength="5" Watermark="12/28" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Classes="etiket" Text="CVV" />
+                                    <TextBox Text="{Binding Cvv}" MaxLength="4" PasswordChar="•" Watermark="•••" />
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Button Classes="ikincil" Content="‹ Geri" Command="{Binding GeriCommand}" />
+                                <Button Classes="birincil" Content="{Binding OdenecekMetni}" Command="{Binding OdeCommand}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- ===== Sağ: özet ===== -->
+                <Border Grid.Column="2" Classes="kart" Padding="0" ClipToBounds="True" VerticalAlignment="Top">
+                    <StackPanel>
+                        <Border Background="{DynamicResource Espresso}" Padding="20,16">
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="REZERVASYON ÖZETİ" Foreground="{DynamicResource Bal}" FontSize="11" />
+                                <TextBlock Text="{Binding OdaTipiAdi}" Foreground="White" FontSize="17" FontWeight="Bold"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                        <StackPanel Margin="20,16" Spacing="12">
+                            <StackPanel>
+                                <TextBlock Classes="soluk" Text="Tarihler" />
+                                <TextBlock Text="{Binding TarihMetni}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                <TextBlock Classes="soluk" Text="{Binding GeceMetni}" />
+                            </StackPanel>
+                            <Border Background="{DynamicResource Krem}" CornerRadius="12" Padding="14">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Classes="soluk" Text="Konaklama tutarı (KDV hariç)" />
+                                    <TextBlock Text="{Binding ToplamMetni}" FontSize="26" FontWeight="Bold"
+                                               Foreground="{DynamicResource Terrakota}" />
+                                    <TextBlock Classes="soluk" Text="{Binding GecelikMetni}" />
+                                </StackPanel>
+                            </Border>
+                            <TextBlock Classes="soluk" FontSize="12" TextWrapping="Wrap"
+                                       Text="Fiyata sezon, hafta sonu ve ek kişi kuralları dahildir. Oda numaranız giriş günü kesinleşir." />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ===== 4. Onay ===== -->
+            <Border Classes="kart" Padding="36" IsVisible="{Binding Adim4}" MaxWidth="720" HorizontalAlignment="Left">
+                <StackPanel Spacing="14">
+                    <Border Width="60" Height="60" CornerRadius="30" Background="#EEF0E2" HorizontalAlignment="Left">
+                        <PathIcon Width="26" Height="26" Foreground="#55612F"
+                                  Data="F1 M9,16.2 L4.8,12 L3.4,13.4 L9,19 L21,7 L19.6,5.6 Z" />
+                    </Border>
+                    <TextBlock Text="Rezervasyonunuz onaylandı" FontFamily="{DynamicResource BaslikFontu}" FontSize="30" />
+                    <TextBlock Text="{Binding OlusanNo}" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource Terrakota}" />
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="{Binding TarihMetni}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding GeceMetni}" />
+                        <TextBlock Text="{Binding OnayOda}" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding OnayOdeme}" Foreground="{DynamicResource Zeytin}" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <TextBlock Classes="soluk" FontSize="13" TextWrapping="Wrap"
+                               Text="Konaklamanıza havalimanı transferi, spa veya akşam yemeği eklemek için Rezervasyonlarım sayfasını ziyaret edin. Sizi Bodrum'da ağırlamak için sabırsızlanıyoruz!" />
+                    <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,6,0,0">
+                        <Button Classes="birincil" Content="Rezervasyonlarım" Command="{Binding RezervasyonlarimGitCommand}" />
+                        <Button Classes="ikincil" Content="Ana Sayfa" Command="{Binding AnaSayfaGitCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,231 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SolennaBay.ViewModels"
+             xmlns:m="using:SolennaBay.Models"
+             x:Class="SolennaBay.Views.FolyoView"
+             x:DataType="vm:FolyoViewModel">
+
+    <Border Classes="kart" Padding="0">
+        <ScrollViewer>
+            <StackPanel Margin="20" Spacing="16">
+
+                <TextBlock Classes="soluk" Text="Yükleniyor…" IsVisible="{Binding !Yuklendi}" />
+
+                <!-- ===== Başlık ===== -->
+                <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding Yuklendi}">
+                    <StackPanel Spacing="2">
+                        <TextBlock Text="{Binding RezervasyonNo}" FontFamily="{DynamicResource BaslikFontu}" FontSize="22" />
+                        <TextBlock Classes="soluk" Text="{Binding Oda}" />
+                    </StackPanel>
+                    <Border Grid.Column="1" Classes="rdurum" VerticalAlignment="Top"
+                            Classes.konakliyor="{Binding Konakliyor}" Classes.onayli="{Binding Onayli}"
+                            Classes.opsiyonlu="{Binding Opsiyonlu}" Classes.tamamlandi="{Binding Tamamlandi}"
+                            Classes.iptal="{Binding Iptal}">
+                        <TextBlock Text="{Binding DurumAdi}" />
+                    </Border>
+                </Grid>
+
+                <ProgressBar IsIndeterminate="True" Height="3" IsVisible="{Binding Mesgul}" />
+
+                <Border Background="#EEF0E2" CornerRadius="10" Padding="12,9"
+                        IsVisible="{Binding Mesaj, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                    <TextBlock Text="{Binding Mesaj}" Foreground="#55612F" TextWrapping="Wrap" FontSize="13" />
+                </Border>
+                <Border Background="#FBE9E3" CornerRadius="10" Padding="12,9"
+                        IsVisible="{Binding HataMesaji, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                    <TextBlock Text="{Binding HataMesaji}" Foreground="#8C3F21" TextWrapping="Wrap" FontSize="13" />
+                </Border>
+
+                <!-- ===== Bilgiler ===== -->
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,10,Auto,10,Auto" IsVisible="{Binding Yuklendi}">
+                    <StackPanel Grid.ColumnSpan="2">
+                        <TextBlock Classes="soluk" Text="Misafir" />
+                        <TextBlock Text="{Binding Misafir}" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding MisafirIletisim}" FontSize="12" Foreground="#6E625A" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="2" Grid.ColumnSpan="2">
+                        <TextBlock Classes="soluk" Text="Tarihler" />
+                        <TextBlock Text="{Binding Tarihler}" FontWeight="SemiBold" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="4">
+                        <TextBlock Classes="soluk" Text="Kişi" />
+                        <TextBlock Text="{Binding Kisi}" FontWeight="SemiBold" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="4" Grid.Column="1">
+                        <TextBlock Classes="soluk" Text="Kanal" />
+                        <TextBlock Text="{Binding Kanal}" FontWeight="SemiBold" />
+                    </StackPanel>
+                </Grid>
+
+                <Border Background="#FBF1DE" CornerRadius="10" Padding="12,9"
+                        IsVisible="{Binding BilgiNotu, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                    <TextBlock Text="{Binding BilgiNotu}" Foreground="#8A5A0B" TextWrapping="Wrap" FontSize="13" />
+                </Border>
+
+                <StackPanel IsVisible="{Binding Notlar, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                    <TextBlock Classes="soluk" Text="Notlar" />
+                    <TextBlock Text="{Binding Notlar}" TextWrapping="Wrap" FontSize="13" />
+                </StackPanel>
+
+                <!-- ===== Hesap dökümü ===== -->
+                <StackPanel Spacing="6" IsVisible="{Binding Yuklendi}">
+                    <TextBlock Classes="altbaslik" Text="Hesap" FontSize="14" />
+                    <ItemsControl ItemsSource="{Binding Kalemler}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:FolyoKalemi">
+                                <Border BorderBrush="#F3ECE2" BorderThickness="0,0,0,1" Padding="0,7">
+                                    <Grid ColumnDefinitions="*,Auto,Auto">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Aciklama}" FontSize="13" TextWrapping="Wrap" />
+                                            <TextBlock FontSize="11" Foreground="#6E625A">
+                                                <Run Text="{Binding Adet}" />
+                                                <Run Text=" × " />
+                                                <Run Text="{Binding Birim}" />
+                                            </TextBlock>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" Text="{Binding Tutar}" FontSize="13" FontWeight="SemiBold"
+                                                   VerticalAlignment="Center" />
+                                        <Button Grid.Column="2" Classes="ikincil" Content="✕" Width="28" MinHeight="28" Padding="0"
+                                                FontSize="11" Margin="8,0,0,0" VerticalAlignment="Center"
+                                                ToolTip.Tip="Bu hizmeti hesaptan sil"
+                                                IsVisible="{Binding Silinebilir}" Command="{Binding SilCommand}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto" Margin="0,4,0,0">
+                        <TextBlock Grid.Row="0" Classes="soluk" Text="Ara toplam" />
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding AraToplam}" FontSize="13" />
+                        <TextBlock Grid.Row="1" Classes="soluk" Text="KDV (%10)" />
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Kdv}" FontSize="13" />
+                        <TextBlock Grid.Row="2" Text="Genel toplam" FontWeight="Bold" Margin="0,4,0,0" />
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding GenelToplam}" FontWeight="Bold"
+                                   Foreground="{DynamicResource Terrakota}" Margin="0,4,0,0" />
+                        <TextBlock Grid.Row="3" Classes="soluk" Text="Ödenen" />
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Odenen}" FontSize="13" />
+                        <TextBlock Grid.Row="4" Text="Kalan" FontWeight="SemiBold" />
+                        <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding Kalan}" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TerrakotaKoyu}" />
+                    </Grid>
+                </StackPanel>
+
+                <!-- ===== Ödemeler ===== -->
+                <StackPanel Spacing="4" IsVisible="{Binding Yuklendi}">
+                    <TextBlock Classes="altbaslik" Text="Ödemeler" FontSize="14" />
+                    <TextBlock Classes="soluk" Text="Henüz ödeme alınmadı." IsVisible="{Binding OdemeYok}" />
+                    <ItemsControl ItemsSource="{Binding Odemeler}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:OdemeKalemi">
+                                <Grid ColumnDefinitions="*,Auto" Margin="0,3">
+                                    <TextBlock FontSize="13">
+                                        <Run Text="{Binding Tarih}" />
+                                        <Run Text=" · " />
+                                        <Run Text="{Binding Yontem}" />
+                                    </TextBlock>
+                                    <TextBlock Grid.Column="1" Text="{Binding Tutar}" FontSize="13" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <!-- ===== İşlem geçmişi ===== -->
+                <StackPanel Spacing="4" IsVisible="{Binding GecmisVar}">
+                    <TextBlock Classes="altbaslik" Text="İşlem geçmişi" FontSize="14" />
+                    <ItemsControl ItemsSource="{Binding Gecmis}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:GecmisKalemi">
+                                <StackPanel Margin="0,3" Spacing="1">
+                                    <TextBlock FontSize="12" Foreground="#6E625A">
+                                        <Run Text="{Binding Zaman}" />
+                                        <Run Text=" · " />
+                                        <Run Text="{Binding Kisi}" FontWeight="SemiBold" Foreground="#2B2420" />
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding Aciklama}" FontSize="13" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <!-- ===== İşlemler ===== -->
+                <StackPanel Spacing="10" IsVisible="{Binding Yuklendi}">
+
+                    <Button Classes="birincil" HorizontalAlignment="Stretch" Content="Giriş Yap (Check-in)"
+                            IsVisible="{Binding CheckInYapilabilir}" Command="{Binding CheckInCommand}" />
+
+                    <!-- Ekstra ekle -->
+                    <Border Background="{DynamicResource Krem}" CornerRadius="12" Padding="12"
+                            IsVisible="{Binding EkstraEklenebilir}">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Ekstra ekle" FontWeight="SemiBold" FontSize="13" />
+                            <Grid ColumnDefinitions="*,8,90,8,Auto">
+                                <ComboBox ItemsSource="{Binding Hizmetler}" SelectedItem="{Binding SeciliHizmet}"
+                                          HorizontalAlignment="Stretch" MinHeight="40" CornerRadius="10">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate x:DataType="m:EkstraHizmet">
+                                            <TextBlock>
+                                                <Run Text="{Binding Ad}" />
+                                                <Run Text="{Binding Fiyat, StringFormat=' · {0:N0} ₺'}" Foreground="#6E625A" />
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                                <NumericUpDown Grid.Column="2" Value="{Binding EkstraAdet}" Minimum="1" Maximum="20"
+                                               Increment="1" FormatString="0" MinHeight="40" />
+                                <Button Grid.Column="4" Classes="ikincil" Content="Ekle" MinHeight="40"
+                                        Command="{Binding EkstraEkleCommand}" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Ödeme al / çıkış -->
+                    <Border Background="{DynamicResource Krem}" CornerRadius="12" Padding="12"
+                            IsVisible="{Binding KalanVar}">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Ödeme" FontWeight="SemiBold" FontSize="13" />
+                            <Grid ColumnDefinitions="*,8,110">
+                                <NumericUpDown Value="{Binding OdemeTutari}" Minimum="0" Increment="100"
+                                               FormatString="N2" MinHeight="40" />
+                                <ComboBox Grid.Column="2" ItemsSource="{Binding OdemeYontemleri}"
+                                          SelectedItem="{Binding OdemeYontemi}" HorizontalAlignment="Stretch"
+                                          MinHeight="40" CornerRadius="10" />
+                            </Grid>
+                            <Button Classes="ikincil" HorizontalAlignment="Stretch" Content="Ödeme Al"
+                                    IsVisible="{Binding OdemeAlinabilir}" Command="{Binding OdemeAlCommand}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Button Classes="birincil" HorizontalAlignment="Stretch" Content="Çıkış Yap ve Fatura Kes"
+                            IsVisible="{Binding CheckOutYapilabilir}" Command="{Binding CheckOutCommand}" />
+                    <TextBlock Classes="soluk" FontSize="12" TextWrapping="Wrap" IsVisible="{Binding CheckOutYapilabilir}"
+                               Text="Kalan tutar yukarıda seçili ödeme yöntemiyle tahsil edilir, fatura kesilir ve oda temizliğe gönderilir." />
+
+                    <Button Classes="birincil" HorizontalAlignment="Stretch" Content="Faturayı PDF Olarak Aç"
+                            IsVisible="{Binding FaturaVar}" Command="{Binding FaturaPdfCommand}" />
+
+                    <!-- İptal (iki adımlı onay) -->
+                    <StackPanel Spacing="8" IsVisible="{Binding IptalEdilebilir}">
+                        <Button Classes="ikincil" HorizontalAlignment="Stretch" Content="Rezervasyonu İptal Et"
+                                Foreground="#8C3F21" IsVisible="{Binding !IptalOnayiBekleniyor}"
+                                Command="{Binding IptalIsteCommand}" />
+                        <Border Background="#FBE9E3" CornerRadius="12" Padding="12" IsVisible="{Binding IptalOnayiBekleniyor}">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Rezervasyon iptal edilsin mi? Bu işlem geri alınamaz." TextWrapping="Wrap"
+                                           Foreground="#8C3F21" FontSize="13" />
+                                <Grid ColumnDefinitions="*,8,*">
+                                    <Button Classes="ikincil" Content="Vazgeç" HorizontalAlignment="Stretch"
+                                            Command="{Binding IptalVazgecCommand}" />
+                                    <Button Grid.Column="2" Classes="birincil" Content="Evet, İptal Et"
+                                            HorizontalAlignment="Stretch" Command="{Binding IptalOnaylaCommand}" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

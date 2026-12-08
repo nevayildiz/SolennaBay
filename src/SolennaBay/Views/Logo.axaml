@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SolennaBay.Views.Logo"
+             x:CompileBindings="False">
+    <!-- Ufukta güneş ve iki dalga. Rengi Foreground, ikon boyutu Boyut ile değişir.
+         (Height verilmez; verilirse alt satırdaki yazı kesilir.) -->
+    <StackPanel Orientation="Horizontal" Spacing="12">
+        <Viewbox x:Name="Ikon" Width="44" Height="44">
+            <Canvas Width="36" Height="36">
+                <Ellipse Canvas.Left="1" Canvas.Top="1" Width="34" Height="34"
+                         Stroke="{Binding $parent[UserControl].Foreground}" StrokeThickness="1.5" />
+                <Path Data="M7,21 C11,18 14,18 18,21 S25,24 29,21 M7,26 C11,23 14,23 18,26 S25,29 29,26"
+                      Stroke="{Binding $parent[UserControl].Foreground}" StrokeThickness="1.5" />
+                <Ellipse Canvas.Left="14.5" Canvas.Top="9.5" Width="7" Height="7" Fill="#D9A45E" />
+            </Canvas>
+        </Viewbox>
+        <StackPanel VerticalAlignment="Center" Spacing="3">
+            <TextBlock Text="Solenna Bay" FontFamily="{DynamicResource BaslikFontu}" FontSize="22"
+                       Foreground="{Binding $parent[UserControl].Foreground}" />
+            <TextBlock Text="HOTEL &amp; SPA · BODRUM" FontSize="10" Opacity="0.75"
+                       Foreground="{Binding $parent[UserControl].Foreground}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

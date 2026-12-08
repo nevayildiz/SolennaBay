@@ -1,0 +1,241 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SolennaBay.ViewModels"
+             x:Class="SolennaBay.Views.TakvimView"
+             x:DataType="vm:TakvimViewModel">
+
+    <UserControl.Styles>
+        <!-- Başlıktaki gün kutuları -->
+        <Style Selector="Border.gun">
+            <Setter Property="Padding" Value="0,8" />
+            <Setter Property="BorderBrush" Value="#F3ECE2" />
+            <Setter Property="BorderThickness" Value="1,0,0,0" />
+            <Setter Property="TextElement.Foreground" Value="#2B2420" />
+        </Style>
+        <Style Selector="Border.gun.haftasonu">
+            <Setter Property="TextElement.Foreground" Value="#8A5A0B" />
+        </Style>
+        <Style Selector="Border.gun.bugun">
+            <Setter Property="Background" Value="#A94F2C" />
+            <Setter Property="TextElement.Foreground" Value="White" />
+        </Style>
+
+        <!-- Satırlardaki gün hücreleri -->
+        <Style Selector="Border.hucre">
+            <Setter Property="BorderBrush" Value="#F3ECE2" />
+            <Setter Property="BorderThickness" Value="1,0,0,0" />
+        </Style>
+        <Style Selector="Border.hucre.haftasonu">
+            <Setter Property="Background" Value="#FCFAF5" />
+        </Style>
+        <Style Selector="Border.hucre.bugun">
+            <Setter Property="Background" Value="#F8EAE1" />
+        </Style>
+
+        <!-- Rezervasyon çubukları -->
+        <Style Selector="Border.cubuk">
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="8,0" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Border.cubuk.konakliyor">
+            <Setter Property="Background" Value="#2E2420" />
+            <Setter Property="TextElement.Foreground" Value="White" />
+        </Style>
+        <Style Selector="Border.cubuk.onayli">
+            <Setter Property="Background" Value="#A94F2C" />
+            <Setter Property="TextElement.Foreground" Value="White" />
+        </Style>
+        <Style Selector="Border.cubuk.opsiyonlu">
+            <Setter Property="Background" Value="#F3E4C4" />
+            <Setter Property="BorderBrush" Value="#D9A45E" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="TextElement.Foreground" Value="#6B4A0E" />
+        </Style>
+        <Style Selector="Border.cubuk.tamamlandi">
+            <Setter Property="Background" Value="#E6DCCF" />
+            <Setter Property="TextElement.Foreground" Value="#5A4B42" />
+        </Style>
+        <Style Selector="Border.cubuk:pointerover">
+            <Setter Property="Opacity" Value="0.85" />
+        </Style>
+
+        <Style Selector="Border.lejant">
+            <Setter Property="Width" Value="14" />
+            <Setter Property="Height" Value="14" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </UserControl.Styles>
+
+    <DockPanel Margin="32,28">
+
+        <!-- ===== Başlık ve kontroller ===== -->
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,14">
+            <StackPanel Spacing="4">
+                <TextBlock Classes="soluk" Text="{Binding AralikMetni}" />
+                <TextBlock Classes="baslik" Text="Rezervasyon Takvimi" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Bottom">
+                <Button Classes="ikincil" Content="‹" FontSize="18" Padding="16,0" Command="{Binding OncekiCommand}"
+                        ToolTip.Tip="Önceki hafta" />
+                <Button Classes="ikincil" Content="Bugün" Command="{Binding BugunCommand}" />
+                <Button Classes="ikincil" Content="›" FontSize="18" Padding="16,0" Command="{Binding SonrakiCommand}"
+                        ToolTip.Tip="Sonraki hafta" />
+                <Border Background="{DynamicResource Kum}" CornerRadius="12" Padding="4">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <Button Classes="sekme" Classes.secili="{Binding Gorunum7}" Content="Hafta" MinHeight="36"
+                                Command="{Binding GorunumSecCommand}" CommandParameter="7" />
+                        <Button Classes="sekme" Classes.secili="{Binding Gorunum14}" Content="2 Hafta" MinHeight="36"
+                                Command="{Binding GorunumSecCommand}" CommandParameter="14" />
+                        <Button Classes="sekme" Classes.secili="{Binding Gorunum30}" Content="Ay" MinHeight="36"
+                                Command="{Binding GorunumSecCommand}" CommandParameter="30" />
+                    </StackPanel>
+                </Border>
+                <ComboBox ItemsSource="{Binding TipSecenekleri}" SelectedItem="{Binding SeciliTip}"
+                          Width="180" MinHeight="44" VerticalContentAlignment="Center" CornerRadius="10" />
+            </StackPanel>
+        </Grid>
+
+        <!-- ===== Lejant ===== -->
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+            <StackPanel Orientation="Horizontal" Spacing="18">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Border Classes="lejant" Background="#2E2420" />
+                    <TextBlock Classes="soluk" Text="Konaklıyor" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Border Classes="lejant" Background="#A94F2C" />
+                    <TextBlock Classes="soluk" Text="Onaylı" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Border Classes="lejant" Background="#F3E4C4" BorderBrush="#D9A45E" BorderThickness="1" />
+                    <TextBlock Classes="soluk" Text="Opsiyonlu (ödeme bekliyor)" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Border Classes="lejant" Background="#E6DCCF" />
+                    <TextBlock Classes="soluk" Text="Tamamlandı" />
+                </StackPanel>
+            </StackPanel>
+            <TextBlock Grid.Column="1" Classes="soluk" Text="{Binding Ozet}" />
+        </Grid>
+
+        <Border DockPanel.Dock="Top" Background="#FBE9E3" CornerRadius="10" Padding="14,10" Margin="0,0,0,8"
+                IsVisible="{Binding HataMesaji, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <TextBlock Text="{Binding HataMesaji}" Foreground="#8C3F21" TextWrapping="Wrap" />
+        </Border>
+        <ProgressBar DockPanel.Dock="Top" IsIndeterminate="True" Height="3" Margin="0,0,0,8"
+                     IsVisible="{Binding Yukleniyor}" />
+
+        <TextBlock DockPanel.Dock="Bottom" Classes="soluk" Margin="0,10,0,0" FontSize="12"
+                   Text="İpucu: Çubukların üzerine gelince rezervasyon numarası, tarihler ve tutar görünür." />
+
+        <!-- ===== Zaman çizelgesi ===== -->
+        <Border Classes="kart" Padding="0" ClipToBounds="True">
+            <!-- Yatay kaydırma: başlık ve satırlar birlikte kayar -->
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                <DockPanel>
+
+                    <!-- Gün başlıkları -->
+                    <Border DockPanel.Dock="Top" Background="#FBF7F1" BorderBrush="{DynamicResource Kenar}"
+                            BorderThickness="0,0,0,1">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="150" Padding="16,0" VerticalAlignment="Center">
+                                <TextBlock Text="ODA" FontSize="12" FontWeight="SemiBold" Foreground="#6E625A" />
+                            </Border>
+                            <ItemsControl ItemsSource="{Binding Gunler}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:TakvimGunu">
+                                        <Border Classes="gun" Classes.bugun="{Binding Bugun}"
+                                                Classes.haftasonu="{Binding HaftaSonu}" Width="{Binding Genislik}">
+                                            <StackPanel HorizontalAlignment="Center">
+                                                <TextBlock Text="{Binding GunAdi}" FontSize="11" HorizontalAlignment="Center" />
+                                                <TextBlock Text="{Binding Numara}" FontSize="15" FontWeight="Bold"
+                                                           HorizontalAlignment="Center" />
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Oda satırları (dikey kaydırma) -->
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl ItemsSource="{Binding Satirlar}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:TakvimSatiri">
+                                    <Border BorderBrush="#F3ECE2" BorderThickness="0,0,0,1">
+                                        <StackPanel Orientation="Horizontal">
+                                            <!-- Oda bilgisi -->
+                                            <Border Width="150" Height="52" Padding="16,0,8,0">
+                                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="8">
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding OdaNo}" FontWeight="Bold" FontSize="14" />
+                                                    <TextBlock Text="{Binding Tip}" FontSize="10" Foreground="#6E625A"
+                                                               MaxWidth="80" TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                                <Border IsVisible="{Binding Arizali}" Background="#ECEAE6" CornerRadius="8"
+                                                        Padding="6,1" VerticalAlignment="Center">
+                                                    <TextBlock Text="Arızalı" FontSize="10" Foreground="#6E625A" />
+                                                </Border>
+                                            </StackPanel>
+                                            </Border>
+
+                                            <!-- Günler + çubuklar üst üste -->
+                                            <Panel Width="{Binding Genislik}" Height="52">
+                                                <ItemsControl ItemsSource="{Binding Gunler}">
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate>
+                                                            <StackPanel Orientation="Horizontal" />
+                                                        </ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate x:DataType="vm:TakvimGunu">
+                                                            <Border Classes="hucre" Classes.bugun="{Binding Bugun}"
+                                                                    Classes.haftasonu="{Binding HaftaSonu}"
+                                                                    Width="{Binding Genislik}" Height="52" />
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+
+                                                <ItemsControl ItemsSource="{Binding Cubuklar}">
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate>
+                                                            <Panel />
+                                                        </ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate x:DataType="vm:TakvimCubugu">
+                                                            <Border Classes="cubuk"
+                                                                    Classes.konakliyor="{Binding Konakliyor}"
+                                                                    Classes.onayli="{Binding Onayli}"
+                                                                    Classes.opsiyonlu="{Binding Opsiyonlu}"
+                                                                    Classes.tamamlandi="{Binding Tamamlandi}"
+                                                                    Margin="{Binding Kenar}" Width="{Binding Genislik}"
+                                                                    ToolTip.Tip="{Binding Ipucu}">
+                                                                <TextBlock Text="{Binding Metin}" FontSize="12" FontWeight="SemiBold"
+                                                                           VerticalAlignment="Center"
+                                                                           TextTrimming="CharacterEllipsis" />
+                                                            </Border>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </Panel>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </DockPanel>
+            </ScrollViewer>
+        </Border>
+    </DockPanel>
+</UserControl>

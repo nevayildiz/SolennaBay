@@ -1,0 +1,27 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Solenna Bay renk paleti — tasarım taslaklarıyla aynı -->
+    <Color x:Key="SystemAccentColor">#A94F2C</Color>
+
+    <SolidColorBrush x:Key="Espresso" Color="#2E2420" />
+    <SolidColorBrush x:Key="EspressoAcik" Color="#43352E" />
+    <SolidColorBrush x:Key="Terrakota" Color="#A94F2C" />
+    <SolidColorBrush x:Key="TerrakotaKoyu" Color="#8C3F21" />
+    <SolidColorBrush x:Key="TerrakotaAcik" Color="#EBC9B5" />
+    <SolidColorBrush x:Key="Bal" Color="#D9A45E" />
+    <SolidColorBrush x:Key="Krem" Color="#FAF6F0" />
+    <SolidColorBrush x:Key="Kum" Color="#F1E8DC" />
+    <SolidColorBrush x:Key="Kenar" Color="#EDE4D8" />
+    <SolidColorBrush x:Key="KenarKoyu" Color="#DED2C3" />
+    <SolidColorBrush x:Key="Metin" Color="#2B2420" />
+    <SolidColorBrush x:Key="SolukMetin" Color="#6E625A" />
+    <SolidColorBrush x:Key="MenuMetin" Color="#DCCDC0" />
+    <SolidColorBrush x:Key="Zeytin" Color="#55612F" />
+    <SolidColorBrush x:Key="ZeytinAcik" Color="#EEF0E2" />
+    <SolidColorBrush x:Key="Amber" Color="#8A5A0B" />
+    <SolidColorBrush x:Key="AmberAcik" Color="#FBF1DE" />
+
+    <!-- Başlık yazı tipi: macOS'ta Georgia hazır gelir. DM Serif Display eklenirse buradan değiştirilir. -->
+    <FontFamily x:Key="BaslikFontu">Georgia, Times New Roman, serif</FontFamily>
+</ResourceDictionary>

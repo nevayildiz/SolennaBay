@@ -1,0 +1,101 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SolennaBay.ViewModels"
+             xmlns:v="using:SolennaBay.Views"
+             x:Class="SolennaBay.Views.GirisView"
+             x:DataType="vm:GirisViewModel">
+
+    <Grid ColumnDefinitions="*,*">
+
+        <!-- ===== Sol: gün batımı çizimi ===== -->
+        <Panel Grid.Column="0" Background="{DynamicResource Espresso}" ClipToBounds="True">
+            <Viewbox Stretch="UniformToFill" VerticalAlignment="Bottom">
+                <Canvas Width="800" Height="900">
+                    <Rectangle Width="800" Height="900" Fill="#2E2420" />
+                    <Ellipse Canvas.Left="450" Canvas.Top="320" Width="220" Height="220" Fill="#D9A45E" />
+                    <Rectangle Canvas.Top="470" Width="800" Height="430" Fill="#6E3F2E" />
+                    <Path Fill="#8E4F36" Data="M0,520 C120,495 240,545 400,518 S680,495 800,520 V900 H0 Z" />
+                    <Path Fill="#B0663F" Data="M0,600 C140,570 260,625 420,595 S690,570 800,600 V900 H0 Z" />
+                    <Path Fill="#A94F2C" Data="M0,690 C150,660 280,720 440,688 S700,660 800,690 V900 H0 Z" />
+                    <Path Fill="#EAD7B7" Data="M0,790 C160,760 300,820 460,788 S710,760 800,790 V900 H0 Z" />
+                    <Path Stroke="#F2D29A" StrokeThickness="3" StrokeLineCap="Round" Opacity="0.7"
+                          Data="M430,488 H690 M470,500 H650 M510,512 H610" />
+                </Canvas>
+            </Viewbox>
+
+            <DockPanel Margin="56,48">
+                <v:Logo DockPanel.Dock="Top" Boyut="44" Foreground="White" HorizontalAlignment="Left" />
+                <StackPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom" MaxWidth="440"
+                            HorizontalAlignment="Left" Spacing="14">
+                    <TextBlock Text="Ege’nin en sıcak gün batımına hoş geldiniz." TextWrapping="Wrap"
+                               FontFamily="{DynamicResource BaslikFontu}" FontSize="42" Foreground="White" />
+                    <TextBlock Text="Rezervasyon, oda ve misafir yönetimi tek uygulamada. Yapay zeka asistanı Sole her zaman yanınızda."
+                               TextWrapping="Wrap" FontSize="15" LineHeight="22" Foreground="#F3EBE3" />
+                </StackPanel>
+            </DockPanel>
+        </Panel>
+
+        <!-- ===== Sağ: giriş formu ===== -->
+        <StackPanel Grid.Column="1" Width="380" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="18">
+            <StackPanel Spacing="8">
+                <TextBlock Classes="baslik" Text="Hoş geldiniz" FontSize="34" />
+                <TextBlock Classes="soluk" FontSize="14" TextWrapping="Wrap"
+                           Text="Personel yönetim paneline, misafirler kendi rezervasyon ekranına yönlenir." />
+            </StackPanel>
+
+            <!-- Ziyaretçi oda seçip rezervasyon yapmak istediyse -->
+            <Border Background="{DynamicResource AmberAcik}" CornerRadius="10" Padding="12,10"
+                    IsVisible="{Binding BekleyenNotu, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock Text="{Binding BekleyenNotu}" Foreground="{DynamicResource Amber}" FontSize="13" TextWrapping="Wrap" />
+            </Border>
+
+            <!-- Personel / Misafir sekmeleri -->
+            <Border Background="{DynamicResource Kum}" CornerRadius="12" Padding="4">
+                <Grid ColumnDefinitions="*,6,*">
+                    <Button Grid.Column="0" Classes="sekme" Classes.secili="{Binding PersonelSecili}"
+                            Content="Personel" Command="{Binding PersonelSecCommand}" />
+                    <Button Grid.Column="2" Classes="sekme" Classes.secili="{Binding MisafirSecili}"
+                            Content="Misafir" Command="{Binding MisafirSecCommand}" />
+                </Grid>
+            </Border>
+
+            <StackPanel Spacing="6">
+                <TextBlock Text="E-posta" FontSize="13" FontWeight="Medium" />
+                <TextBox Text="{Binding Eposta}" Watermark="ornek@solennabay.com" />
+            </StackPanel>
+
+            <StackPanel Spacing="6">
+                <TextBlock Text="Şifre" FontSize="13" FontWeight="Medium" />
+                <TextBox Text="{Binding Sifre}" PasswordChar="•" Watermark="••••••" />
+            </StackPanel>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <CheckBox Content="Beni hatırla" IsChecked="True" FontSize="13" />
+                <Button Grid.Column="1" Classes="baglanti" Content="Şifremi unuttum"
+                        Command="{Binding SifremiUnuttumCommand}" />
+            </Grid>
+
+            <!-- Hata mesajı (boşsa gizli) -->
+            <Border Background="#FBE9E3" CornerRadius="10" Padding="12,10"
+                    IsVisible="{Binding HataMesaji, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock Text="{Binding HataMesaji}" Foreground="#8C3F21" FontSize="13" TextWrapping="Wrap" />
+            </Border>
+
+            <Button Classes="birincil" Content="Giriş Yap" HorizontalAlignment="Stretch" MinHeight="48" FontSize="15"
+                    Command="{Binding GirisYapCommand}" IsDefault="True" />
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6" IsVisible="{Binding MisafirSecili}">
+                <TextBlock Classes="soluk" FontSize="13" Text="Hesabınız yok mu?" VerticalAlignment="Center" />
+                <Button Classes="ikincil" Content="Hesap oluşturun" MinHeight="34" Padding="14,0" FontSize="13"
+                        Command="{Binding KayitOlCommand}" />
+            </StackPanel>
+
+            <Button Classes="baglanti" HorizontalAlignment="Center" Content="Giriş yapmadan odalara ve fiyatlara göz atın ›"
+                    Command="{Binding ZiyaretciOlarakGezCommand}" />
+
+            <TextBlock Classes="soluk" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
+                       Text="Demo hesaplar · şifre: 123456&#x0a;yonetici@ · neva.yildiz@ · ayten.koc@ (kat hiz.) · burcu.sahin@ (muhasebe) solennabay.com&#x0a;Misafir: deniz.kaya@mail.com"
+                       FontSize="11" LineHeight="18" />
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,97 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SolennaBay.ViewModels"
+             xmlns:v="using:SolennaBay.Views"
+             x:Class="SolennaBay.Views.MisafirKabukView"
+             x:DataType="vm:MisafirKabukViewModel">
+
+    <UserControl.Styles>
+        <!-- Üst menü bağlantıları -->
+        <Style Selector="Button.ustmenu">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#6E625A" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Padding" Value="4,0" />
+            <Setter Property="MinHeight" Value="40" />
+            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="BorderThickness" Value="0,0,0,2" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="Button.ustmenu:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#2B2420" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="Button.ustmenu.aktif">
+            <Setter Property="Foreground" Value="#2B2420" />
+            <Setter Property="BorderBrush" Value="#A94F2C" />
+        </Style>
+        <Style Selector="Button.ustmenu.aktif:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="BorderBrush" Value="#A94F2C" />
+        </Style>
+    </UserControl.Styles>
+
+    <DockPanel>
+        <!-- ===== Üst menü ===== -->
+        <Border DockPanel.Dock="Top" Background="White" BorderBrush="{DynamicResource Kenar}" BorderThickness="0,0,0,1"
+                Padding="40,12">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <v:Logo Boyut="38" Foreground="{DynamicResource Metin}" VerticalAlignment="Center" />
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="28" HorizontalAlignment="Center">
+                    <Button Classes="ustmenu" Classes.aktif="{Binding AnaSayfaAktif}" Content="Ana Sayfa"
+                            Command="{Binding AnaSayfaGitCommand}" />
+                    <Button Classes="ustmenu" Classes.aktif="{Binding OdalarAktif}" Content="Odalar"
+                            Command="{Binding OdalarGitCommand}" />
+                    <Button Classes="ustmenu" Classes.aktif="{Binding RezervasyonlarimAktif}" Content="Rezervasyonlarım"
+                            Command="{Binding RezervasyonlarimGitCommand}" IsVisible="{Binding UyeMi}" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <Button Classes="birincil" Command="{Binding SoleAcKapatCommand}" MinHeight="38"
+                            Background="{DynamicResource Bal}" Foreground="{DynamicResource Espresso}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <PathIcon Width="13" Height="13" Foreground="#2E2420"
+                                      Data="F1 M12,2L14.5,9.5L22,12L14.5,14.5L12,22L9.5,14.5L2,12L9.5,9.5Z" />
+                            <TextBlock Text="Sole'ye sorun" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <!-- Üye -->
+                    <Border Width="36" Height="36" CornerRadius="18" Background="{DynamicResource Kum}" IsVisible="{Binding UyeMi}">
+                        <TextBlock Text="{Binding BasHarfler}" FontWeight="Bold" FontSize="13"
+                                   Foreground="{DynamicResource TerrakotaKoyu}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock Text="{Binding Selamlama}" VerticalAlignment="Center" IsVisible="{Binding UyeMi}" />
+                    <Button Classes="ikincil" Content="Çıkış" MinHeight="36" Padding="14,0" Command="{Binding CikisYapCommand}"
+                            IsVisible="{Binding UyeMi}" />
+                    <!-- Ziyaretçi -->
+                    <Button Classes="ikincil" Content="Giriş Yap" MinHeight="38" Padding="16,0" Command="{Binding GirisYapCommand}"
+                            IsVisible="{Binding ZiyaretciMi}" />
+                    <Button Classes="birincil" Content="Hesap Oluştur" MinHeight="38" Padding="16,0"
+                            Command="{Binding HesapOlusturCommand}" IsVisible="{Binding ZiyaretciMi}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Ziyaretçi bilgi şeridi -->
+        <Border DockPanel.Dock="Top" Background="{DynamicResource AmberAcik}" Padding="40,9" IsVisible="{Binding ZiyaretciMi}">
+            <TextBlock Foreground="{DynamicResource Amber}" FontSize="13" TextWrapping="Wrap" HorizontalAlignment="Center"
+                       Text="Giriş yapmadan odaları, fiyatları ve müsaitliği inceleyebilirsiniz. Rezervasyon için giriş yapmanız ya da hesap oluşturmanız yeterli." />
+        </Border>
+
+        <!-- ===== İçerik + Sole çekmecesi ===== -->
+        <Panel>
+            <ContentControl Content="{Binding AktifSayfa}" />
+
+            <Panel Width="400" HorizontalAlignment="Right" IsVisible="{Binding SoleAcik}">
+                <Border BoxShadow="-8 0 24 0 #332E2420">
+                    <v:SoleView DataContext="{Binding Sole}" />
+                </Border>
+                <Button HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,18,14,0" Classes="koyu"
+                        Width="32" MinHeight="32" Padding="0" Content="✕" FontSize="14" ToolTip.Tip="Kapat"
+                        Command="{Binding SoleAcKapatCommand}" />
+            </Panel>
+        </Panel>
+    </DockPanel>
+</UserControl>

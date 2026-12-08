@@ -1,0 +1,135 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SolennaBay.ViewModels"
+             xmlns:sys="using:System"
+             x:Class="SolennaBay.Views.SoleView"
+             x:DataType="vm:SoleViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="Button.oneri">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#DED2C3" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="MinHeight" Value="28" />
+            <Setter Property="Padding" Value="10,4" />
+            <Setter Property="Margin" Value="0,0,6,6" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="Foreground" Value="#2B2420" />
+        </Style>
+        <Style Selector="Button.oneri:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#F1E8DC" />
+            <Setter Property="BorderBrush" Value="#DED2C3" />
+            <Setter Property="Foreground" Value="#2B2420" />
+        </Style>
+    </UserControl.Styles>
+
+    <Border Background="#FAF6F0" BorderBrush="#EDE4D8" BorderThickness="1,0,0,0">
+        <DockPanel>
+
+            <!-- ===== Başlık ===== -->
+            <Border DockPanel.Dock="Top" Background="{DynamicResource Espresso}" Padding="18,16">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <Border Width="36" Height="36" CornerRadius="18" Background="{DynamicResource Bal}">
+                        <PathIcon Width="16" Height="16" Foreground="#2E2420"
+                                  Data="F1 M12,2L14.5,9.5L22,12L14.5,14.5L12,22L9.5,14.5L2,12L9.5,9.5Z" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Baslik}" Foreground="White" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding BaglantiBilgisi}" Foreground="#C4B2A3" FontSize="11" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Classes="koyu" Content="Temizle" MinHeight="32" Padding="12,0"
+                            Margin="0,0,40,0" FontSize="12" Command="{Binding TemizleCommand}" />
+                </Grid>
+            </Border>
+
+            <!-- ===== Yazma alanı ===== -->
+            <Border DockPanel.Dock="Bottom" Background="White" BorderBrush="#EDE4D8" BorderThickness="0,1,0,0"
+                    Padding="14,12">
+                <StackPanel Spacing="10">
+                    <!-- Öneriler tek satırda, yana kaydırılabilir (mesaj alanını daraltmasın) -->
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                    <ItemsControl ItemsSource="{Binding Oneriler}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="sys:String">
+                                <Button Classes="oneri" Content="{Binding}"
+                                        Command="{Binding $parent[UserControl].((vm:SoleViewModel)DataContext).OneriSorCommand}"
+                                        CommandParameter="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    </ScrollViewer>
+                    <Grid ColumnDefinitions="*,8,Auto">
+                        <TextBox Text="{Binding Girdi}" Watermark="Sole'ye bir şey sorun…" MinHeight="44">
+                            <TextBox.KeyBindings>
+                                <KeyBinding Gesture="Enter" Command="{Binding GonderCommand}" />
+                            </TextBox.KeyBindings>
+                        </TextBox>
+                        <Button Grid.Column="2" Classes="birincil" Width="44" MinHeight="44" Padding="0"
+                                Command="{Binding GonderCommand}" ToolTip.Tip="Gönder">
+                            <PathIcon Width="16" Height="16" Foreground="White" Data="F1 M2,21 L23,12 L2,3 L2,10 L17,12 L2,14 Z" />
+                        </Button>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== Mesajlar =====
+                 Sole'nin balonları alanı tam genişlikte kaplar: genişliği içeriğe göre daralan balonlarda
+                 Avalonia metni ölçerken ve yerleştirirken farklı satırlara bölebiliyor, bu da cevabın sonunun
+                 kesilip kaydırılamamasına yol açıyordu. -->
+            <Panel>
+                <ScrollViewer x:Name="Kaydirici" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="14,14,18,16" Spacing="10">
+                        <ItemsControl ItemsSource="{Binding Mesajlar}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SohbetMesaji">
+                                    <Panel Margin="0,0,0,10">
+                                        <!-- Kullanıcı (sağda) -->
+                                        <Border IsVisible="{Binding Kullanici}" HorizontalAlignment="Right" Margin="48,0,0,0"
+                                                UseLayoutRounding="False"
+                                                Background="{DynamicResource Terrakota}" CornerRadius="14,14,4,14" Padding="12,9,14,10">
+                                            <SelectableTextBlock Text="{Binding Metin}" Foreground="White" FontSize="13"
+                                                                 TextWrapping="Wrap" />
+                                        </Border>
+                                        <!-- Sole (solda, tam genişlik) -->
+                                        <Border IsVisible="{Binding Asistan}" HorizontalAlignment="Stretch" Margin="0,0,20,0"
+                                                Background="White" BorderBrush="#EDE4D8" BorderThickness="1"
+                                                CornerRadius="14,14,14,4" Padding="12,9,12,11">
+                                            <SelectableTextBlock Text="{Binding Metin}" Foreground="#2B2420" FontSize="13"
+                                                                 TextWrapping="Wrap" />
+                                        </Border>
+                                        <!-- Hata -->
+                                        <Border IsVisible="{Binding Hata}" HorizontalAlignment="Stretch" Margin="0,0,20,0"
+                                                Background="#FBE9E3" CornerRadius="14,14,14,4" Padding="12,9,12,11">
+                                            <SelectableTextBlock Text="{Binding Metin}" Foreground="#8C3F21" FontSize="13"
+                                                                 TextWrapping="Wrap" />
+                                        </Border>
+                                    </Panel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <Border IsVisible="{Binding Dusunuyor}" HorizontalAlignment="Left" Background="White"
+                                BorderBrush="#EDE4D8" BorderThickness="1" CornerRadius="14,14,14,4" Padding="12,9">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <ProgressBar IsIndeterminate="True" Width="40" Height="3" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding DurumMetni}" Foreground="#6E625A" FontSize="13" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Yukarıda eski mesajları okurken görünür: tek tıkla en son mesaja iner -->
+                <Button x:Name="AltaInDugmesi" IsVisible="False" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                        Margin="0,0,0,12" Classes="koyu" MinHeight="32" Padding="14,0" FontSize="12"
+                        Content="↓ Son mesaja in" />
+            </Panel>
+        </DockPanel>
+    </Border>
+</UserControl>

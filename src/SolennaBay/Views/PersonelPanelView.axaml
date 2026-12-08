@@ -1,0 +1,69 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SolennaBay.ViewModels"
+             xmlns:v="using:SolennaBay.Views"
+             x:Class="SolennaBay.Views.PersonelPanelView"
+             x:DataType="vm:PersonelPanelViewModel">
+
+    <Grid ColumnDefinitions="260,*">
+
+        <!-- ===== Sol menü ===== -->
+        <Border Grid.Column="0" Background="{DynamicResource Espresso}" Padding="18,28">
+            <DockPanel>
+                <v:Logo DockPanel.Dock="Top" Boyut="44" Foreground="White" Margin="8,0,0,28" />
+
+                <!-- Kullanıcı kartı + çıkış -->
+                <StackPanel DockPanel.Dock="Bottom" Spacing="8">
+                    <Button Classes="birincil" HorizontalAlignment="Stretch" Command="{Binding SoleAcKapatCommand}"
+                            IsVisible="{Binding SoleYetkisi}"
+                            Background="{DynamicResource Bal}" Foreground="{DynamicResource Espresso}" Margin="0,0,0,6">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <PathIcon Width="14" Height="14" Foreground="#2E2420"
+                                      Data="F1 M12,2L14.5,9.5L22,12L14.5,14.5L12,22L9.5,14.5L2,12L9.5,9.5Z" />
+                            <TextBlock Text="Sole'ye Sor" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Border Background="{DynamicResource EspressoAcik}" CornerRadius="12" Padding="14">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Border Width="38" Height="38" CornerRadius="19" Background="{DynamicResource Bal}">
+                                <TextBlock Text="{Binding BasHarfler}" FontWeight="Bold" FontSize="14"
+                                           Foreground="{DynamicResource Espresso}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="{Binding KullaniciAdi}" Foreground="White" FontWeight="SemiBold" FontSize="14" />
+                                <TextBlock Text="{Binding KullaniciUnvani}" Foreground="#C4B2A3" FontSize="12" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Button Classes="koyu" Content="Çıkış Yap" HorizontalAlignment="Stretch"
+                            Command="{Binding CikisYapCommand}" />
+                </StackPanel>
+
+                <ListBox Classes="menu" ItemsSource="{Binding Menu}" SelectedItem="{Binding SeciliMenu}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:MenuOgesi">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <PathIcon Data="{Binding Ikon}" Width="16" Height="16" />
+                                <TextBlock Text="{Binding Baslik}" FontSize="14" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <!-- ===== Sağ: seçili sayfa ===== -->
+        <ContentControl Grid.Column="1" Content="{Binding AktifIcerik}" />
+
+        <!-- ===== Sağ: Sole yapay zeka paneli ===== -->
+        <Panel Grid.Column="1" Width="400" HorizontalAlignment="Right" IsVisible="{Binding SoleAcik}">
+            <Border BoxShadow="-8 0 24 0 #332E2420">
+                <v:SoleView DataContext="{Binding Sole}" />
+            </Border>
+            <Button HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,18,14,0" Classes="koyu"
+                    Width="32" MinHeight="32" Padding="0" Content="✕" FontSize="14" ToolTip.Tip="Kapat"
+                    Command="{Binding SoleAcKapatCommand}" />
+        </Panel>
+    </Grid>
+</UserControl>

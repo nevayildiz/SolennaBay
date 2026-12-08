@@ -1,0 +1,109 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SolennaBay.ViewModels"
+             xmlns:v="using:SolennaBay.Views"
+             x:Class="SolennaBay.Views.KayitView"
+             x:DataType="vm:KayitViewModel">
+
+    <Grid ColumnDefinitions="2*,3*">
+
+        <!-- ===== Sol: gün batımı ===== -->
+        <Panel Background="{DynamicResource Espresso}" ClipToBounds="True">
+            <Viewbox Stretch="UniformToFill" VerticalAlignment="Bottom">
+                <Canvas Width="800" Height="900">
+                    <Rectangle Width="800" Height="900" Fill="#2E2420" />
+                    <Ellipse Canvas.Left="450" Canvas.Top="320" Width="220" Height="220" Fill="#D9A45E" />
+                    <Rectangle Canvas.Top="470" Width="800" Height="430" Fill="#6E3F2E" />
+                    <Path Fill="#8E4F36" Data="M0,520 C120,495 240,545 400,518 S680,495 800,520 V900 H0 Z" />
+                    <Path Fill="#B0663F" Data="M0,600 C140,570 260,625 420,595 S690,570 800,600 V900 H0 Z" />
+                    <Path Fill="#A94F2C" Data="M0,690 C150,660 280,720 440,688 S700,660 800,690 V900 H0 Z" />
+                    <Path Fill="#EAD7B7" Data="M0,790 C160,760 300,820 460,788 S710,760 800,790 V900 H0 Z" />
+                </Canvas>
+            </Viewbox>
+            <DockPanel Margin="48,44">
+                <v:Logo DockPanel.Dock="Top" Boyut="44" Foreground="White" HorizontalAlignment="Left" />
+                <StackPanel VerticalAlignment="Bottom" Spacing="12" MaxWidth="380" HorizontalAlignment="Left">
+                    <TextBlock Text="Solenna Bay ailesine katılın" TextWrapping="Wrap" Foreground="White"
+                               FontFamily="{DynamicResource BaslikFontu}" FontSize="36" />
+                    <TextBlock TextWrapping="Wrap" FontSize="14" LineHeight="21" Foreground="#F3EBE3"
+                               Text="Hesabınızla oda arayabilir, rezervasyon yapabilir, konaklamanıza hizmet ekleyebilir ve dijital konsiyerjimiz Sole ile konuşabilirsiniz." />
+                </StackPanel>
+            </DockPanel>
+        </Panel>
+
+        <!-- ===== Sağ: form ===== -->
+        <ScrollViewer Grid.Column="1">
+            <StackPanel Width="460" Margin="0,48" HorizontalAlignment="Center" Spacing="16">
+                <StackPanel Spacing="6">
+                    <TextBlock Classes="baslik" Text="Hesap oluşturun" />
+                    <TextBlock Classes="soluk" FontSize="14" TextWrapping="Wrap"
+                               Text="Daha önce otelimizde konakladıysanız aynı kimlik numarasıyla kayıt olun; geçmiş konaklamalarınız hesabınızda görünür." />
+                </StackPanel>
+
+                <Grid ColumnDefinitions="*,14,*">
+                    <StackPanel>
+                        <TextBlock Classes="etiket" Text="AD" />
+                        <TextBox Text="{Binding Ad}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Classes="etiket" Text="SOYAD" />
+                        <TextBox Text="{Binding Soyad}" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,14,*">
+                    <StackPanel>
+                        <TextBlock Classes="etiket" Text="E-POSTA" />
+                        <TextBox Text="{Binding Eposta}" Watermark="ornek@mail.com" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Classes="etiket" Text="TELEFON" />
+                        <TextBox Text="{Binding Telefon}" Watermark="05xx xxx xx xx" />
+                    </StackPanel>
+                </Grid>
+
+                <CheckBox Content="T.C. vatandaşıyım" IsChecked="{Binding TurkVatandasi}" />
+                <StackPanel IsVisible="{Binding TurkVatandasi}">
+                    <TextBlock Classes="etiket" Text="T.C. KİMLİK NO" />
+                    <TextBox Text="{Binding TcKimlikNo}" MaxLength="11" Watermark="11 haneli kimlik numarası" />
+                </StackPanel>
+                <Grid ColumnDefinitions="*,14,*" IsVisible="{Binding YabanciUyruklu}">
+                    <StackPanel>
+                        <TextBlock Classes="etiket" Text="PASAPORT NO" />
+                        <TextBox Text="{Binding PasaportNo}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Classes="etiket" Text="UYRUK" />
+                        <TextBox Text="{Binding Uyruk}" Watermark="ör. Almanya" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,14,*">
+                    <StackPanel>
+                        <TextBlock Classes="etiket" Text="ŞİFRE" />
+                        <TextBox Text="{Binding Sifre}" PasswordChar="•" Watermark="En az 6 karakter" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Classes="etiket" Text="ŞİFRE (TEKRAR)" />
+                        <TextBox Text="{Binding SifreTekrar}" PasswordChar="•" />
+                    </StackPanel>
+                </Grid>
+
+                <CheckBox IsChecked="{Binding KvkkOnay}">
+                    <TextBlock TextWrapping="Wrap" FontSize="13"
+                               Text="Kişisel verilerimin rezervasyon ve konaklama işlemleri için işlenmesini kabul ediyorum (KVKK)." />
+                </CheckBox>
+
+                <Border Background="#FBE9E3" CornerRadius="10" Padding="12,10"
+                        IsVisible="{Binding HataMesaji, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                    <TextBlock Text="{Binding HataMesaji}" Foreground="#8C3F21" FontSize="13" TextWrapping="Wrap" />
+                </Border>
+
+                <Button Classes="birincil" Content="Hesabı Oluştur" HorizontalAlignment="Stretch" MinHeight="48"
+                        FontSize="15" Command="{Binding KayitOlCommand}" IsDefault="True" />
+                <Button Classes="ikincil" Content="‹ Giriş ekranına dön" HorizontalAlignment="Center"
+                        Command="{Binding GirisEkraninaDonCommand}" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

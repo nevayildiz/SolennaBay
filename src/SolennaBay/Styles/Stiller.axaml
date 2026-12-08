@@ -1,0 +1,275 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ============ Genel ============ -->
+    <Style Selector="Window">
+        <Setter Property="Background" Value="#FAF6F0" />
+        <Setter Property="Foreground" Value="#2B2420" />
+    </Style>
+
+    <Style Selector="TextBlock.baslik">
+        <Setter Property="FontFamily" Value="{DynamicResource BaslikFontu}" />
+        <Setter Property="FontSize" Value="32" />
+        <Setter Property="Foreground" Value="#2B2420" />
+    </Style>
+    <Style Selector="TextBlock.altbaslik">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.soluk">
+        <Setter Property="Foreground" Value="#6E625A" />
+        <Setter Property="FontSize" Value="13" />
+    </Style>
+
+    <!-- Beyaz kart -->
+    <Style Selector="Border.kart">
+        <Setter Property="Background" Value="White" />
+        <Setter Property="BorderBrush" Value="#EDE4D8" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="Padding" Value="20" />
+    </Style>
+
+    <!-- Rozet (durum etiketi) -->
+    <Style Selector="Border.rozet">
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="10,4" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+    <Style Selector="Border.rozet TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Border.rozet.olumlu">
+        <Setter Property="Background" Value="#EEF0E2" />
+    </Style>
+    <Style Selector="Border.rozet.olumlu TextBlock">
+        <Setter Property="Foreground" Value="#55612F" />
+    </Style>
+    <Style Selector="Border.rozet.bekliyor">
+        <Setter Property="Background" Value="#FBF1DE" />
+    </Style>
+    <Style Selector="Border.rozet.bekliyor TextBlock">
+        <Setter Property="Foreground" Value="#8A5A0B" />
+    </Style>
+
+    <!-- ============ Butonlar ============ -->
+    <Style Selector="Button">
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="MinHeight" Value="44" />
+        <Setter Property="Padding" Value="20,0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <!-- Ana eylem butonu: terrakota -->
+    <Style Selector="Button.birincil">
+        <Setter Property="Background" Value="#A94F2C" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.birincil:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#8C3F21" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.birincil:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#7A361C" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.birincil:disabled /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#D9B5A4" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <!-- İkincil buton: beyaz, kenarlıklı -->
+    <Style Selector="Button.ikincil">
+        <Setter Property="Background" Value="White" />
+        <Setter Property="BorderBrush" Value="#DED2C3" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="#2B2420" />
+    </Style>
+    <Style Selector="Button.ikincil:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#F1E8DC" />
+        <Setter Property="BorderBrush" Value="#DED2C3" />
+        <Setter Property="Foreground" Value="#2B2420" />
+    </Style>
+
+    <!-- Sekme butonları (Personel / Misafir gibi) -->
+    <Style Selector="Button.sekme">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="#6E625A" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="CornerRadius" Value="9" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="Button.sekme:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#E8DCCD" />
+        <Setter Property="Foreground" Value="#2B2420" />
+    </Style>
+    <Style Selector="Button.sekme.secili">
+        <Setter Property="Background" Value="White" />
+        <Setter Property="Foreground" Value="#2B2420" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.sekme.secili:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="White" />
+    </Style>
+
+    <!-- Koyu zemin üzerindeki şeffaf buton (menü altındaki Çıkış) -->
+    <Style Selector="Button.koyu">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="#DCCDC0" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style Selector="Button.koyu:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#43352E" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <!-- ============ Metin kutuları ============ -->
+    <Style Selector="TextBox">
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="MinHeight" Value="46" />
+        <Setter Property="Padding" Value="14,0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Background" Value="White" />
+        <Setter Property="BorderBrush" Value="#DED2C3" />
+    </Style>
+    <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="White" />
+        <Setter Property="BorderBrush" Value="#C9B8A5" />
+    </Style>
+    <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="White" />
+        <Setter Property="BorderBrush" Value="#A94F2C" />
+        <Setter Property="BorderThickness" Value="2" />
+    </Style>
+
+    <!-- ============ Sol menü (ListBox.menu) ============ -->
+    <Style Selector="ListBox.menu">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.menu ListBoxItem">
+        <Setter Property="Padding" Value="14,11" />
+        <Setter Property="Margin" Value="0,2" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Foreground" Value="#DCCDC0" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="ListBox.menu ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="CornerRadius" Value="10" />
+    </Style>
+    <Style Selector="ListBox.menu ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#3A2D27" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="ListBox.menu ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#43352E" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="ListBox.menu ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#4C3D35" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="ListBox.menu ListBoxItem:selected">
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <!-- ============ Rezervasyon durum rozetleri (Border.rdurum) ============ -->
+    <Style Selector="Border.rdurum">
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="10,4" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.rdurum TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Border.rdurum.konakliyor"><Setter Property="Background" Value="#2E2420" /></Style>
+    <Style Selector="Border.rdurum.konakliyor TextBlock"><Setter Property="Foreground" Value="White" /></Style>
+    <Style Selector="Border.rdurum.onayli"><Setter Property="Background" Value="#F8EAE1" /></Style>
+    <Style Selector="Border.rdurum.onayli TextBlock"><Setter Property="Foreground" Value="#8C3F21" /></Style>
+    <Style Selector="Border.rdurum.opsiyonlu"><Setter Property="Background" Value="#FBF1DE" /></Style>
+    <Style Selector="Border.rdurum.opsiyonlu TextBlock"><Setter Property="Foreground" Value="#8A5A0B" /></Style>
+    <Style Selector="Border.rdurum.tamamlandi"><Setter Property="Background" Value="#EEF0E2" /></Style>
+    <Style Selector="Border.rdurum.tamamlandi TextBlock"><Setter Property="Foreground" Value="#55612F" /></Style>
+    <Style Selector="Border.rdurum.iptal"><Setter Property="Background" Value="#ECEAE6" /></Style>
+    <Style Selector="Border.rdurum.iptal TextBlock"><Setter Property="Foreground" Value="#6E625A" /></Style>
+
+    <!-- ============ Tıklanabilir liste satırı (Button.satir) ============ -->
+    <Style Selector="Button.satir">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="12,10" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="Foreground" Value="#2B2420" />
+    </Style>
+    <Style Selector="Button.satir:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#F7F1E9" />
+        <Setter Property="Foreground" Value="#2B2420" />
+    </Style>
+    <Style Selector="Button.satir.secili">
+        <Setter Property="Background" Value="#F1E8DC" />
+    </Style>
+    <Style Selector="Button.satir.secili:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#EDE1D1" />
+    </Style>
+
+    <!-- Sihirbaz adım göstergesi -->
+    <Style Selector="Border.adim">
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="Padding" Value="14,8" />
+        <Setter Property="Background" Value="#F1E8DC" />
+        <Setter Property="TextElement.Foreground" Value="#6E625A" />
+    </Style>
+    <Style Selector="Border.adim.aktif">
+        <Setter Property="Background" Value="#A94F2C" />
+        <Setter Property="TextElement.Foreground" Value="White" />
+    </Style>
+    <Style Selector="Border.adim.tamam">
+        <Setter Property="Background" Value="#EEF0E2" />
+        <Setter Property="TextElement.Foreground" Value="#55612F" />
+    </Style>
+
+    <!-- Form etiketleri -->
+    <Style Selector="TextBlock.etiket">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="#6E625A" />
+        <Setter Property="Margin" Value="0,0,0,6" />
+    </Style>
+    <Style Selector="NumericUpDown">
+        <Setter Property="CornerRadius" Value="10" />
+    </Style>
+    <Style Selector="CalendarDatePicker">
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="MinHeight" Value="46" />
+    </Style>
+
+    <!-- ===== Metin bağlantısı gibi görünen düğme (ör. "Şifremi unuttum") ===== -->
+    <Style Selector="Button.baglanti">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="Foreground" Value="{DynamicResource TerrakotaKoyu}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.baglanti:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource Terrakota}" />
+    </Style>
+    <Style Selector="Button.baglanti:pressed /template/ ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+</Styles>

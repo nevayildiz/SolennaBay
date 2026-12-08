@@ -1,0 +1,323 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SolennaBay.ViewModels"
+             x:Class="SolennaBay.Views.RaporlarView"
+             x:DataType="vm:RaporlarViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.kucuk">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Foreground" Value="#6E625A" />
+        </Style>
+        <Style Selector="TextBlock.karsilastirma">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="#6E625A" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style Selector="TextBlock.karsilastirma.olumlu">
+            <Setter Property="Foreground" Value="#55612F" />
+        </Style>
+        <Style Selector="TextBlock.karsilastirma.olumsuz">
+            <Setter Property="Foreground" Value="#8C3F21" />
+        </Style>
+        <Style Selector="ProgressBar.kirilim">
+            <Setter Property="Height" Value="8" />
+            <Setter Property="MinHeight" Value="8" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Foreground" Value="#A94F2C" />
+            <Setter Property="Background" Value="#F1E8DC" />
+            <Setter Property="Minimum" Value="0" />
+            <Setter Property="Maximum" Value="100" />
+        </Style>
+        <Style Selector="Border.ayCubugu">
+            <Setter Property="Background" Value="#A94F2C" />
+            <Setter Property="CornerRadius" Value="6,6,0,0" />
+        </Style>
+        <Style Selector="Border.ayCubugu.suruyor">
+            <Setter Property="Background" Value="#EBC9B5" />
+            <Setter Property="BorderBrush" Value="#A94F2C" />
+            <Setter Property="BorderThickness" Value="1,1,1,0" />
+        </Style>
+        <Style Selector="Border.tahmin">
+            <Setter Property="Background" Value="#F1DACB" />
+            <Setter Property="CornerRadius" Value="3,3,0,0" />
+        </Style>
+        <Style Selector="Border.tahmin.haftasonu">
+            <Setter Property="Background" Value="#EBC9B5" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer>
+        <StackPanel Margin="32,28" Spacing="20">
+
+            <!-- ===== Başlık + dönem ===== -->
+            <Grid ColumnDefinitions="*,Auto,Auto">
+                <StackPanel Spacing="4" VerticalAlignment="Bottom">
+                    <TextBlock Classes="soluk" Text="{Binding DonemMetni}" />
+                    <TextBlock Classes="baslik" Text="Raporlar" />
+                </StackPanel>
+                <Border Grid.Column="1" Background="{DynamicResource Kum}" CornerRadius="12" Padding="4"
+                        VerticalAlignment="Bottom" Margin="0,0,12,0">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <Button Classes="sekme" Classes.secili="{Binding BuAySecili}" Content="Bu Ay" MinHeight="36"
+                                Command="{Binding DonemSecCommand}" CommandParameter="BuAy" />
+                        <Button Classes="sekme" Classes.secili="{Binding GecenAySecili}" Content="Geçen Ay" MinHeight="36"
+                                Command="{Binding DonemSecCommand}" CommandParameter="GecenAy" />
+                        <Button Classes="sekme" Classes.secili="{Binding Son3AySecili}" Content="Son 3 Ay" MinHeight="36"
+                                Command="{Binding DonemSecCommand}" CommandParameter="Son3Ay" />
+                        <Button Classes="sekme" Classes.secili="{Binding BuYilSecili}" Content="Bu Yıl" MinHeight="36"
+                                Command="{Binding DonemSecCommand}" CommandParameter="BuYil" />
+                        <Button Classes="sekme" Classes.secili="{Binding Son12AySecili}" Content="Son 12 Ay" MinHeight="36"
+                                Command="{Binding DonemSecCommand}" CommandParameter="Son12Ay" />
+                    </StackPanel>
+                </Border>
+                <Button Grid.Column="2" Classes="birincil" Content="PDF olarak kaydet" VerticalAlignment="Bottom"
+                        Command="{Binding PdfKaydetCommand}" />
+            </Grid>
+
+            <ProgressBar IsIndeterminate="True" IsVisible="{Binding Yukleniyor}" Height="3" />
+            <Border Background="#FBE9E3" CornerRadius="10" Padding="14,10"
+                    IsVisible="{Binding HataMesaji, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock Text="{Binding HataMesaji}" Foreground="#8C3F21" TextWrapping="Wrap" />
+            </Border>
+            <Border Background="{DynamicResource ZeytinAcik}" CornerRadius="10" Padding="14,10"
+                    IsVisible="{Binding BilgiMesaji, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock Text="{Binding BilgiMesaji}" Foreground="{DynamicResource Zeytin}" TextWrapping="Wrap" />
+            </Border>
+
+            <!-- ===== KPI kartları ===== -->
+            <ItemsControl ItemsSource="{Binding Kpiler}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="4" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:KpiKarti">
+                        <Border Classes="kart" Margin="0,0,16,0">
+                            <StackPanel Spacing="6">
+                                <TextBlock Classes="soluk" Text="{Binding Baslik}" />
+                                <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left">
+                                    <TextBlock Text="{Binding Deger}" FontSize="28" FontWeight="Bold" />
+                                </Viewbox>
+                                <TextBlock Classes="kucuk" Text="{Binding Alt}" TextWrapping="Wrap" />
+                                <TextBlock Classes="karsilastirma" Classes.olumlu="{Binding Olumlu}" Classes.olumsuz="{Binding Olumsuz}"
+                                           Text="{Binding Karsilastirma}" IsVisible="{Binding KarsilastirmaVar}" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- ===== Rezervasyon özet şeridi ===== -->
+            <Border Classes="kart" Padding="20,14">
+                <UniformGrid Columns="4">
+                    <StackPanel Spacing="2">
+                        <TextBlock Classes="kucuk" Text="Dönemde girişi olan rezervasyon" />
+                        <TextBlock Text="{Binding RezervasyonSayisi}" FontSize="18" FontWeight="Bold" />
+                    </StackPanel>
+                    <StackPanel Spacing="2">
+                        <TextBlock Classes="kucuk" Text="İptal oranı" />
+                        <TextBlock Text="{Binding IptalOrani}" FontSize="18" FontWeight="Bold" />
+                    </StackPanel>
+                    <StackPanel Spacing="2">
+                        <TextBlock Classes="kucuk" Text="Online rezervasyon payı" />
+                        <TextBlock Text="{Binding OnlineOrani}" FontSize="18" FontWeight="Bold" />
+                    </StackPanel>
+                    <StackPanel Spacing="2">
+                        <TextBlock Classes="kucuk" Text="Ortalama konaklama" />
+                        <TextBlock Text="{Binding OrtalamaGece}" FontSize="18" FontWeight="Bold" />
+                    </StackPanel>
+                </UniformGrid>
+            </Border>
+
+            <!-- ===== Son 12 ay ===== -->
+            <Border Classes="kart">
+                <StackPanel Spacing="14">
+                    <WrapPanel>
+                        <TextBlock Classes="altbaslik" Text="Son 12 ay · toplam gelir ve doluluk" Margin="0,0,20,4" />
+                        <TextBlock Classes="kucuk" VerticalAlignment="Center" Margin="0,0,0,4"
+                                   Text="Açık renkli çubuk: devam eden ay" />
+                    </WrapPanel>
+                    <ItemsControl ItemsSource="{Binding Aylar}" Height="230">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Rows="1" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:AylikCubuk">
+                                <DockPanel Margin="5,0" ToolTip.Tip="{Binding Ipucu}" Background="Transparent">
+                                    <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0" HorizontalAlignment="Center">
+                                        <TextBlock Text="{Binding Etiket}" FontSize="12" HorizontalAlignment="Center" />
+                                        <TextBlock Classes="kucuk" FontSize="10" Text="{Binding Doluluk}" HorizontalAlignment="Center" />
+                                    </StackPanel>
+                                    <StackPanel VerticalAlignment="Bottom" Spacing="4">
+                                        <TextBlock Classes="kucuk" FontSize="10" Text="{Binding GelirEtiketi}"
+                                                   HorizontalAlignment="Center" TextWrapping="NoWrap" />
+                                        <Border Classes="ayCubugu" Classes.suruyor="{Binding Suruyor}"
+                                                Height="{Binding Yukseklik}" MaxWidth="44" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== Kırılımlar ===== -->
+            <Grid ColumnDefinitions="*,16,*">
+                <Border Classes="kart">
+                    <StackPanel Spacing="12">
+                        <TextBlock Classes="altbaslik" Text="Oda tipine göre oda geliri" />
+                        <ItemsControl ItemsSource="{Binding OdaTipleri}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:KirilimGorunumu">
+                                    <StackPanel Spacing="4" Margin="0,0,0,12">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <TextBlock Text="{Binding Ad}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Grid.Column="1" FontWeight="SemiBold">
+                                                <Run Text="{Binding Deger}" />
+                                                <Run Text="{Binding Yuzde}" Foreground="#6E625A" FontWeight="Normal" FontSize="12" />
+                                            </TextBlock>
+                                        </Grid>
+                                        <ProgressBar Classes="kirilim" Value="{Binding Oran}" />
+                                        <TextBlock Classes="kucuk" Text="{Binding Ek}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Classes="kart">
+                    <StackPanel Spacing="12">
+                        <TextBlock Classes="altbaslik" Text="Satış kanalı" />
+                        <ItemsControl ItemsSource="{Binding Kanallar}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:KirilimGorunumu">
+                                    <StackPanel Spacing="4" Margin="0,0,0,12">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <TextBlock Text="{Binding Ad}" FontWeight="SemiBold" />
+                                            <TextBlock Grid.Column="1" FontWeight="SemiBold">
+                                                <Run Text="{Binding Deger}" />
+                                                <Run Text="{Binding Yuzde}" Foreground="#6E625A" FontWeight="Normal" FontSize="12" />
+                                            </TextBlock>
+                                        </Grid>
+                                        <ProgressBar Classes="kirilim" Value="{Binding Oran}" />
+                                        <TextBlock Classes="kucuk" Text="{Binding Ek}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock Classes="altbaslik" Text="Misafir uyruğu" Margin="0,8,0,0" />
+                        <ItemsControl ItemsSource="{Binding Uyruklar}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:KirilimGorunumu">
+                                    <Grid ColumnDefinitions="130,*,90" Margin="0,0,0,8">
+                                        <TextBlock Text="{Binding Ad}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                        <ProgressBar Grid.Column="1" Classes="kirilim" Value="{Binding Oran}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Ek}" Classes="kucuk" HorizontalAlignment="Right"
+                                                   VerticalAlignment="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,16,*">
+                <!-- Ekstra hizmetler -->
+                <Border Classes="kart">
+                    <StackPanel Spacing="12">
+                        <TextBlock Classes="altbaslik" Text="Ekstra hizmet gelirleri" />
+                        <TextBlock Classes="soluk" IsVisible="{Binding EkstraYok}" Text="Bu dönemde ekstra hizmet satışı yok." />
+                        <ItemsControl ItemsSource="{Binding Ekstralar}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:KirilimGorunumu">
+                                    <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+                                        <StackPanel Spacing="4">
+                                            <TextBlock Text="{Binding Ad}" />
+                                            <ProgressBar Classes="kirilim" Value="{Binding Oran}" Margin="0,0,16,0" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Deger}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                                            <TextBlock Classes="kucuk" Text="{Binding Ek}" HorizontalAlignment="Right" />
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- ML.NET tahmini -->
+                <Border Grid.Column="2" Background="{DynamicResource Espresso}" CornerRadius="14" Padding="20">
+                    <StackPanel Spacing="12">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Border Width="30" Height="30" CornerRadius="15" Background="{DynamicResource Bal}">
+                                <PathIcon Width="13" Height="13" Foreground="#2E2420"
+                                          Data="F1 M12,2L14.5,9.5L22,12L14.5,14.5L12,22L9.5,14.5L2,12L9.5,9.5Z" />
+                            </Border>
+                            <TextBlock Text="Önümüzdeki 30 gün · doluluk tahmini" Foreground="White" FontSize="16"
+                                       FontWeight="SemiBold" VerticalAlignment="Center" />
+                        </StackPanel>
+
+                        <ProgressBar IsIndeterminate="True" Height="3" IsVisible="{Binding TahminYukleniyor}" />
+
+                        <UniformGrid Columns="3">
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="Beklenen ortalama" Foreground="#C4B2A3" FontSize="11" />
+                                <TextBlock Text="{Binding TahminOrtalama}" Foreground="White" FontSize="22" FontWeight="Bold" />
+                            </StackPanel>
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="En yoğun gün" Foreground="#C4B2A3" FontSize="11" />
+                                <TextBlock Text="{Binding TahminZirve}" Foreground="White" FontSize="13" FontWeight="SemiBold"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="Beklenen oda geliri" Foreground="#C4B2A3" FontSize="11" />
+                                <TextBlock Text="{Binding TahminGelir}" Foreground="White" FontSize="16" FontWeight="Bold" />
+                            </StackPanel>
+                        </UniformGrid>
+
+                        <ItemsControl ItemsSource="{Binding Tahminler}" Height="150">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="1" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:TahminCubugu">
+                                    <DockPanel Margin="1,0" ToolTip.Tip="{Binding Ipucu}" Background="Transparent">
+                                        <TextBlock DockPanel.Dock="Bottom" Text="{Binding Etiket}" FontSize="9" Foreground="#C4B2A3"
+                                                   HorizontalAlignment="Left" TextWrapping="NoWrap" ClipToBounds="False" Margin="0,6,0,0"
+                                                   Height="14" />
+                                        <Panel VerticalAlignment="Bottom" Height="{Binding Yukseklik}">
+                                            <Border Classes="tahmin" Classes.haftasonu="{Binding HaftaSonu}" />
+                                            <Border Background="#D9A45E" CornerRadius="2,2,0,0" VerticalAlignment="Bottom"
+                                                    Height="{Binding RezerveYukseklik}" />
+                                        </Panel>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <StackPanel Orientation="Horizontal" Spacing="16">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Border Width="10" Height="10" CornerRadius="2" Background="#D9A45E" />
+                                <TextBlock Text="Kesin rezervasyon" Foreground="#C4B2A3" FontSize="11" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Border Width="10" Height="10" CornerRadius="2" Background="#F1DACB" />
+                                <TextBlock Text="ML.NET tahmini (cuma-cumartesi koyu)" Foreground="#C4B2A3" FontSize="11" />
+                            </StackPanel>
+                        </StackPanel>
+                        <TextBlock Text="{Binding TahminNotu}" Foreground="#C4B2A3" FontSize="11" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

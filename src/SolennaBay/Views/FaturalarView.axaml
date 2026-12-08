@@ -1,0 +1,75 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SolennaBay.ViewModels"
+             x:Class="SolennaBay.Views.FaturalarView"
+             x:DataType="vm:FaturalarViewModel">
+
+    <DockPanel Margin="32,28">
+
+        <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,16">
+            <TextBlock Classes="soluk" Text="{Binding Ozet}" />
+            <TextBlock Classes="baslik" Text="Faturalar" />
+        </StackPanel>
+
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,12,Auto" Margin="0,0,0,12">
+            <TextBox Text="{Binding Arama}" Watermark="Fatura no, rezervasyon no veya misafir adı…">
+                <TextBox.KeyBindings>
+                    <KeyBinding Gesture="Enter" Command="{Binding YukleCommand}" />
+                </TextBox.KeyBindings>
+            </TextBox>
+            <Button Grid.Column="2" Classes="ikincil" Content="Ara" Command="{Binding YukleCommand}" />
+        </Grid>
+
+        <TextBlock DockPanel.Dock="Top" Classes="soluk" Margin="0,0,0,10" FontSize="12" TextWrapping="Wrap">
+            <Run Text="PDF faturalar şu klasöre kaydedilir: " />
+            <Run Text="{Binding Klasor}" FontWeight="SemiBold" />
+        </TextBlock>
+
+        <Border DockPanel.Dock="Top" Background="#EEF0E2" CornerRadius="10" Padding="14,10" Margin="0,0,0,8"
+                IsVisible="{Binding Mesaj, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <TextBlock Text="{Binding Mesaj}" Foreground="#55612F" TextWrapping="Wrap" />
+        </Border>
+        <Border DockPanel.Dock="Top" Background="#FBE9E3" CornerRadius="10" Padding="14,10" Margin="0,0,0,8"
+                IsVisible="{Binding HataMesaji, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <TextBlock Text="{Binding HataMesaji}" Foreground="#8C3F21" TextWrapping="Wrap" />
+        </Border>
+        <ProgressBar DockPanel.Dock="Top" IsIndeterminate="True" Height="3" Margin="0,0,0,8"
+                     IsVisible="{Binding Yukleniyor}" />
+
+        <Border Classes="kart" Padding="8">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top" ColumnDefinitions="1.4*,*,1.6*,1.2*,0.6*,1.2*,Auto" Margin="12,6,12,8">
+                    <TextBlock Classes="soluk" FontSize="12" Text="Fatura no" />
+                    <TextBlock Grid.Column="1" Classes="soluk" FontSize="12" Text="Tarih" />
+                    <TextBlock Grid.Column="2" Classes="soluk" FontSize="12" Text="Misafir" />
+                    <TextBlock Grid.Column="3" Classes="soluk" FontSize="12" Text="Rezervasyon" />
+                    <TextBlock Grid.Column="4" Classes="soluk" FontSize="12" Text="Oda" />
+                    <TextBlock Grid.Column="5" Classes="soluk" FontSize="12" Text="Toplam (KDV dahil)" />
+                </Grid>
+                <ScrollViewer>
+                    <ItemsControl ItemsSource="{Binding Faturalar}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:FaturaSatiri">
+                                <Border BorderBrush="#F3ECE2" BorderThickness="0,1,0,0" Padding="12,8">
+                                    <Grid ColumnDefinitions="1.4*,*,1.6*,1.2*,0.6*,1.2*,Auto">
+                                        <TextBlock Text="{Binding FaturaNo}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Tarih}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Misafir}" VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Grid.Column="3" Text="{Binding RezervasyonNo}" VerticalAlignment="Center"
+                                                   Foreground="#6E625A" />
+                                        <TextBlock Grid.Column="4" Text="{Binding Oda}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="5" Text="{Binding Toplam}" FontWeight="SemiBold"
+                                                   VerticalAlignment="Center" />
+                                        <Button Grid.Column="6" Classes="ikincil" Content="PDF" MinHeight="34"
+                                                Padding="14,0" Command="{Binding PdfCommand}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,154 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SolennaBay.ViewModels"
+             x:Class="SolennaBay.Views.RezervasyonlarimView"
+             x:DataType="vm:RezervasyonlarimViewModel">
+
+    <ScrollViewer>
+        <StackPanel Margin="40,24,40,40" Spacing="20">
+
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Classes="baslik" Text="Rezervasyonlarım" VerticalAlignment="Center" />
+                <Border Grid.Column="1" Background="{DynamicResource Kum}" CornerRadius="12" Padding="4">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <Button Classes="sekme" Classes.secili="{Binding YaklasanSecili}" Content="{Binding YaklasanBaslik}"
+                                MinHeight="36" Command="{Binding YaklasanGosterCommand}" />
+                        <Button Classes="sekme" Classes.secili="{Binding GecmisSecili}" Content="{Binding GecmisBaslik}"
+                                MinHeight="36" Command="{Binding GecmisGosterCommand}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Background="#EEF0E2" CornerRadius="10" Padding="14,10"
+                    IsVisible="{Binding Mesaj, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock Text="{Binding Mesaj}" Foreground="#55612F" TextWrapping="Wrap" />
+            </Border>
+            <Border Background="#FBE9E3" CornerRadius="10" Padding="14,10"
+                    IsVisible="{Binding HataMesaji, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock Text="{Binding HataMesaji}" Foreground="#8C3F21" TextWrapping="Wrap" />
+            </Border>
+
+            <Grid ColumnDefinitions="*,24,380">
+
+                <!-- ===== Rezervasyon kartları ===== -->
+                <StackPanel Spacing="16">
+                    <Border Classes="kart" Padding="24" IsVisible="{Binding Bos}">
+                        <StackPanel Spacing="10">
+                            <TextBlock Classes="altbaslik" Text="Burada henüz bir rezervasyon yok" />
+                            <TextBlock Classes="soluk" FontSize="14" TextWrapping="Wrap"
+                                       Text="Ege'nin en güzel gün batımları için tarihinizi seçin." />
+                            <Button Classes="birincil" Content="Oda Ara" HorizontalAlignment="Left" Command="{Binding OdaAraCommand}" />
+                        </StackPanel>
+                    </Border>
+
+                    <ItemsControl ItemsSource="{Binding Kartlar}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:RezervasyonKarti">
+                                <Border Classes="kart" Padding="0" Margin="0,0,0,16" ClipToBounds="True">
+                                    <StackPanel>
+                                        <Border Background="{DynamicResource Espresso}" Padding="22,16">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <StackPanel Spacing="2">
+                                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                                        <TextBlock Text="{Binding RezervasyonNo}" Foreground="White" FontSize="20"
+                                                                   FontWeight="Bold" VerticalAlignment="Center" />
+                                                        <Border Classes="rdurum" Classes.konakliyor="{Binding Konakliyor}"
+                                                                Classes.onayli="{Binding Onayli}" Classes.opsiyonlu="{Binding Opsiyonlu}"
+                                                                Classes.tamamlandi="{Binding Tamamlandi}" Classes.iptal="{Binding Iptal}">
+                                                            <TextBlock Text="{Binding DurumAdi}" />
+                                                        </Border>
+                                                    </StackPanel>
+                                                    <TextBlock Text="{Binding Oda}" Foreground="#DCCDC0" FontSize="13" />
+                                                </StackPanel>
+                                                <TextBlock Grid.Column="1" Text="{Binding GeriSayim}" Foreground="White"
+                                                           FontFamily="{DynamicResource BaslikFontu}" FontSize="20"
+                                                           VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Border>
+
+                                        <StackPanel Margin="22,16" Spacing="14">
+                                            <Grid ColumnDefinitions="2*,*,*,*">
+                                                <StackPanel>
+                                                    <TextBlock Classes="soluk" Text="Tarihler" />
+                                                    <TextBlock Text="{Binding Tarihler}" FontWeight="SemiBold" />
+                                                    <TextBlock Classes="soluk" FontSize="12" Text="{Binding Gece}" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="1">
+                                                    <TextBlock Classes="soluk" Text="Toplam" />
+                                                    <TextBlock Text="{Binding Toplam}" FontWeight="SemiBold" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="2">
+                                                    <TextBlock Classes="soluk" Text="Ödenen" />
+                                                    <TextBlock Text="{Binding Odenen}" FontWeight="SemiBold" Foreground="#55612F" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="3">
+                                                    <TextBlock Classes="soluk" Text="Kalan" />
+                                                    <TextBlock Text="{Binding Kalan}" FontWeight="SemiBold" />
+                                                </StackPanel>
+                                            </Grid>
+
+                                            <TextBlock Classes="soluk" FontSize="12" Text="{Binding Ekstralar}" TextWrapping="Wrap"
+                                                       IsVisible="{Binding Ekstralar, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+                                            <WrapPanel>
+                                                <Button Classes="birincil" Content="Online Check-in" Margin="0,0,10,0"
+                                                        IsVisible="{Binding CheckInYapilabilir}" Command="{Binding CheckInCommand}" />
+                                                <Button Classes="ikincil" Content="Kalan Tutarı Öde" Margin="0,0,10,0"
+                                                        IsVisible="{Binding OdemeYapilabilir}" Command="{Binding OdemeCommand}" />
+                                                <Button Classes="ikincil" Content="Fatura (PDF)" Margin="0,0,10,0"
+                                                        IsVisible="{Binding FaturaVar}" Command="{Binding FaturaCommand}" />
+                                                <Button Classes="ikincil" Content="Rezervasyonu İptal Et" Foreground="#8C3F21"
+                                                        IsVisible="{Binding IptalEdilebilir}" Command="{Binding IptalIsteCommand}" />
+                                            </WrapPanel>
+
+                                            <Border Background="#FBE9E3" CornerRadius="12" Padding="14" IsVisible="{Binding IptalOnayi}">
+                                                <StackPanel Spacing="10">
+                                                    <TextBlock Foreground="#8C3F21" FontSize="13" TextWrapping="Wrap"
+                                                               Text="Rezervasyonunuz iptal edilsin mi? Ücretsiz iptal süresi içinde olduğunuz için ön ödemeniz iade edilir." />
+                                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                                        <Button Classes="ikincil" Content="Vazgeç" Command="{Binding IptalVazgecCommand}" />
+                                                        <Button Classes="birincil" Content="Evet, İptal Et" Command="{Binding IptalOnaylaCommand}" />
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Border>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <!-- ===== Konaklamanıza ekleyin ===== -->
+                <Border Grid.Column="2" Classes="kart" VerticalAlignment="Top">
+                    <StackPanel Spacing="12">
+                        <TextBlock Classes="altbaslik" Text="Konaklamanıza ekleyin" />
+                        <TextBlock Classes="soluk" TextWrapping="Wrap" IsVisible="{Binding HizmetHedefi, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                            <Run Text="Eklenecek rezervasyon: " />
+                            <Run Text="{Binding HizmetHedefi}" FontWeight="SemiBold" />
+                        </TextBlock>
+                        <TextBlock Classes="soluk" TextWrapping="Wrap" IsVisible="{Binding HizmetHedefi, Converter={x:Static StringConverters.IsNullOrEmpty}}"
+                                   Text="Hizmet eklemek için aktif bir rezervasyonunuz olmalı." />
+                        <ItemsControl ItemsSource="{Binding Hizmetler}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:HizmetKarti">
+                                    <Border BorderBrush="#F3ECE2" BorderThickness="0,1,0,0" Padding="0,12">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <StackPanel Spacing="2">
+                                                <TextBlock Text="{Binding Ad}" FontWeight="SemiBold" />
+                                                <TextBlock Classes="soluk" FontSize="12" Text="{Binding Aciklama}" TextWrapping="Wrap" />
+                                                <TextBlock Text="{Binding Fiyat}" FontWeight="Bold" FontSize="13" Margin="0,2,0,0" />
+                                            </StackPanel>
+                                            <Button Grid.Column="1" Classes="ikincil" Content="Ekle" MinHeight="34" Padding="14,0"
+                                                    VerticalAlignment="Center" Command="{Binding EkleCommand}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
