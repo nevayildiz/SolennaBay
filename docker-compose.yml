@@ -1,0 +1,27 @@
+# Solenna Bay veritabanı: projeye ait, VTYS laboratuvar konteynerlerinden bağımsız PostgreSQL.
+#
+#   docker compose up -d        → başlatır. İLK çalıştırmada database/ klasöründeki
+#                                 01, 02, 03 betikleri sırayla otomatik çalışır (~30 sn).
+#   docker compose down         → durdurur (veriler kalır)
+#   docker compose down -v      → verileri de siler; sonraki "up" örnek veriyi baştan kurar
+#
+# Kullanıcı adı ve şifre .env dosyasından okunur (.env repoya yüklenmez, örneği: .env.example).
+services:
+  veritabani:
+    image: postgres:16
+    container_name: solennabay-db
+    restart: unless-stopped            # Docker açılınca kendiliğinden başlar
+    environment:
+      POSTGRES_DB: solennabay
+      POSTGRES_USER: ${DB_KULLANICI:-solenna}
+      POSTGRES_PASSWORD: ${DB_SIFRE:?.env dosyasinda DB_SIFRE tanimli olmali (.env.example dosyasina bakin)}
+      TZ: Europe/Istanbul              # örnek veri "bugün"e göre üretilir; uygulamayla aynı saat dilimi
+    command: ["postgres", "-c", "timezone=Europe/Istanbul"]
+    ports:
+      - "5433:5432"                    # 5432'yi kullanan ders konteynerleriyle çakışmasın diye 5433
+    volumes:
+      - solennabay_veri:/var/lib/postgresql/data
+      - ./database:/docker-entrypoint-initdb.d:ro
+
+volumes:
+  solennabay_veri:

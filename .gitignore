@@ -1,0 +1,18 @@
+# Derleme çıktıları
+bin/
+obj/
+
+# IDE ayarları
+.idea/
+.vs/
+*.user
+*.DotSettings.user
+
+# macOS
+.DS_Store
+
+# GİZLİ BİLGİLER: veritabanı şifresi ve yapay zeka API anahtarı burada.
+# Repoda yalnızca örnek dosya (appsettings.example.json) bulunur.
+appsettings.json
+appsettings.*.local.json
+.env
