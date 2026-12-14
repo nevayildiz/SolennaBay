@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SolennaBay.Views.DilSecici"
+             ToolTip.Tip="Türkçe / English">
+
+    <!-- Dil seçici: TR | EN. Açık zeminde kum rengi, koyu menüde (Koyu="True") kahverengi -->
+    <UserControl.Styles>
+        <Style Selector="Border#Zemin">
+            <Setter Property="Background" Value="#EFE6D8" />
+        </Style>
+        <Style Selector="Border#Zemin.koyu">
+            <Setter Property="Background" Value="#43352E" />
+        </Style>
+        <Style Selector="Button.dil">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#6E625A" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="MinHeight" Value="28" />
+            <Setter Property="MinWidth" Value="38" />
+            <Setter Property="Padding" Value="8,4" />
+            <Setter Property="CornerRadius" Value="7" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.dil:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#E3D6C5" />
+            <Setter Property="Foreground" Value="#2B2420" />
+        </Style>
+        <Style Selector="Button.dil.secili">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Foreground" Value="#2B2420" />
+        </Style>
+        <Style Selector="Button.dil.secili:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="White" />
+        </Style>
+        <Style Selector="Border#Zemin.koyu Button.dil">
+            <Setter Property="Foreground" Value="#DCCDC0" />
+        </Style>
+        <Style Selector="Border#Zemin.koyu Button.dil:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#55463E" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Border#Zemin.koyu Button.dil.secili">
+            <Setter Property="Background" Value="#D9A45E" />
+            <Setter Property="Foreground" Value="#2B2420" />
+        </Style>
+        <Style Selector="Border#Zemin.koyu Button.dil.secili:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#D9A45E" />
+        </Style>
+    </UserControl.Styles>
+
+    <Border x:Name="Zemin" CornerRadius="9" Padding="3" HorizontalAlignment="Left">
+        <StackPanel Orientation="Horizontal" Spacing="2">
+            <Button x:Name="TrDugme" Classes="dil" Content="TR" Click="Turkce_Click" />
+            <Button x:Name="EnDugme" Classes="dil" Content="EN" Click="Ingilizce_Click" />
+        </StackPanel>
+    </Border>
+</UserControl>
