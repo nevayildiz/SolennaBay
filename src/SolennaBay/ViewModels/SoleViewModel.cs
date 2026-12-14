@@ -36,45 +36,45 @@ public partial class SoleViewModel : ViewModelBase
 
         if (misafirId is null)
         {
-            Baslik = "Sole · Yapay Zeka Asistanı";
+            Baslik = Dil.T("Sole · Yapay Zeka Asistanı");
             Oneriler = new()
             {
-                "Bugün otelde durum nasıl?",
-                "Yarın kimler giriş yapıyor?",
-                "Bu hafta sonu 2 kişilik deniz manzaralı boş oda var mı?",
-                "Geçen ay gelirimiz ne kadardı?",
-                "Önümüzdeki 2 hafta doluluk tahmini nedir?"
+                Dil.T("Bugün otelde durum nasıl?"),
+                Dil.T("Yarın kimler giriş yapıyor?"),
+                Dil.T("Bu hafta sonu 2 kişilik deniz manzaralı boş oda var mı?"),
+                Dil.T("Geçen ay gelirimiz ne kadardı?"),
+                Dil.T("Önümüzdeki 2 hafta doluluk tahmini nedir?")
             };
             Mesajlar.Add(new SohbetMesaji(
-                $"Merhaba{(ad is null ? "" : " " + ad)}! Ben Sole. Müsaitlik, doluluk, gelir, misafirler ve rezervasyonlar hakkında " +
-                "sorularını otelin veritabanına bakarak yanıtlayabilirim. Ne öğrenmek istersin?", kullanici: false));
+                Dil.F("Merhaba{0}! Ben Sole. Müsaitlik, doluluk, gelir, misafirler ve rezervasyonlar hakkında sorularını otelin veritabanına bakarak yanıtlayabilirim. Ne öğrenmek istersin?",
+                    ad is null ? "" : " " + ad), kullanici: false));
         }
         else
         {
-            Baslik = "Sole · Dijital Konsiyerj";
+            Baslik = Dil.T("Sole · Dijital Konsiyerj");
             Oneriler = new()
             {
-                "Check-in saat kaçta?",
-                "Geç çıkış yapabilir miyim?",
-                "Spa'da neler var?",
-                "Havalimanı transferi ne kadar?",
-                "Bu hafta sonu boş oda var mı?"
+                Dil.T("Check-in saat kaçta?"),
+                Dil.T("Geç çıkış yapabilir miyim?"),
+                Dil.T("Spa'da neler var?"),
+                Dil.T("Havalimanı transferi ne kadar?"),
+                Dil.T("Bu hafta sonu boş oda var mı?")
             };
             if (misafirId == 0)
             {
                 // Giriş yapmamış ziyaretçi: kendi konaklamasıyla ilgili öneri yerine oda sorusu
-                Oneriler.Remove("Geç çıkış yapabilir miyim?");
-                Oneriler.Insert(1, "Deniz manzaralı odalarınız hangileri?");
+                Oneriler.Remove(Dil.T("Geç çıkış yapabilir miyim?"));
+                Oneriler.Insert(1, Dil.T("Deniz manzaralı odalarınız hangileri?"));
             }
             Mesajlar.Add(new SohbetMesaji(
-                $"Merhaba{(ad is null ? "" : " " + ad)}! Ben Sole, Solenna Bay'in dijital konsiyerjiyim. Konaklamanız, otel hizmetleri, " +
-                "spa, restoran veya boş odalar hakkında ne sormak isterseniz yardımcı olurum.", kullanici: false));
+                Dil.F("Merhaba{0}! Ben Sole, Solenna Bay'in dijital konsiyerjiyim. Konaklamanız, otel hizmetleri, spa, restoran veya boş odalar hakkında ne sormak isterseniz yardımcı olurum.",
+                    ad is null ? "" : " " + ad), kullanici: false));
         }
 
         if (!AsistanServisi.Hazir)
             Mesajlar.Add(new SohbetMesaji(
-                "Henüz yapay zeka bağlantısı ayarlanmamış. appsettings.json içinde \"ApiAnahtari\" alanına Google AI Studio'dan " +
-                "aldığın ücretsiz Gemini anahtarını yazıp uygulamayı yeniden başlat.", kullanici: false, hata: true));
+                Dil.T("Henüz yapay zeka bağlantısı ayarlanmamış. appsettings.json içinde \"ApiAnahtari\" alanına Google AI Studio'dan aldığın ücretsiz Gemini anahtarını yazıp uygulamayı yeniden başlat."),
+                kullanici: false, hata: true));
     }
 
     public ObservableCollection<SohbetMesaji> Mesajlar { get; } = new();
@@ -113,7 +113,7 @@ public partial class SoleViewModel : ViewModelBase
         Dusunuyor = true;
         try
         {
-            DurumMetni = "Sole soruyu düşünüyor…";
+            DurumMetni = Dil.T("Sole soruyu düşünüyor…");
             var ilerleme = new Progress<string>(m => DurumMetni = m); // arayüz iş parçacığında çalışır
             var cevap = await _asistan.SorAsync(soru, ilerleme);
             Mesajlar.Add(new SohbetMesaji(cevap, kullanici: false));
@@ -124,7 +124,7 @@ public partial class SoleViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            Mesajlar.Add(new SohbetMesaji("Beklenmeyen bir hata oluştu: " + ex.Message, kullanici: false, hata: true));
+            Mesajlar.Add(new SohbetMesaji(Dil.T("Beklenmeyen bir hata oluştu: ") + ex.Message, kullanici: false, hata: true));
         }
         finally
         {

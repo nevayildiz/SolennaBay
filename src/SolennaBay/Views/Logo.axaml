@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:SolennaBay.Ceviri"
              x:Class="SolennaBay.Views.Logo"
              x:CompileBindings="False">
     <!-- Ufukta güneş ve iki dalga. Rengi Foreground, ikon boyutu Boyut ile değişir.
@@ -15,9 +16,9 @@
             </Canvas>
         </Viewbox>
         <StackPanel VerticalAlignment="Center" Spacing="3">
-            <TextBlock Text="Solenna Bay" FontFamily="{DynamicResource BaslikFontu}" FontSize="22"
+            <TextBlock Text="{c:T 'Solenna Bay'}" FontFamily="{DynamicResource BaslikFontu}" FontSize="22"
                        Foreground="{Binding $parent[UserControl].Foreground}" />
-            <TextBlock Text="HOTEL &amp; SPA · BODRUM" FontSize="10" Opacity="0.75"
+            <TextBlock Text="{c:T 'HOTEL &amp; SPA · BODRUM'}" FontSize="10" Opacity="0.75"
                        Foreground="{Binding $parent[UserControl].Foreground}" />
         </StackPanel>
     </StackPanel>

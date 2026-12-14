@@ -13,7 +13,7 @@ namespace SolennaBay.Services;
 /// </summary>
 public static class FaturaPdfServisi
 {
-    private static readonly CultureInfo Tr = new("tr-TR");
+    private static CultureInfo Tr => Dil.Kultur;
 
     private const string Espresso = "#2E2420";
     private const string Terrakota = "#A94F2C";
@@ -70,10 +70,10 @@ public static class FaturaPdfServisi
 
                 satir.ConstantItem(210).Column(sag =>
                 {
-                    sag.Item().AlignRight().Text("FATURA").FontSize(22).Bold();
+                    sag.Item().AlignRight().Text(Dil.T("FATURA")).FontSize(22).Bold();
                     sag.Item().AlignRight().Text($"No: {f.FaturaNo}");
-                    sag.Item().AlignRight().Text($"Tarih: {f.KesimTarihi.ToLocalTime():dd.MM.yyyy HH:mm}");
-                    sag.Item().AlignRight().Text($"Rezervasyon: {f.Rezervasyon.RezervasyonNo}");
+                    sag.Item().AlignRight().Text(Dil.F("Tarih: {0:dd.MM.yyyy HH:mm}", f.KesimTarihi.ToLocalTime()));
+                    sag.Item().AlignRight().Text(Dil.F("Rezervasyon: {0}", f.Rezervasyon.RezervasyonNo));
                 });
             });
             sutun.Item().PaddingTop(14).LineHorizontal(1.5f).LineColor(Terrakota);
@@ -94,9 +94,9 @@ public static class FaturaPdfServisi
             {
                 satir.RelativeItem().Element(Kutu).Column(k =>
                 {
-                    k.Item().Text("MİSAFİR").FontSize(8).Bold().FontColor(Soluk);
+                    k.Item().Text(Dil.T("MİSAFİR")).FontSize(8).Bold().FontColor(Soluk);
                     k.Item().PaddingTop(4).Text(m.AdSoyad).FontSize(12).Bold();
-                    k.Item().Text(m.TcKimlikNo is not null ? $"T.C. {Maskele(m.TcKimlikNo)}" : $"Pasaport {m.PasaportNo} · {m.Uyruk}");
+                    k.Item().Text(m.TcKimlikNo is not null ? $"T.C. {Maskele(m.TcKimlikNo)}" : Dil.F("Pasaport {0} · {1}", m.PasaportNo, m.Uyruk));
                     if (!string.IsNullOrEmpty(m.Telefon)) k.Item().Text(m.Telefon);
                     if (!string.IsNullOrEmpty(m.Eposta)) k.Item().Text(m.Eposta);
                 });
@@ -105,11 +105,12 @@ public static class FaturaPdfServisi
 
                 satir.RelativeItem().Element(Kutu).Column(k =>
                 {
-                    k.Item().Text("KONAKLAMA").FontSize(8).Bold().FontColor(Soluk);
-                    k.Item().PaddingTop(4).Text($"Oda {r.Oda.OdaNo} · {r.Oda.OdaTipi.Ad}").FontSize(12).Bold();
-                    k.Item().Text($"Giriş: {r.GirisTarihi.ToString("d MMMM yyyy", Tr)}");
-                    k.Item().Text($"Çıkış: {r.CikisTarihi.ToString("d MMMM yyyy", Tr)}");
-                    k.Item().Text($"{r.GeceSayisi} gece · {r.Yetiskin} yetişkin{(r.Cocuk > 0 ? $", {r.Cocuk} çocuk" : "")}");
+                    k.Item().Text(Dil.T("KONAKLAMA")).FontSize(8).Bold().FontColor(Soluk);
+                    k.Item().PaddingTop(4).Text(Dil.F("Oda {0} · {1}", r.Oda.OdaNo, Dil.T(r.Oda.OdaTipi.Ad))).FontSize(12).Bold();
+                    k.Item().Text(Dil.F("Giriş: {0}", r.GirisTarihi.ToString("d MMMM yyyy", Tr)));
+                    k.Item().Text(Dil.F("Çıkış: {0}", r.CikisTarihi.ToString("d MMMM yyyy", Tr)));
+                    k.Item().Text(Dil.Sayi(r.GeceSayisi, "{0} gece", "{0} night") + " · " + Dil.F("{0} yetişkin", r.Yetiskin) +
+                        (r.Cocuk > 0 ? ", " + Dil.F("{0} çocuk", r.Cocuk) : ""));
                 });
             });
 
@@ -126,20 +127,20 @@ public static class FaturaPdfServisi
 
                 tablo.Header(b =>
                 {
-                    b.Cell().Element(BaslikHucresi).Text("Açıklama");
-                    b.Cell().Element(BaslikHucresi).AlignRight().Text("Adet");
-                    b.Cell().Element(BaslikHucresi).AlignRight().Text("Birim Fiyat");
-                    b.Cell().Element(BaslikHucresi).AlignRight().Text("Tutar");
+                    b.Cell().Element(BaslikHucresi).Text(Dil.T("Açıklama"));
+                    b.Cell().Element(BaslikHucresi).AlignRight().Text(Dil.T("Adet"));
+                    b.Cell().Element(BaslikHucresi).AlignRight().Text(Dil.T("Birim Fiyat"));
+                    b.Cell().Element(BaslikHucresi).AlignRight().Text(Dil.T("Tutar"));
                 });
 
-                tablo.Cell().Element(Hucre).Text($"Konaklama · {r.Oda.OdaTipi.Ad}");
-                tablo.Cell().Element(Hucre).AlignRight().Text($"{r.GeceSayisi} gece");
+                tablo.Cell().Element(Hucre).Text(Dil.F("Konaklama · {0}", Dil.T(r.Oda.OdaTipi.Ad)));
+                tablo.Cell().Element(Hucre).AlignRight().Text(Dil.Sayi(r.GeceSayisi, "{0} gece", "{0} night"));
                 tablo.Cell().Element(Hucre).AlignRight().Text(TL(r.GecelikFiyat));
                 tablo.Cell().Element(Hucre).AlignRight().Text(TL(r.ToplamTutar));
 
                 foreach (var e in r.Ekstralar.OrderBy(x => x.Tarih))
                 {
-                    tablo.Cell().Element(Hucre).Text($"{e.EkstraHizmet.Ad} ({e.Tarih.ToLocalTime():dd.MM})");
+                    tablo.Cell().Element(Hucre).Text($"{Dil.T(e.EkstraHizmet.Ad)} ({e.Tarih.ToLocalTime():dd.MM})");
                     tablo.Cell().Element(Hucre).AlignRight().Text(e.Adet.ToString());
                     tablo.Cell().Element(Hucre).AlignRight().Text(TL(e.BirimFiyat));
                     tablo.Cell().Element(Hucre).AlignRight().Text(TL(e.Tutar));
@@ -149,16 +150,16 @@ public static class FaturaPdfServisi
             // Toplamlar
             sutun.Item().AlignRight().Width(250).Column(t =>
             {
-                ToplamSatiri(t, "Ara toplam", TL(f.AraToplam), false);
-                ToplamSatiri(t, $"KDV (%{f.KdvOrani * 100:0})", TL(f.Kdv), false);
+                ToplamSatiri(t, Dil.T("Ara toplam"), TL(f.AraToplam), false);
+                ToplamSatiri(t, Dil.F("KDV ({0})", Dil.Yuzde((f.KdvOrani * 100).ToString("0"))), TL(f.Kdv), false);
                 t.Item().PaddingVertical(4).LineHorizontal(1).LineColor(Kenar);
-                ToplamSatiri(t, "GENEL TOPLAM", TL(f.Toplam), true);
+                ToplamSatiri(t, Dil.T("GENEL TOPLAM"), TL(f.Toplam), true);
             });
 
             // Ödemeler
             sutun.Item().Column(o =>
             {
-                o.Item().Text("ÖDEMELER").FontSize(8).Bold().FontColor(Soluk);
+                o.Item().Text(Dil.T("ÖDEMELER")).FontSize(8).Bold().FontColor(Soluk);
                 foreach (var odeme in r.Odemeler.OrderBy(x => x.Tarih))
                 {
                     o.Item().PaddingTop(4).Row(s =>
@@ -171,7 +172,7 @@ public static class FaturaPdfServisi
                 var kalan = f.Toplam - r.Odemeler.Sum(x => x.Tutar);
                 o.Item().PaddingTop(6).Row(s =>
                 {
-                    s.RelativeItem().Text("Kalan bakiye").Bold();
+                    s.RelativeItem().Text(Dil.T("Kalan bakiye")).Bold();
                     s.ConstantItem(120).AlignRight().Text(TL(Math.Max(0, kalan))).Bold();
                 });
             });
@@ -185,17 +186,17 @@ public static class FaturaPdfServisi
             s.Item().LineHorizontal(0.5f).LineColor(Kenar);
             s.Item().PaddingTop(6).Row(r =>
             {
-                r.RelativeItem().Text("Bizi tercih ettiğiniz için teşekkür ederiz. Yine bekleriz!").FontSize(8).FontColor(Soluk);
+                r.RelativeItem().Text(Dil.T("Bizi tercih ettiğiniz için teşekkür ederiz. Yine bekleriz!")).FontSize(8).FontColor(Soluk);
                 r.ConstantItem(80).AlignRight().Text(t =>
                 {
-                    t.Span("Sayfa ").FontSize(8).FontColor(Soluk);
+                    t.Span(Dil.T("Sayfa ")).FontSize(8).FontColor(Soluk);
                     t.CurrentPageNumber().FontSize(8).FontColor(Soluk);
                     t.Span(" / ").FontSize(8).FontColor(Soluk);
                     t.TotalPages().FontSize(8).FontColor(Soluk);
                 });
             });
             s.Item().PaddingTop(2)
-             .Text("Bu belge Solenna Bay otel otomasyonu (NTP dönem projesi) tarafından üretilmiş örnek bir faturadır; mali değeri yoktur.")
+             .Text(Dil.T("Bu belge Solenna Bay otel otomasyonu (NTP dönem projesi) tarafından üretilmiş örnek bir faturadır; mali değeri yoktur."))
              .FontSize(7).FontColor(Soluk);
         });
     }
@@ -231,10 +232,10 @@ public static class FaturaPdfServisi
 
     private static string OdemeAdi(OdemeYontemi y) => y switch
     {
-        OdemeYontemi.Nakit => "Nakit",
-        OdemeYontemi.Kart => "Kredi kartı",
-        OdemeYontemi.Havale => "Havale / EFT",
-        OdemeYontemi.Online => "Online ödeme",
+        OdemeYontemi.Nakit => Dil.T("Nakit"),
+        OdemeYontemi.Kart => Dil.T("Kredi kartı"),
+        OdemeYontemi.Havale => Dil.T("Havale / EFT"),
+        OdemeYontemi.Online => Dil.T("Online ödeme"),
         _ => y.ToString()
     };
 }

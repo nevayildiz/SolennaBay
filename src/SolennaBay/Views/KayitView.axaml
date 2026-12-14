@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:SolennaBay.Ceviri"
              xmlns:vm="using:SolennaBay.ViewModels"
              xmlns:v="using:SolennaBay.Views"
              x:Class="SolennaBay.Views.KayitView"
@@ -23,10 +24,10 @@
             <DockPanel Margin="48,44">
                 <v:Logo DockPanel.Dock="Top" Boyut="44" Foreground="White" HorizontalAlignment="Left" />
                 <StackPanel VerticalAlignment="Bottom" Spacing="12" MaxWidth="380" HorizontalAlignment="Left">
-                    <TextBlock Text="Solenna Bay ailesine katılın" TextWrapping="Wrap" Foreground="White"
+                    <TextBlock Text="{c:T 'Solenna Bay ailesine katılın'}" TextWrapping="Wrap" Foreground="White"
                                FontFamily="{DynamicResource BaslikFontu}" FontSize="36" />
                     <TextBlock TextWrapping="Wrap" FontSize="14" LineHeight="21" Foreground="#F3EBE3"
-                               Text="Hesabınızla oda arayabilir, rezervasyon yapabilir, konaklamanıza hizmet ekleyebilir ve dijital konsiyerjimiz Sole ile konuşabilirsiniz." />
+                               Text="{c:T 'Hesabınızla oda arayabilir, rezervasyon yapabilir, konaklamanıza hizmet ekleyebilir ve dijital konsiyerjimiz Sole ile konuşabilirsiniz.'}" />
                 </StackPanel>
             </DockPanel>
         </Panel>
@@ -35,63 +36,63 @@
         <ScrollViewer Grid.Column="1">
             <StackPanel Width="460" Margin="0,48" HorizontalAlignment="Center" Spacing="16">
                 <StackPanel Spacing="6">
-                    <TextBlock Classes="baslik" Text="Hesap oluşturun" />
+                    <TextBlock Classes="baslik" Text="{c:T 'Hesap oluşturun'}" />
                     <TextBlock Classes="soluk" FontSize="14" TextWrapping="Wrap"
-                               Text="Daha önce otelimizde konakladıysanız aynı kimlik numarasıyla kayıt olun; geçmiş konaklamalarınız hesabınızda görünür." />
+                               Text="{c:T 'Daha önce otelimizde konakladıysanız aynı kimlik numarasıyla kayıt olun; geçmiş konaklamalarınız hesabınızda görünür.'}" />
                 </StackPanel>
 
                 <Grid ColumnDefinitions="*,14,*">
                     <StackPanel>
-                        <TextBlock Classes="etiket" Text="AD" />
+                        <TextBlock Classes="etiket" Text="{c:T 'AD'}" />
                         <TextBox Text="{Binding Ad}" />
                     </StackPanel>
                     <StackPanel Grid.Column="2">
-                        <TextBlock Classes="etiket" Text="SOYAD" />
+                        <TextBlock Classes="etiket" Text="{c:T 'SOYAD'}" />
                         <TextBox Text="{Binding Soyad}" />
                     </StackPanel>
                 </Grid>
 
                 <Grid ColumnDefinitions="*,14,*">
                     <StackPanel>
-                        <TextBlock Classes="etiket" Text="E-POSTA" />
-                        <TextBox Text="{Binding Eposta}" Watermark="ornek@mail.com" />
+                        <TextBlock Classes="etiket" Text="{c:T 'E-POSTA'}" />
+                        <TextBox Text="{Binding Eposta}" Watermark="{c:T 'ornek@mail.com'}" />
                     </StackPanel>
                     <StackPanel Grid.Column="2">
-                        <TextBlock Classes="etiket" Text="TELEFON" />
-                        <TextBox Text="{Binding Telefon}" Watermark="05xx xxx xx xx" />
+                        <TextBlock Classes="etiket" Text="{c:T 'TELEFON'}" />
+                        <TextBox Text="{Binding Telefon}" Watermark="{c:T '05xx xxx xx xx'}" />
                     </StackPanel>
                 </Grid>
 
-                <CheckBox Content="T.C. vatandaşıyım" IsChecked="{Binding TurkVatandasi}" />
+                <CheckBox Content="{c:T 'T.C. vatandaşıyım'}" IsChecked="{Binding TurkVatandasi}" />
                 <StackPanel IsVisible="{Binding TurkVatandasi}">
-                    <TextBlock Classes="etiket" Text="T.C. KİMLİK NO" />
-                    <TextBox Text="{Binding TcKimlikNo}" MaxLength="11" Watermark="11 haneli kimlik numarası" />
+                    <TextBlock Classes="etiket" Text="{c:T 'T.C. KİMLİK NO'}" />
+                    <TextBox Text="{Binding TcKimlikNo}" MaxLength="11" Watermark="{c:T '11 haneli kimlik numarası'}" />
                 </StackPanel>
                 <Grid ColumnDefinitions="*,14,*" IsVisible="{Binding YabanciUyruklu}">
                     <StackPanel>
-                        <TextBlock Classes="etiket" Text="PASAPORT NO" />
+                        <TextBlock Classes="etiket" Text="{c:T 'PASAPORT NO'}" />
                         <TextBox Text="{Binding PasaportNo}" />
                     </StackPanel>
                     <StackPanel Grid.Column="2">
-                        <TextBlock Classes="etiket" Text="UYRUK" />
-                        <TextBox Text="{Binding Uyruk}" Watermark="ör. Almanya" />
+                        <TextBlock Classes="etiket" Text="{c:T 'UYRUK'}" />
+                        <TextBox Text="{Binding Uyruk}" Watermark="{c:T 'ör. Almanya'}" />
                     </StackPanel>
                 </Grid>
 
                 <Grid ColumnDefinitions="*,14,*">
                     <StackPanel>
-                        <TextBlock Classes="etiket" Text="ŞİFRE" />
-                        <TextBox Text="{Binding Sifre}" PasswordChar="•" Watermark="En az 6 karakter" />
+                        <TextBlock Classes="etiket" Text="{c:T 'ŞİFRE'}" />
+                        <TextBox Text="{Binding Sifre}" PasswordChar="•" Watermark="{c:T 'En az 6 karakter'}" />
                     </StackPanel>
                     <StackPanel Grid.Column="2">
-                        <TextBlock Classes="etiket" Text="ŞİFRE (TEKRAR)" />
+                        <TextBlock Classes="etiket" Text="{c:T 'ŞİFRE (TEKRAR)'}" />
                         <TextBox Text="{Binding SifreTekrar}" PasswordChar="•" />
                     </StackPanel>
                 </Grid>
 
                 <CheckBox IsChecked="{Binding KvkkOnay}">
                     <TextBlock TextWrapping="Wrap" FontSize="13"
-                               Text="Kişisel verilerimin rezervasyon ve konaklama işlemleri için işlenmesini kabul ediyorum (KVKK)." />
+                               Text="{c:T 'Kişisel verilerimin rezervasyon ve konaklama işlemleri için işlenmesini kabul ediyorum (KVKK).'}" />
                 </CheckBox>
 
                 <Border Background="#FBE9E3" CornerRadius="10" Padding="12,10"
@@ -99,9 +100,9 @@
                     <TextBlock Text="{Binding HataMesaji}" Foreground="#8C3F21" FontSize="13" TextWrapping="Wrap" />
                 </Border>
 
-                <Button Classes="birincil" Content="Hesabı Oluştur" HorizontalAlignment="Stretch" MinHeight="48"
+                <Button Classes="birincil" Content="{c:T 'Hesabı Oluştur'}" HorizontalAlignment="Stretch" MinHeight="48"
                         FontSize="15" Command="{Binding KayitOlCommand}" IsDefault="True" />
-                <Button Classes="ikincil" Content="‹ Giriş ekranına dön" HorizontalAlignment="Center"
+                <Button Classes="ikincil" Content="{c:T '‹ Giriş ekranına dön'}" HorizontalAlignment="Center"
                         Command="{Binding GirisEkraninaDonCommand}" />
             </StackPanel>
         </ScrollViewer>

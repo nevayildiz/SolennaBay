@@ -30,7 +30,7 @@ public partial class GirisViewModel : ViewModelBase
 
     /// <summary>Ziyaretçi bir oda seçip rezervasyon yapmak isterken buraya yönlendirildiyse gösterilir.</summary>
     public string? BekleyenNotu => _anaPencere.Bekleyen is { } b
-        ? $"{b.Tip.Ad} · {b.Giris.ToString("d MMM", Bicim.Tr)} – {b.Cikis.ToString("d MMM yyyy", Bicim.Tr)} için rezervasyonu tamamlamak üzere giriş yapın ya da hesap oluşturun. Seçiminiz saklandı."
+        ? Dil.F("{0} · {1} – {2} için rezervasyonu tamamlamak üzere giriş yapın ya da hesap oluşturun. Seçiminiz saklandı.", Dil.T(b.Tip.Ad), b.Giris.ToString("d MMM", Bicim.Tr), b.Cikis.ToString("d MMM yyyy", Bicim.Tr))
         : null;
 
     [RelayCommand]
@@ -64,7 +64,7 @@ public partial class GirisViewModel : ViewModelBase
 
         if (string.IsNullOrWhiteSpace(Eposta) || string.IsNullOrWhiteSpace(Sifre))
         {
-            HataMesaji = "E-posta ve şifre boş bırakılamaz.";
+            HataMesaji = Dil.T("E-posta ve şifre boş bırakılamaz.");
             return;
         }
 
@@ -77,25 +77,25 @@ public partial class GirisViewModel : ViewModelBase
                     _anaPencere.GirisBasarili();
                     break;
                 case GirisSonucu.HataliBilgi:
-                    HataMesaji = "E-posta veya şifre hatalı.";
+                    HataMesaji = Dil.T("E-posta veya şifre hatalı.");
                     break;
                 case GirisSonucu.PasifHesap:
-                    HataMesaji = "Bu hesap devre dışı bırakılmış. Yönetici ile iletişime geçin.";
+                    HataMesaji = Dil.T("Bu hesap devre dışı bırakılmış. Yönetici ile iletişime geçin.");
                     break;
                 case GirisSonucu.YanlisPanel:
                     HataMesaji = PersonelSecili
-                        ? "Bu bir misafir hesabı. Lütfen \"Misafir\" sekmesinden giriş yapın."
-                        : "Bu bir personel hesabı. Lütfen \"Personel\" sekmesinden giriş yapın.";
+                        ? Dil.T("Bu bir misafir hesabı. Lütfen \"Misafir\" sekmesinden giriş yapın.")
+                        : Dil.T("Bu bir personel hesabı. Lütfen \"Personel\" sekmesinden giriş yapın.");
                     break;
             }
         }
         catch (NpgsqlException)
         {
-            HataMesaji = "Veritabanına bağlanılamadı. PostgreSQL çalışıyor mu? appsettings.json'daki bağlantı bilgilerini kontrol edin.";
+            HataMesaji = Dil.T("Veritabanına bağlanılamadı. PostgreSQL çalışıyor mu? appsettings.json'daki bağlantı bilgilerini kontrol edin.");
         }
         catch (Exception ex)
         {
-            HataMesaji = "Beklenmeyen hata: " + ex.Message;
+            HataMesaji = Dil.T("Beklenmeyen hata: ") + ex.Message;
         }
     }
 }

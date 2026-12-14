@@ -17,15 +17,15 @@ public class GrafikCubugu
         var gosterilen = veri.TahminOran ?? veri.Oran;
         GunEtiketi = veri.Gun.Day.ToString();
         AyEtiketi = veri.Gun.ToString("MMM", tr);
-        YuzdeEtiketi = "%" + Math.Round(gosterilen * 100);
+        YuzdeEtiketi = Dil.Yuzde(Math.Round(gosterilen * 100));
         Yukseklik = Math.Max(4, gosterilen * AzamiYukseklik);
         RezerveYukseklik = Math.Max(0, veri.Oran * AzamiYukseklik);
         Gelecek = veri.Gelecek;
         Bugun = veri.Gun == DateOnly.FromDateTime(DateTime.Today);
         Ipucu = veri.Gelecek
-            ? $"{veri.Gun.ToString("d MMMM dddd", tr)}\nKesin rezervasyon: %{Math.Round(veri.Oran * 100)}" +
-              (veri.TahminOran is { } t ? $"\nML.NET tahmini: %{Math.Round(t * 100)}" : "")
-            : $"{veri.Gun.ToString("d MMMM dddd", tr)}\nGerçekleşen doluluk: %{Math.Round(veri.Oran * 100)}";
+            ? Dil.F("{0}\nKesin rezervasyon: %{1}", veri.Gun.ToString("d MMMM dddd", tr), Math.Round(veri.Oran * 100)) +
+              (veri.TahminOran is { } t ? Dil.F("\nML.NET tahmini: %{0}", Math.Round(t * 100)) : "")
+            : Dil.F("{0}\nGerçekleşen doluluk: %{1}", veri.Gun.ToString("d MMMM dddd", tr), Math.Round(veri.Oran * 100));
     }
 
     public string GunEtiketi { get; }
@@ -46,10 +46,10 @@ public class GirisSatiri
         MisafirAdi = r.Misafir.AdSoyad;
         Vip = r.Misafir.VipMi;
         OdaNo = r.Oda.OdaNo;
-        OdaTipi = r.Oda.OdaTipi.Ad;
+        OdaTipi = Dil.T(r.Oda.OdaTipi.Ad);
         Gece = r.GeceSayisi + " gece";
         GirisYapti = r.Durum is RezervasyonDurumu.Konakliyor or RezervasyonDurumu.Tamamlandi;
-        DurumMetni = GirisYapti ? "Giriş yaptı" : r.Oda.Durum == OdaDurumu.Temizlikte ? "Oda temizleniyor" : "Bekleniyor";
+        DurumMetni = GirisYapti ? Dil.T("Giriş yaptı") : r.Oda.Durum == OdaDurumu.Temizlikte ? Dil.T("Oda temizleniyor") : Dil.T("Bekleniyor");
     }
 
     public string MisafirAdi { get; }
@@ -64,7 +64,7 @@ public class GirisSatiri
 
 public partial class GostergePaneliViewModel : ViewModelBase
 {
-    private static readonly CultureInfo Tr = new("tr-TR");
+    private static CultureInfo Tr => Dil.Kultur;
     private readonly GostergePaneliServisi _servis = new();
 
     public string Selamlama
@@ -73,7 +73,7 @@ public partial class GostergePaneliViewModel : ViewModelBase
         {
             var saat = DateTime.Now.Hour;
             var ad = Oturum.Kisi?.Ad ?? "";
-            var selam = saat < 12 ? "Günaydın" : saat < 18 ? "İyi günler" : "İyi akşamlar";
+            var selam = saat < 12 ? Dil.T("Günaydın") : saat < 18 ? Dil.T("İyi günler") : Dil.T("İyi akşamlar");
             return $"{selam}, {ad}";
         }
     }
@@ -135,12 +135,12 @@ public partial class GostergePaneliViewModel : ViewModelBase
         {
             var ozet = await _servis.OzetGetirAsync();
 
-            DolulukOrani = ozet.ToplamOda == 0 ? "%0" : "%" + Math.Round(100.0 * ozet.DoluOda / ozet.ToplamOda);
-            DolulukAciklama = $"{ozet.DoluOda} / {ozet.ToplamOda} oda dolu";
+            DolulukOrani = Dil.Yuzde(ozet.ToplamOda == 0 ? 0 : Math.Round(100.0 * ozet.DoluOda / ozet.ToplamOda));
+            DolulukAciklama = Dil.F("{0} / {1} oda dolu", ozet.DoluOda, ozet.ToplamOda);
             BugunGiris = ozet.BugunGiris.ToString();
-            BugunGirisAciklama = $"{ozet.BugunGirisTamamlanan} tanesi tamamlandı";
+            BugunGirisAciklama = Dil.F("{0} tanesi tamamlandı", ozet.BugunGirisTamamlanan);
             BugunCikis = ozet.BugunCikis.ToString();
-            BugunCikisAciklama = $"{ozet.BugunCikisTamamlanan} tanesi tamamlandı";
+            BugunCikisAciklama = Dil.F("{0} tanesi tamamlandı", ozet.BugunCikisTamamlanan);
             GeceGeliri = ozet.BuGeceOdaGeliri.ToString("C0", Tr);
 
             TahminNotu = ozet.TahminNotu;
@@ -155,7 +155,7 @@ public partial class GostergePaneliViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            HataMesaji = "Veriler yüklenemedi: " + ex.Message;
+            HataMesaji = Dil.T("Veriler yüklenemedi: ") + ex.Message;
         }
         finally
         {

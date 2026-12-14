@@ -32,9 +32,9 @@ public class KirilimGorunumu
 {
     public KirilimGorunumu(KirilimSatiri k, bool para)
     {
-        Ad = k.Ad;
+        Ad = Dil.T(k.Ad);
         Deger = para ? Bicim.TL0(k.Deger) : k.Deger.ToString("N0", Bicim.Tr);
-        Yuzde = "%" + Math.Round(k.Oran * 100);
+        Yuzde = Dil.Yuzde(Math.Round(k.Oran * 100));
         Oran = Math.Round(k.Oran * 100, 1);
         Ek = k.Ek;
     }
@@ -59,8 +59,8 @@ public class AylikCubuk
         GelirEtiketi = KisaTL(a.Gelir);
         Suruyor = a.Suruyor;
         Ipucu = $"{a.Ay.ToString("MMMM yyyy", Bicim.Tr)}{(a.Suruyor ? " (devam ediyor)" : "")}\n" +
-                $"Gelir: {Bicim.TL0(a.Gelir)}\nDoluluk: %{Math.Round(a.Doluluk * 100)}";
-        Doluluk = "%" + Math.Round(a.Doluluk * 100);
+                Dil.F("Gelir: {0}\nDoluluk: %{1}", Bicim.TL0(a.Gelir), Math.Round(a.Doluluk * 100));
+        Doluluk = Dil.Yuzde(Math.Round(a.Doluluk * 100));
     }
 
     public string Etiket { get; }
@@ -89,8 +89,8 @@ public class TahminCubugu
         RezerveYukseklik = Math.Max(0, t.RezerveOran * AzamiYukseklik);
         Etiket = t.Tarih.Day == 1 || t.Tarih.DayOfWeek == DayOfWeek.Monday ? t.Tarih.ToString("d MMM", Bicim.Tr) : "";
         HaftaSonu = t.Tarih.DayOfWeek is DayOfWeek.Friday or DayOfWeek.Saturday;
-        Ipucu = $"{t.Tarih.ToString("d MMMM dddd", Bicim.Tr)}\nKesin rezervasyon: %{Math.Round(t.RezerveOran * 100)}\n" +
-                $"ML.NET tahmini: %{Math.Round(t.TahminOran * 100)}";
+        Ipucu = Dil.F("{0}\nKesin rezervasyon: %{1}\n", t.Tarih.ToString("d MMMM dddd", Bicim.Tr), Math.Round(t.RezerveOran * 100)) +
+                Dil.F("ML.NET tahmini: %{0}", Math.Round(t.TahminOran * 100));
     }
 
     public double Yukseklik { get; }
@@ -175,23 +175,23 @@ public partial class RaporlarViewModel : ViewModelBase
             var o = r.Ozet;
             var g = r.GecenYil;
 
-            DonemMetni = $"{r.Baslangic.ToString("d MMMM yyyy", Bicim.Tr)} – {r.Bitis.AddDays(-1).ToString("d MMMM yyyy", Bicim.Tr)} · {o.GunSayisi} gün";
+            DonemMetni = Dil.F("{0} – {1} · {2} gün", r.Baslangic.ToString("d MMMM yyyy", Bicim.Tr), r.Bitis.AddDays(-1).ToString("d MMMM yyyy", Bicim.Tr), o.GunSayisi);
 
             Kpiler.Clear();
-            Kpiler.Add(new KpiKarti("Toplam gelir", Bicim.TL0(o.ToplamGelir),
-                $"Oda {AylikCubuk.KisaTL(o.OdaGeliri)} · Ekstra {AylikCubuk.KisaTL(o.EkstraGeliri)}",
+            Kpiler.Add(new KpiKarti(Dil.T("Toplam gelir"), Bicim.TL0(o.ToplamGelir),
+                Dil.F("Oda {0} · Ekstra {1}", AylikCubuk.KisaTL(o.OdaGeliri), AylikCubuk.KisaTL(o.EkstraGeliri)),
                 g is null ? null : Degisim(o.ToplamGelir, g.ToplamGelir), g is null ? null : o.ToplamGelir >= g.ToplamGelir));
-            Kpiler.Add(new KpiKarti("Doluluk", "%" + Math.Round(o.Doluluk * 100),
-                $"{o.SatilanGece:N0} oda-gece satıldı",
+            Kpiler.Add(new KpiKarti(Dil.T("Doluluk"), Dil.Yuzde(Math.Round(o.Doluluk * 100)),
+                Dil.F("{0:N0} oda-gece satıldı", o.SatilanGece),
                 g is null ? null : PuanFarki(o.Doluluk, g.Doluluk), g is null ? null : o.Doluluk >= g.Doluluk));
-            Kpiler.Add(new KpiKarti("ADR", Bicim.TL0(o.Adr), "Ortalama gecelik oda fiyatı",
+            Kpiler.Add(new KpiKarti(Dil.T("ADR"), Bicim.TL0(o.Adr), Dil.T("Ortalama gecelik oda fiyatı"),
                 g is null ? null : Degisim(o.Adr, g.Adr), g is null ? null : o.Adr >= g.Adr));
-            Kpiler.Add(new KpiKarti("RevPAR", Bicim.TL0(o.RevPar), "Müsait oda başına gelir",
+            Kpiler.Add(new KpiKarti(Dil.T("RevPAR"), Bicim.TL0(o.RevPar), Dil.T("Müsait oda başına gelir"),
                 g is null ? null : Degisim(o.RevPar, g.RevPar), g is null ? null : o.RevPar >= g.RevPar));
 
             RezervasyonSayisi = r.RezervasyonSayisi.ToString("N0", Bicim.Tr);
-            IptalOrani = r.RezervasyonSayisi > 0 ? "%" + Math.Round(100.0 * r.IptalSayisi / r.RezervasyonSayisi, 1) : "—";
-            OnlineOrani = "%" + Math.Round(r.OnlineOran * 100);
+            IptalOrani = r.RezervasyonSayisi > 0 ? Dil.Yuzde(Math.Round(100.0 * r.IptalSayisi / r.RezervasyonSayisi, 1)) : "—";
+            OnlineOrani = Dil.Yuzde(Math.Round(r.OnlineOran * 100));
             OrtalamaGece = r.OrtalamaGece.ToString("0.0", Bicim.Tr) + " gece";
 
             var enYuksek = r.SonOnIkiAy.Count > 0 ? r.SonOnIkiAy.Max(a => a.Gelir) : 0;
@@ -208,7 +208,7 @@ public partial class RaporlarViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            HataMesaji = "Rapor hazırlanamadı: " + ex.Message;
+            HataMesaji = Dil.T("Rapor hazırlanamadı: ") + ex.Message;
         }
         finally
         {
@@ -224,15 +224,15 @@ public partial class RaporlarViewModel : ViewModelBase
 
     private static string Degisim(decimal simdi, decimal once)
     {
-        if (once == 0) return "Geçen yıl veri yok";
+        if (once == 0) return Dil.T("Geçen yıl veri yok");
         var yuzde = Math.Round((simdi - once) / once * 100, 1);
-        return $"{(yuzde >= 0 ? "▲" : "▼")} %{Math.Abs(yuzde).ToString("0.#", Bicim.Tr)} geçen yıla göre";
+        return Dil.F("{0} %{1} geçen yıla göre", (yuzde >= 0 ? "▲" : "▼"), Math.Abs(yuzde).ToString("0.#", Bicim.Tr));
     }
 
     private static string PuanFarki(double simdi, double once)
     {
         var puan = Math.Round((simdi - once) * 100);
-        return $"{(puan >= 0 ? "▲" : "▼")} {Math.Abs(puan)} puan geçen yıla göre (%{Math.Round(once * 100)})";
+        return Dil.F("{0} {1} puan geçen yıla göre (%{2})", (puan >= 0 ? "▲" : "▼"), Math.Abs(puan), Math.Round(once * 100));
     }
 
     // ================================================================== ML.NET tahmini
@@ -248,15 +248,15 @@ public partial class RaporlarViewModel : ViewModelBase
 
             var ort = t.Gunler.Average(g => g.TahminOran);
             var zirve = t.Gunler.MaxBy(g => g.TahminOran)!;
-            TahminOrtalama = "%" + Math.Round(ort * 100);
+            TahminOrtalama = Dil.Yuzde(Math.Round(ort * 100));
             TahminZirve = $"{zirve.Tarih.ToString("d MMMM dddd", Bicim.Tr)} · %{Math.Round(zirve.TahminOran * 100)}";
-            TahminNotu = $"ML.NET SDCA regresyon modeli · {t.EgitimOrnekSayisi:N0} örnekle eğitildi · " +
-                         $"geçmişte ortalama hata ±%{t.OrtalamaHataYuzde.ToString("0.0", Bicim.Tr)}";
+            TahminNotu = Dil.F("ML.NET SDCA regresyon modeli · {0:N0} örnekle eğitildi · ", t.EgitimOrnekSayisi) +
+                         Dil.F("geçmişte ortalama hata ±%{0}", t.OrtalamaHataYuzde.ToString("0.0", Bicim.Tr));
             TahminGeliriniGuncelle();
         }
         catch (Exception ex)
         {
-            TahminNotu = "Tahmin hesaplanamadı: " + ex.Message;
+            TahminNotu = Dil.T("Tahmin hesaplanamadı: ") + ex.Message;
         }
         finally
         {
@@ -283,11 +283,11 @@ public partial class RaporlarViewModel : ViewModelBase
         try
         {
             var yol = await RaporPdfServisi.KaydetVeAcAsync(_rapor, Donem, _tahmin);
-            BilgiMesaji = $"Rapor kaydedildi: {yol}";
+            BilgiMesaji = Dil.F("Rapor kaydedildi: {0}", yol);
         }
         catch (Exception ex)
         {
-            HataMesaji = "PDF oluşturulamadı: " + ex.Message;
+            HataMesaji = Dil.T("PDF oluşturulamadı: ") + ex.Message;
         }
     }
 }

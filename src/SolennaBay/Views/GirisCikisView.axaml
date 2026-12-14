@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:SolennaBay.Ceviri"
              xmlns:vm="using:SolennaBay.ViewModels"
              x:Class="SolennaBay.Views.GirisCikisView"
              x:DataType="vm:GirisCikisViewModel">
@@ -18,7 +19,7 @@
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <TextBlock Text="{Binding Misafir}" FontWeight="SemiBold" />
                             <Border Classes="rozet bekliyor" Padding="6,1" IsVisible="{Binding Vip}">
-                                <TextBlock Text="VIP" FontSize="10" />
+                                <TextBlock Text="{c:T 'VIP'}" FontSize="10" />
                             </Border>
                         </StackPanel>
                         <TextBlock FontSize="12" Foreground="#6E625A">
@@ -31,9 +32,9 @@
                         <Border Classes="rdurum" Classes.konakliyor="{Binding Konakliyor}"
                                 Classes.onayli="{Binding Onayli}" Classes.opsiyonlu="{Binding Opsiyonlu}"
                                 Classes.tamamlandi="{Binding Tamamlandi}" Classes.iptal="{Binding Iptal}">
-                            <TextBlock Text="{Binding DurumAdi}" />
+                            <TextBlock Text="{Binding DurumAdi, Converter={x:Static c:Cevir.Metin}}" />
                         </Border>
-                        <TextBlock Text="Gecikmiş" FontSize="11" FontWeight="SemiBold" Foreground="#8A5A0B"
+                        <TextBlock Text="{c:T 'Gecikmiş'}" FontSize="11" FontWeight="SemiBold" Foreground="#8A5A0B"
                                    IsVisible="{Binding Gecikmis}" />
                     </StackPanel>
                 </Grid>
@@ -46,9 +47,9 @@
         <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,16">
             <StackPanel Spacing="4">
                 <TextBlock Classes="soluk" Text="{Binding TarihMetni}" />
-                <TextBlock Classes="baslik" Text="Giriş / Çıkış" />
+                <TextBlock Classes="baslik" Text="{c:T 'Giriş / Çıkış'}" />
             </StackPanel>
-            <Button Grid.Column="1" Classes="ikincil" Content="Yenile" VerticalAlignment="Bottom"
+            <Button Grid.Column="1" Classes="ikincil" Content="{c:T 'Yenile'}" VerticalAlignment="Bottom"
                     Command="{Binding YukleCommand}" />
         </Grid>
 
@@ -67,7 +68,7 @@
                         <StackPanel Spacing="6">
                             <TextBlock Classes="altbaslik" Text="{Binding GelecekBaslik}" Margin="10,0,0,4" />
                             <TextBlock Classes="soluk" Margin="10,0" IsVisible="{Binding GelecekYok}"
-                                       Text="Bugün giriş bekleyen misafir yok." />
+                                       Text="{c:T 'Bugün giriş bekleyen misafir yok.'}" />
                             <ItemsControl ItemsSource="{Binding Gelecekler}" ItemTemplate="{StaticResource Satir}" />
                         </StackPanel>
                     </Border>
@@ -76,7 +77,7 @@
                         <StackPanel Spacing="6">
                             <TextBlock Classes="altbaslik" Text="{Binding AyrilacakBaslik}" Margin="10,0,0,4" />
                             <TextBlock Classes="soluk" Margin="10,0" IsVisible="{Binding AyrilacakYok}"
-                                       Text="Bugün çıkış yapacak misafir kalmadı." />
+                                       Text="{c:T 'Bugün çıkış yapacak misafir kalmadı.'}" />
                             <ItemsControl ItemsSource="{Binding Ayrilacaklar}" ItemTemplate="{StaticResource Satir}" />
                         </StackPanel>
                     </Border>
@@ -85,7 +86,7 @@
                         <StackPanel Spacing="6">
                             <TextBlock Classes="altbaslik" Text="{Binding KonaklayanBaslik}" Margin="10,0,0,4" />
                             <TextBlock Classes="soluk" Margin="10,0" FontSize="12"
-                                       Text="Ekstra eklemek veya erken çıkış yapmak için misafiri seçin." />
+                                       Text="{c:T 'Ekstra eklemek veya erken çıkış yapmak için misafiri seçin.'}" />
                             <ItemsControl ItemsSource="{Binding Konaklayanlar}" ItemTemplate="{StaticResource Satir}" />
                         </StackPanel>
                     </Border>
@@ -96,9 +97,9 @@
                 <Border Classes="kart" VerticalAlignment="Top"
                         IsVisible="{Binding Folyo, Converter={x:Static ObjectConverters.IsNull}}">
                     <StackPanel Spacing="6">
-                        <TextBlock Classes="altbaslik" Text="Misafir hesabı" />
+                        <TextBlock Classes="altbaslik" Text="{c:T 'Misafir hesabı'}" />
                         <TextBlock Classes="soluk" TextWrapping="Wrap" FontSize="14"
-                                   Text="Check-in, ekstra ekleme, ödeme ve check-out işlemleri için soldan bir misafir seçin." />
+                                   Text="{c:T 'Check-in, ekstra ekleme, ödeme ve check-out işlemleri için soldan bir misafir seçin.'}" />
                     </StackPanel>
                 </Border>
                 <ContentControl Content="{Binding Folyo}" />

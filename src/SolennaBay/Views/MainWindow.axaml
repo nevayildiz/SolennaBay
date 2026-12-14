@@ -1,9 +1,10 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:SolennaBay.Ceviri"
         xmlns:vm="using:SolennaBay.ViewModels"
         x:Class="SolennaBay.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
-        Title="Solenna Bay Hotel &amp; Spa"
+        Title="{c:T 'Solenna Bay Hotel &amp; Spa'}"
         Width="1440" Height="900" MinWidth="1100" MinHeight="700"
         WindowStartupLocation="CenterScreen">
 

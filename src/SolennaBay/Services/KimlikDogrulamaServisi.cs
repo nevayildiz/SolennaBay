@@ -88,9 +88,9 @@ public class KimlikDogrulamaServisi
         kimlikNo = kimlikNo.Trim().ToUpperInvariant();
 
         if (eposta.Length == 0 || kimlikNo.Length == 0)
-            throw new IsKuraliHatasi("E-posta ve kimlik numarası boş bırakılamaz.");
+            throw new IsKuraliHatasi(Dil.T("E-posta ve kimlik numarası boş bırakılamaz."));
         if (yeniSifre.Length < 6)
-            throw new IsKuraliHatasi("Yeni şifre en az 6 karakter olmalı.");
+            throw new IsKuraliHatasi(Dil.T("Yeni şifre en az 6 karakter olmalı."));
 
         await using var db = new OtelDbContext();
         var kullanici = await db.Kullanicilar.FirstOrDefaultAsync(k => k.Eposta == eposta);
@@ -100,11 +100,11 @@ public class KimlikDogrulamaServisi
                                                         && (m.TcKimlikNo == kimlikNo || m.PasaportNo == kimlikNo));
 
         if (kullanici is null || misafir is null || kullanici.Rol != KullaniciRolu.Misafir)
-            throw new IsKuraliHatasi("E-posta adresi ile kimlik numarası eşleşmedi. Bilgilerinizi kontrol edin.");
+            throw new IsKuraliHatasi(Dil.T("E-posta adresi ile kimlik numarası eşleşmedi. Bilgilerinizi kontrol edin."));
         if (!kullanici.AktifMi)
-            throw new IsKuraliHatasi("Bu hesap devre dışı bırakılmış. Resepsiyonla iletişime geçin.");
+            throw new IsKuraliHatasi(Dil.T("Bu hesap devre dışı bırakılmış. Resepsiyonla iletişime geçin."));
         if (BCrypt.Net.BCrypt.Verify(yeniSifre, kullanici.SifreHash))
-            throw new IsKuraliHatasi("Yeni şifre eskisiyle aynı olamaz.");
+            throw new IsKuraliHatasi(Dil.T("Yeni şifre eskisiyle aynı olamaz."));
 
         kullanici.SifreHash = SifreHashle(yeniSifre);
         IslemGunlugu.Ekle(db, IslemTuru.Misafir, $"{misafir.AdSoyad} şifresini kimlik doğrulamasıyla yeniledi",

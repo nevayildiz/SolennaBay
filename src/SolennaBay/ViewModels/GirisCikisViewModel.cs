@@ -21,9 +21,9 @@ public partial class GirisCikisViewModel : ViewModelBase
     public ObservableCollection<RezervasyonSatiri> Ayrilacaklar { get; } = new();
     public ObservableCollection<RezervasyonSatiri> Konaklayanlar { get; } = new();
 
-    [ObservableProperty] private string _gelecekBaslik = "Gelecek misafirler";
-    [ObservableProperty] private string _ayrilacakBaslik = "Ayrılacak misafirler";
-    [ObservableProperty] private string _konaklayanBaslik = "Konaklayan misafirler";
+    [ObservableProperty] private string _gelecekBaslik = Dil.T("Gelecek misafirler");
+    [ObservableProperty] private string _ayrilacakBaslik = Dil.T("Ayrılacak misafirler");
+    [ObservableProperty] private string _konaklayanBaslik = Dil.T("Konaklayan misafirler");
     [ObservableProperty] private bool _gelecekYok;
     [ObservableProperty] private bool _ayrilacakYok;
     [ObservableProperty] private bool _yukleniyor;
@@ -46,9 +46,9 @@ public partial class GirisCikisViewModel : ViewModelBase
             Doldur(Ayrilacaklar, h.Ayrilacaklar);
             Doldur(Konaklayanlar, h.Konaklayanlar);
 
-            GelecekBaslik = $"Giriş bekleyenler ({Gelecekler.Count})";
-            AyrilacakBaslik = $"Bugün ayrılacaklar ({Ayrilacaklar.Count})";
-            KonaklayanBaslik = $"Konaklayan misafirler ({Konaklayanlar.Count})";
+            GelecekBaslik = Dil.F("Giriş bekleyenler ({0})", Gelecekler.Count);
+            AyrilacakBaslik = Dil.F("Bugün ayrılacaklar ({0})", Ayrilacaklar.Count);
+            KonaklayanBaslik = Dil.F("Konaklayan misafirler ({0})", Konaklayanlar.Count);
             GelecekYok = Gelecekler.Count == 0;
             AyrilacakYok = Ayrilacaklar.Count == 0;
 
@@ -62,7 +62,7 @@ public partial class GirisCikisViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            HataMesaji = "Günlük hareketler yüklenemedi: " + ex.Message;
+            HataMesaji = Dil.T("Günlük hareketler yüklenemedi: ") + ex.Message;
         }
         finally
         {

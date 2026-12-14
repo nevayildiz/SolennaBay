@@ -14,11 +14,11 @@ public class OdaTipiKarti
 {
     public OdaTipiKarti(OdaTipi t, Action ara)
     {
-        Ad = t.Ad;
-        Bilgi = $"{t.Metrekare} m² · {t.Kapasite} kişiye kadar";
-        Ozellikler = string.Join(" · ", t.Ozellikler.Take(3));
+        Ad = Dil.T(t.Ad);
+        Bilgi = Dil.F("{0} m² · {1} kişiye kadar", t.Metrekare, t.Kapasite);
+        Ozellikler = string.Join(" · ", t.Ozellikler.Take(3).Select(Dil.T));
         Fiyat = Bicim.TL0(t.TabanFiyat);
-        Aciklama = t.Aciklama ?? "";
+        Aciklama = Dil.T(t.Aciklama ?? "");
         GorselRengi = Brush.Parse(t.KategoriAdi switch
         {
             "Standart" => "#C9CFA8",
@@ -102,16 +102,16 @@ public partial class MisafirAnaSayfaViewModel : ViewModelBase
 
             int kalan = r.GirisTarihi.DayNumber - RezervasyonServisi.Bugun.DayNumber;
             RezervasyonNo = r.RezervasyonNo;
-            KalanGun = kalan > 0 ? $"{kalan} gün" : "Konaklamanız sürüyor";
+            KalanGun = kalan > 0 ? Dil.F("{0} gün", kalan) : Dil.T("Konaklamanız sürüyor");
             Tarihler = $"{r.GirisTarihi.ToString("d MMM yyyy", Bicim.Tr)} – {r.CikisTarihi.ToString("d MMM yyyy", Bicim.Tr)} · {r.GeceSayisi} gece";
-            OdaBilgisi = $"{r.Oda.OdaTipi.Ad} · Oda {r.Oda.OdaNo}";
+            OdaBilgisi = Dil.F("{0} · Oda {1}", Dil.T(r.Oda.OdaTipi.Ad), r.Oda.OdaNo);
             Toplam = Bicim.TL0(r.ToplamTutar);
-            OdemeDurumu = r.OdenenTutar >= r.ToplamTutar ? "Ödendi" : $"{Bicim.TL0(r.OdenenTutar)} ön ödeme alındı";
+            OdemeDurumu = r.OdenenTutar >= r.ToplamTutar ? Dil.T("Ödendi") : Dil.F("{0} ön ödeme alındı", Bicim.TL0(r.OdenenTutar));
             RezervasyonVar = true;
         }
         catch (Exception ex)
         {
-            HataMesaji = "Bilgiler yüklenemedi: " + ex.Message;
+            HataMesaji = Dil.T("Bilgiler yüklenemedi: ") + ex.Message;
         }
     }
 
@@ -119,12 +119,12 @@ public partial class MisafirAnaSayfaViewModel : ViewModelBase
     private void Ara()
     {
         HataMesaji = null;
-        if (GirisTarihi is null || CikisTarihi is null) { HataMesaji = "Giriş ve çıkış tarihlerini seçin."; return; }
+        if (GirisTarihi is null || CikisTarihi is null) { HataMesaji = Dil.T("Giriş ve çıkış tarihlerini seçin."); return; }
         var giris = DateOnly.FromDateTime(GirisTarihi.Value);
         var cikis = DateOnly.FromDateTime(CikisTarihi.Value);
-        if (giris < RezervasyonServisi.Bugun) { HataMesaji = "Giriş tarihi geçmişte olamaz."; return; }
-        if (cikis <= giris) { HataMesaji = "Çıkış tarihi giriş tarihinden sonra olmalı."; return; }
-        if (cikis.DayNumber - giris.DayNumber > 30) { HataMesaji = "Online rezervasyon en fazla 30 gece olabilir."; return; }
+        if (giris < RezervasyonServisi.Bugun) { HataMesaji = Dil.T("Giriş tarihi geçmişte olamaz."); return; }
+        if (cikis <= giris) { HataMesaji = Dil.T("Çıkış tarihi giriş tarihinden sonra olmalı."); return; }
+        if (cikis.DayNumber - giris.DayNumber > 30) { HataMesaji = Dil.T("Online rezervasyon en fazla 30 gece olabilir."); return; }
 
         _nav.OdaAra(giris, cikis, (int)(Yetiskin ?? 2), (int)(Cocuk ?? 0));
     }

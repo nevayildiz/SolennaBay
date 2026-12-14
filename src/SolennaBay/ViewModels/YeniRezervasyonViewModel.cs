@@ -31,15 +31,15 @@ public class UygunTipKarti
 {
     public UygunTipKarti(OdaTipi tip, decimal toplam, int gece, IEnumerable<Oda> odalar, Action<OdaSecenegi> sec)
     {
-        TipAdi = tip.Ad;
+        TipAdi = Dil.T(tip.Ad);
         Kategori = tip.KategoriAdi;
-        Ozellikler = string.Join(" · ", tip.Ozellikler.Take(5));
-        Bilgi = $"{tip.Metrekare} m² · en fazla {tip.Kapasite} kişi";
+        Ozellikler = string.Join(" · ", tip.Ozellikler.Take(5).Select(Dil.T));
+        Bilgi = Dil.F("{0} m² · en fazla {1} kişi", tip.Metrekare, tip.Kapasite);
         Toplam = toplam;
         ToplamMetni = Bicim.TL0(toplam);
-        GecelikMetni = $"Gecelik ortalama {Bicim.TL0(Math.Round(toplam / gece))} · {gece} gece";
+        GecelikMetni = Dil.F("Gecelik ortalama {0} · {1} gece", Bicim.TL0(Math.Round(toplam / gece)), gece);
         Odalar = odalar.Select(o => new OdaSecenegi(o, this, sec)).ToList();
-        OdaSayisi = $"{Odalar.Count} oda müsait";
+        OdaSayisi = Dil.F("{0} oda müsait", Odalar.Count);
     }
 
     public string TipAdi { get; }
@@ -194,10 +194,10 @@ public partial class YeniRezervasyonViewModel : ViewModelBase
     private async Task UygunOdalariAraAsync()
     {
         HataMesaji = null;
-        if (GirisTarihi is null || CikisTarihi is null) { HataMesaji = "Giriş ve çıkış tarihlerini seçin."; return; }
-        if (Giris < RezervasyonServisi.Bugun) { HataMesaji = "Giriş tarihi geçmişte olamaz."; return; }
-        if (Cikis <= Giris) { HataMesaji = "Çıkış tarihi giriş tarihinden sonra olmalı."; return; }
-        if (YetiskinSayisi < 1) { HataMesaji = "En az 1 yetişkin olmalı."; return; }
+        if (GirisTarihi is null || CikisTarihi is null) { HataMesaji = Dil.T("Giriş ve çıkış tarihlerini seçin."); return; }
+        if (Giris < RezervasyonServisi.Bugun) { HataMesaji = Dil.T("Giriş tarihi geçmişte olamaz."); return; }
+        if (Cikis <= Giris) { HataMesaji = Dil.T("Çıkış tarihi giriş tarihinden sonra olmalı."); return; }
+        if (YetiskinSayisi < 1) { HataMesaji = Dil.T("En az 1 yetişkin olmalı."); return; }
 
         Mesgul = true;
         try
@@ -213,18 +213,18 @@ public partial class YeniRezervasyonViewModel : ViewModelBase
             }
 
             int gece = Cikis.DayNumber - Giris.DayNumber;
-            AramaOzeti = $"{Giris.ToString("d MMM", Bicim.Tr)} – {Cikis.ToString("d MMM yyyy", Bicim.Tr)} · {gece} gece · " +
-                         $"{KisiMetni()} · {odalar.Count} oda müsait";
+            AramaOzeti = Dil.F("{0} – {1} · {2} gece · ", Giris.ToString("d MMM", Bicim.Tr), Cikis.ToString("d MMM yyyy", Bicim.Tr), gece) +
+                         Dil.F("{0} · {1} oda müsait", KisiMetni(), odalar.Count);
 
             if (odalar.Count == 0)
             {
-                HataMesaji = "Bu tarihlerde kişi sayısına uygun boş oda yok. Farklı tarihler deneyin.";
+                HataMesaji = Dil.T("Bu tarihlerde kişi sayısına uygun boş oda yok. Farklı tarihler deneyin.");
                 return;
             }
             Adim = 2;
         }
         catch (IsKuraliHatasi ex) { HataMesaji = ex.Message; }
-        catch (Exception ex) { HataMesaji = "Odalar aranamadı: " + ex.Message; }
+        catch (Exception ex) { HataMesaji = Dil.T("Odalar aranamadı: ") + ex.Message; }
         finally { Mesgul = false; }
     }
 
@@ -239,7 +239,7 @@ public partial class YeniRezervasyonViewModel : ViewModelBase
     [RelayCommand]
     private void OdaDevam()
     {
-        if (SeciliOda is null) { HataMesaji = "Lütfen bir oda numarası seçin."; return; }
+        if (SeciliOda is null) { HataMesaji = Dil.T("Lütfen bir oda numarası seçin."); return; }
         HataMesaji = null;
         Adim = 3;
     }
@@ -255,7 +255,7 @@ public partial class YeniRezervasyonViewModel : ViewModelBase
             foreach (var m in sonuc) MisafirSonuclari.Add(new MisafirSecenegi(m, MisafirSec));
             AramaSonucuYok = MisafirArama.Trim().Length >= 2 && sonuc.Count == 0;
         }
-        catch (Exception ex) { HataMesaji = "Misafir aranamadı: " + ex.Message; }
+        catch (Exception ex) { HataMesaji = Dil.T("Misafir aranamadı: ") + ex.Message; }
     }
 
     private void MisafirSec(MisafirSecenegi s)
@@ -284,13 +284,13 @@ public partial class YeniRezervasyonViewModel : ViewModelBase
     {
         HataMesaji = null;
         if (string.IsNullOrWhiteSpace(YeniAd) || string.IsNullOrWhiteSpace(YeniSoyad))
-        { HataMesaji = "Ad ve soyad zorunludur."; return; }
+        { HataMesaji = Dil.T("Ad ve soyad zorunludur."); return; }
 
         if (TurkVatandasi && !Misafir.TcKimlikGecerliMi(YeniTc.Trim()))
-        { HataMesaji = "T.C. kimlik numarası geçersiz. 11 hane olmalı ve resmi kontrol algoritmasına uymalı."; return; }
+        { HataMesaji = Dil.T("T.C. kimlik numarası geçersiz. 11 hane olmalı ve resmi kontrol algoritmasına uymalı."); return; }
 
         if (!TurkVatandasi && (string.IsNullOrWhiteSpace(YeniPasaport) || string.IsNullOrWhiteSpace(YeniUyruk)))
-        { HataMesaji = "Yabancı misafirler için pasaport numarası ve uyruk zorunludur."; return; }
+        { HataMesaji = Dil.T("Yabancı misafirler için pasaport numarası ve uyruk zorunludur."); return; }
 
         Mesgul = true;
         try
@@ -309,14 +309,14 @@ public partial class YeniRezervasyonViewModel : ViewModelBase
             YeniMisafirFormu = false;
         }
         catch (IsKuraliHatasi ex) { HataMesaji = ex.Message; }
-        catch (Exception ex) { HataMesaji = "Misafir kaydedilemedi: " + ex.Message; }
+        catch (Exception ex) { HataMesaji = Dil.T("Misafir kaydedilemedi: ") + ex.Message; }
         finally { Mesgul = false; }
     }
 
     [RelayCommand]
     private void MisafirDevam()
     {
-        if (SeciliMisafir is null || SeciliOda is null) { HataMesaji = "Lütfen bir misafir seçin veya yeni misafir kaydedin."; return; }
+        if (SeciliMisafir is null || SeciliOda is null) { HataMesaji = Dil.T("Lütfen bir misafir seçin veya yeni misafir kaydedin."); return; }
         HataMesaji = null;
 
         var kart = SeciliOda.Kart;
@@ -344,12 +344,12 @@ public partial class YeniRezervasyonViewModel : ViewModelBase
                 Opsiyonlu, OnOdeme ?? 0, Bicim.OdemeYontemiCevir(OdemeYontemi), Notlar));
 
             OlusanNo = rez.RezervasyonNo;
-            SonucMetni = $"{OzetMisafir} · {OzetOda}\n{OzetTarih}\nToplam {Bicim.TL0(rez.ToplamTutar)}" +
-                         ((OnOdeme ?? 0) > 0 ? $" · {Bicim.TL0(OnOdeme ?? 0)} ön ödeme alındı" : "");
+            SonucMetni = Dil.F("{0} · {1}\n{2}\nToplam {3}", OzetMisafir, OzetOda, OzetTarih, Bicim.TL0(rez.ToplamTutar)) +
+                         ((OnOdeme ?? 0) > 0 ? Dil.F(" · {0} ön ödeme alındı", Bicim.TL0(OnOdeme ?? 0)) : "");
             Adim = 5;
         }
         catch (IsKuraliHatasi ex) { HataMesaji = ex.Message; }
-        catch (Exception ex) { HataMesaji = "Rezervasyon oluşturulamadı: " + ex.Message; }
+        catch (Exception ex) { HataMesaji = Dil.T("Rezervasyon oluşturulamadı: ") + ex.Message; }
         finally { Mesgul = false; }
     }
 
@@ -370,5 +370,5 @@ public partial class YeniRezervasyonViewModel : ViewModelBase
     private void TakvimeGit() => _nav?.MenuyeGit("Rezervasyon Takvimi");
 
     private string KisiMetni() =>
-        CocukSayisi > 0 ? $"{YetiskinSayisi} yetişkin, {CocukSayisi} çocuk" : $"{YetiskinSayisi} yetişkin";
+        CocukSayisi > 0 ? Dil.F("{0} yetişkin, {1} çocuk", YetiskinSayisi, CocukSayisi) : Dil.F("{0} yetişkin", YetiskinSayisi);
 }

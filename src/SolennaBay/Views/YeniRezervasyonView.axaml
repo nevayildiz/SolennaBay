@@ -1,5 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sys="using:System"
+             xmlns:c="using:SolennaBay.Ceviri"
              xmlns:vm="using:SolennaBay.ViewModels"
              x:Class="SolennaBay.Views.YeniRezervasyonView"
              x:DataType="vm:YeniRezervasyonViewModel">
@@ -38,23 +40,23 @@
 
             <!-- ===== Başlık ===== -->
             <StackPanel Spacing="4">
-                <TextBlock Classes="soluk" Text="Rezervasyonlar" />
-                <TextBlock Classes="baslik" Text="Yeni Rezervasyon" />
+                <TextBlock Classes="soluk" Text="{c:T 'Rezervasyonlar'}" />
+                <TextBlock Classes="baslik" Text="{c:T 'Yeni Rezervasyon'}" />
             </StackPanel>
 
             <!-- ===== Adım göstergesi ===== -->
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <Border Classes="adim" Classes.aktif="{Binding Adim1}" Classes.tamam="{Binding Adim1Tamam}">
-                    <TextBlock Text="1 · Tarih ve Kişi" FontSize="13" FontWeight="SemiBold" />
+                    <TextBlock Text="{c:T '1 · Tarih ve Kişi'}" FontSize="13" FontWeight="SemiBold" />
                 </Border>
                 <Border Classes="adim" Classes.aktif="{Binding Adim2Aktif}" Classes.tamam="{Binding Adim2Tamam}">
-                    <TextBlock Text="2 · Oda Seçimi" FontSize="13" FontWeight="SemiBold" />
+                    <TextBlock Text="{c:T '2 · Oda Seçimi'}" FontSize="13" FontWeight="SemiBold" />
                 </Border>
                 <Border Classes="adim" Classes.aktif="{Binding Adim3Aktif}" Classes.tamam="{Binding Adim3Tamam}">
-                    <TextBlock Text="3 · Misafir" FontSize="13" FontWeight="SemiBold" />
+                    <TextBlock Text="{c:T '3 · Misafir'}" FontSize="13" FontWeight="SemiBold" />
                 </Border>
                 <Border Classes="adim" Classes.aktif="{Binding Adim4Aktif}" Classes.tamam="{Binding Basarili}">
-                    <TextBlock Text="4 · Özet ve Onay" FontSize="13" FontWeight="SemiBold" />
+                    <TextBlock Text="{c:T '4 · Özet ve Onay'}" FontSize="13" FontWeight="SemiBold" />
                 </Border>
             </StackPanel>
 
@@ -69,25 +71,25 @@
                 <StackPanel Spacing="20">
                     <Grid ColumnDefinitions="*,16,*,16,140,16,140">
                         <StackPanel Grid.Column="0">
-                            <TextBlock Classes="etiket" Text="GİRİŞ TARİHİ" />
+                            <TextBlock Classes="etiket" Text="{c:T 'GİRİŞ TARİHİ'}" />
                             <CalendarDatePicker SelectedDate="{Binding GirisTarihi}" DisplayDateStart="{Binding EnErkenGiris}" HorizontalAlignment="Stretch" />
                         </StackPanel>
                         <StackPanel Grid.Column="2">
-                            <TextBlock Classes="etiket" Text="ÇIKIŞ TARİHİ" />
+                            <TextBlock Classes="etiket" Text="{c:T 'ÇIKIŞ TARİHİ'}" />
                             <CalendarDatePicker SelectedDate="{Binding CikisTarihi}" DisplayDateStart="{Binding EnErkenCikis}" HorizontalAlignment="Stretch" />
                         </StackPanel>
                         <StackPanel Grid.Column="4">
-                            <TextBlock Classes="etiket" Text="YETİŞKİN" />
+                            <TextBlock Classes="etiket" Text="{c:T 'YETİŞKİN'}" />
                             <NumericUpDown Value="{Binding Yetiskin}" Minimum="1" Maximum="6" Increment="1"
                                            FormatString="0" MinHeight="46" />
                         </StackPanel>
                         <StackPanel Grid.Column="6">
-                            <TextBlock Classes="etiket" Text="ÇOCUK" />
+                            <TextBlock Classes="etiket" Text="{c:T 'ÇOCUK'}" />
                             <NumericUpDown Value="{Binding Cocuk}" Minimum="0" Maximum="4" Increment="1"
                                            FormatString="0" MinHeight="46" />
                         </StackPanel>
                     </Grid>
-                    <Button Classes="birincil" Content="Uygun Odaları Göster" HorizontalAlignment="Left"
+                    <Button Classes="birincil" Content="{c:T 'Uygun Odaları Göster'}" HorizontalAlignment="Left"
                             Command="{Binding UygunOdalariAraCommand}" IsDefault="True" />
                 </StackPanel>
             </Border>
@@ -111,7 +113,7 @@
                                             <TextBlock Text="{Binding ToplamMetni}" FontSize="22" FontWeight="Bold"
                                                        HorizontalAlignment="Right" />
                                             <TextBlock Classes="soluk" Text="{Binding GecelikMetni}" HorizontalAlignment="Right" />
-                                            <TextBlock Text="KDV hariç" FontSize="11" Foreground="#6E625A" HorizontalAlignment="Right" />
+                                            <TextBlock Text="{c:T 'KDV hariç'}" FontSize="11" Foreground="#6E625A" HorizontalAlignment="Right" />
                                         </StackPanel>
                                     </Grid>
                                     <StackPanel Spacing="8">
@@ -139,8 +141,8 @@
                 </ItemsControl>
 
                 <StackPanel Orientation="Horizontal" Spacing="10">
-                    <Button Classes="ikincil" Content="‹ Geri" Command="{Binding GeriCommand}" />
-                    <Button Classes="birincil" Content="Devam: Misafir Seçimi" Command="{Binding OdaDevamCommand}" />
+                    <Button Classes="ikincil" Content="{c:T '‹ Geri'}" Command="{Binding GeriCommand}" />
+                    <Button Classes="birincil" Content="{c:T 'Devam: Misafir Seçimi'}" Command="{Binding OdaDevamCommand}" />
                 </StackPanel>
             </StackPanel>
 
@@ -148,21 +150,21 @@
             <StackPanel Spacing="14" IsVisible="{Binding Adim3}">
                 <Border Classes="kart" Padding="24">
                     <StackPanel Spacing="14">
-                        <TextBlock Classes="altbaslik" Text="Kayıtlı misafir ara" />
+                        <TextBlock Classes="altbaslik" Text="{c:T 'Kayıtlı misafir ara'}" />
                         <Grid ColumnDefinitions="*,10,Auto,10,Auto">
                             <TextBox Text="{Binding MisafirArama}"
-                                     Watermark="Ad soyad, T.C. kimlik, pasaport, telefon veya e-posta…">
+                                     Watermark="{c:T 'Ad soyad, T.C. kimlik, pasaport, telefon veya e-posta…'}">
                                 <TextBox.KeyBindings>
                                     <KeyBinding Gesture="Enter" Command="{Binding MisafirAraCommand}" />
                                 </TextBox.KeyBindings>
                             </TextBox>
-                            <Button Grid.Column="2" Classes="ikincil" Content="Ara" Command="{Binding MisafirAraCommand}" />
-                            <Button Grid.Column="4" Classes="ikincil" Content="+ Yeni Misafir"
+                            <Button Grid.Column="2" Classes="ikincil" Content="{c:T 'Ara'}" Command="{Binding MisafirAraCommand}" />
+                            <Button Grid.Column="4" Classes="ikincil" Content="{c:T '+ Yeni Misafir'}"
                                     Command="{Binding YeniMisafirFormuAcCommand}" />
                         </Grid>
 
                         <TextBlock Classes="soluk" IsVisible="{Binding AramaSonucuYok}"
-                                   Text="Bu aramaya uygun misafir bulunamadı. Yeni misafir kaydı oluşturabilirsiniz." />
+                                   Text="{c:T 'Bu aramaya uygun misafir bulunamadı. Yeni misafir kaydı oluşturabilirsiniz.'}" />
 
                         <ItemsControl ItemsSource="{Binding MisafirSonuclari}">
                             <ItemsControl.ItemTemplate>
@@ -173,12 +175,12 @@
                                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                                     <TextBlock Text="{Binding AdSoyad}" FontWeight="SemiBold" />
                                                     <Border Classes="rozet bekliyor" Padding="6,1" IsVisible="{Binding Vip}">
-                                                        <TextBlock Text="VIP" FontSize="10" />
+                                                        <TextBlock Text="{c:T 'VIP'}" FontSize="10" />
                                                     </Border>
                                                 </StackPanel>
                                                 <TextBlock Text="{Binding Bilgi}" FontSize="12" Foreground="#6E625A" />
                                             </StackPanel>
-                                            <TextBlock Grid.Column="1" Text="Seç ›" VerticalAlignment="Center"
+                                            <TextBlock Grid.Column="1" Text="{c:T 'Seç ›'}" VerticalAlignment="Center"
                                                        Foreground="#8C3F21" FontWeight="SemiBold" />
                                         </Grid>
                                     </Button>
@@ -191,43 +193,43 @@
                 <!-- Yeni misafir formu -->
                 <Border Classes="kart" Padding="24" IsVisible="{Binding YeniMisafirFormu}">
                     <StackPanel Spacing="14">
-                        <TextBlock Classes="altbaslik" Text="Yeni misafir kaydı" />
+                        <TextBlock Classes="altbaslik" Text="{c:T 'Yeni misafir kaydı'}" />
                         <Grid ColumnDefinitions="*,16,*">
                             <StackPanel>
-                                <TextBlock Classes="etiket" Text="AD" />
+                                <TextBlock Classes="etiket" Text="{c:T 'AD'}" />
                                 <TextBox Text="{Binding YeniAd}" />
                             </StackPanel>
                             <StackPanel Grid.Column="2">
-                                <TextBlock Classes="etiket" Text="SOYAD" />
+                                <TextBlock Classes="etiket" Text="{c:T 'SOYAD'}" />
                                 <TextBox Text="{Binding YeniSoyad}" />
                             </StackPanel>
                         </Grid>
-                        <CheckBox Content="T.C. vatandaşı" IsChecked="{Binding TurkVatandasi}" />
+                        <CheckBox Content="{c:T 'T.C. vatandaşı'}" IsChecked="{Binding TurkVatandasi}" />
                         <StackPanel IsVisible="{Binding TurkVatandasi}">
-                            <TextBlock Classes="etiket" Text="T.C. KİMLİK NO" />
-                            <TextBox Text="{Binding YeniTc}" MaxLength="11" Watermark="11 haneli kimlik numarası" />
+                            <TextBlock Classes="etiket" Text="{c:T 'T.C. KİMLİK NO'}" />
+                            <TextBox Text="{Binding YeniTc}" MaxLength="11" Watermark="{c:T '11 haneli kimlik numarası'}" />
                         </StackPanel>
                         <Grid ColumnDefinitions="*,16,*" IsVisible="{Binding YabanciUyruklu}">
                             <StackPanel>
-                                <TextBlock Classes="etiket" Text="PASAPORT NO" />
+                                <TextBlock Classes="etiket" Text="{c:T 'PASAPORT NO'}" />
                                 <TextBox Text="{Binding YeniPasaport}" />
                             </StackPanel>
                             <StackPanel Grid.Column="2">
-                                <TextBlock Classes="etiket" Text="UYRUK" />
-                                <TextBox Text="{Binding YeniUyruk}" Watermark="ör. Almanya" />
+                                <TextBlock Classes="etiket" Text="{c:T 'UYRUK'}" />
+                                <TextBox Text="{Binding YeniUyruk}" Watermark="{c:T 'ör. Almanya'}" />
                             </StackPanel>
                         </Grid>
                         <Grid ColumnDefinitions="*,16,*">
                             <StackPanel>
-                                <TextBlock Classes="etiket" Text="TELEFON" />
-                                <TextBox Text="{Binding YeniTelefon}" Watermark="05xx xxx xx xx" />
+                                <TextBlock Classes="etiket" Text="{c:T 'TELEFON'}" />
+                                <TextBox Text="{Binding YeniTelefon}" Watermark="{c:T '05xx xxx xx xx'}" />
                             </StackPanel>
                             <StackPanel Grid.Column="2">
-                                <TextBlock Classes="etiket" Text="E-POSTA" />
+                                <TextBlock Classes="etiket" Text="{c:T 'E-POSTA'}" />
                                 <TextBox Text="{Binding YeniEposta}" />
                             </StackPanel>
                         </Grid>
-                        <Button Classes="ikincil" Content="Misafiri Kaydet" HorizontalAlignment="Left"
+                        <Button Classes="ikincil" Content="{c:T 'Misafiri Kaydet'}" HorizontalAlignment="Left"
                                 Command="{Binding YeniMisafirKaydetCommand}" />
                     </StackPanel>
                 </Border>
@@ -236,15 +238,15 @@
                 <Border Background="#EEF0E2" CornerRadius="12" Padding="16,12"
                         IsVisible="{Binding SeciliMisafir, Converter={x:Static ObjectConverters.IsNotNull}}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock Text="Seçilen misafir:" Foreground="#55612F" />
+                        <TextBlock Text="{c:T 'Seçilen misafir:'}" Foreground="#55612F" />
                         <TextBlock Text="{Binding SeciliMisafir.AdSoyad}" FontWeight="Bold" Foreground="#55612F" />
                         <TextBlock Text="{Binding SeciliMisafir.KimlikBilgisi}" Foreground="#55612F" />
                     </StackPanel>
                 </Border>
 
                 <StackPanel Orientation="Horizontal" Spacing="10">
-                    <Button Classes="ikincil" Content="‹ Geri" Command="{Binding GeriCommand}" />
-                    <Button Classes="birincil" Content="Devam: Özet" Command="{Binding MisafirDevamCommand}" />
+                    <Button Classes="ikincil" Content="{c:T '‹ Geri'}" Command="{Binding GeriCommand}" />
+                    <Button Classes="birincil" Content="{c:T 'Devam: Özet'}" Command="{Binding MisafirDevamCommand}" />
                 </StackPanel>
             </StackPanel>
 
@@ -253,64 +255,70 @@
                 <Border Classes="kart" Padding="24">
                     <Grid ColumnDefinitions="*,32,*">
                         <StackPanel Spacing="12">
-                            <TextBlock Classes="altbaslik" Text="Rezervasyon özeti" />
+                            <TextBlock Classes="altbaslik" Text="{c:T 'Rezervasyon özeti'}" />
                             <StackPanel>
-                                <TextBlock Classes="soluk" Text="Misafir" />
+                                <TextBlock Classes="soluk" Text="{c:T 'Misafir'}" />
                                 <TextBlock Text="{Binding OzetMisafir}" FontWeight="SemiBold" />
                             </StackPanel>
                             <StackPanel>
-                                <TextBlock Classes="soluk" Text="Oda" />
+                                <TextBlock Classes="soluk" Text="{c:T 'Oda'}" />
                                 <TextBlock Text="{Binding OzetOda}" FontWeight="SemiBold" />
                             </StackPanel>
                             <StackPanel>
-                                <TextBlock Classes="soluk" Text="Tarihler" />
+                                <TextBlock Classes="soluk" Text="{c:T 'Tarihler'}" />
                                 <TextBlock Text="{Binding OzetTarih}" FontWeight="SemiBold" />
                             </StackPanel>
                             <StackPanel>
-                                <TextBlock Classes="soluk" Text="Kişi" />
+                                <TextBlock Classes="soluk" Text="{c:T 'Kişi'}" />
                                 <TextBlock Text="{Binding OzetKisi}" FontWeight="SemiBold" />
                             </StackPanel>
                             <Border Background="{DynamicResource Krem}" CornerRadius="12" Padding="14">
                                 <StackPanel Spacing="2">
-                                    <TextBlock Classes="soluk" Text="Konaklama tutarı (KDV hariç)" />
+                                    <TextBlock Classes="soluk" Text="{c:T 'Konaklama tutarı (KDV hariç)'}" />
                                     <TextBlock Text="{Binding OzetTutar}" FontSize="26" FontWeight="Bold"
                                                Foreground="{DynamicResource Terrakota}" />
                                     <TextBlock Classes="soluk" Text="{Binding OzetGecelik}" />
-                                    <TextBlock Text="Fatura kesiminde %10 KDV eklenir. Sezon, hafta sonu ve ek kişi kuralları fiyata dahildir."
+                                    <TextBlock Text="{c:T 'Fatura kesiminde %10 KDV eklenir. Sezon, hafta sonu ve ek kişi kuralları fiyata dahildir.'}"
                                                FontSize="11" Foreground="#6E625A" TextWrapping="Wrap" Margin="0,6,0,0" />
                                 </StackPanel>
                             </Border>
                         </StackPanel>
 
                         <StackPanel Grid.Column="2" Spacing="14">
-                            <TextBlock Classes="altbaslik" Text="Ödeme ve notlar" />
+                            <TextBlock Classes="altbaslik" Text="{c:T 'Ödeme ve notlar'}" />
                             <CheckBox IsChecked="{Binding Opsiyonlu}"
-                                      Content="Opsiyonlu rezervasyon (misafir ödemeyi sonra yapacak)" />
+                                      Content="{c:T 'Opsiyonlu rezervasyon (misafir ödemeyi sonra yapacak)'}" />
                             <Grid ColumnDefinitions="*,12,120">
                                 <StackPanel>
-                                    <TextBlock Classes="etiket" Text="ÖN ÖDEME" />
+                                    <TextBlock Classes="etiket" Text="{c:T 'ÖN ÖDEME'}" />
                                     <NumericUpDown Value="{Binding OnOdeme}" Minimum="0" Increment="500"
                                                    FormatString="N0" MinHeight="46" />
                                 </StackPanel>
                                 <StackPanel Grid.Column="2">
-                                    <TextBlock Classes="etiket" Text="YÖNTEM" />
+                                    <TextBlock Classes="etiket" Text="{c:T 'YÖNTEM'}" />
                                     <ComboBox ItemsSource="{Binding OdemeYontemleri}" SelectedItem="{Binding OdemeYontemi}"
-                                              HorizontalAlignment="Stretch" MinHeight="46" CornerRadius="10" />
+                                              HorizontalAlignment="Stretch" MinHeight="46" CornerRadius="10">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate x:DataType="sys:String">
+                                                <TextBlock Text="{Binding Converter={x:Static c:Cevir.Metin}}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
                                 </StackPanel>
                             </Grid>
                             <StackPanel>
-                                <TextBlock Classes="etiket" Text="NOTLAR" />
+                                <TextBlock Classes="etiket" Text="{c:T 'NOTLAR'}" />
                                 <TextBox Text="{Binding Notlar}" AcceptsReturn="True" TextWrapping="Wrap" Height="90"
                                          VerticalContentAlignment="Top" Padding="14,10"
-                                         Watermark="ör. Balayı çifti, geç giriş, bebek yatağı…" />
+                                         Watermark="{c:T 'ör. Balayı çifti, geç giriş, bebek yatağı…'}" />
                             </StackPanel>
                         </StackPanel>
                     </Grid>
                 </Border>
 
                 <StackPanel Orientation="Horizontal" Spacing="10">
-                    <Button Classes="ikincil" Content="‹ Geri" Command="{Binding GeriCommand}" />
-                    <Button Classes="birincil" Content="Rezervasyonu Oluştur" Command="{Binding OlusturCommand}" />
+                    <Button Classes="ikincil" Content="{c:T '‹ Geri'}" Command="{Binding GeriCommand}" />
+                    <Button Classes="birincil" Content="{c:T 'Rezervasyonu Oluştur'}" Command="{Binding OlusturCommand}" />
                 </StackPanel>
             </StackPanel>
 
@@ -321,13 +329,13 @@
                         <PathIcon Width="24" Height="24" Foreground="#55612F"
                                   Data="F1 M9,16.2 L4.8,12 L3.4,13.4 L9,19 L21,7 L19.6,5.6 Z" />
                     </Border>
-                    <TextBlock Text="Rezervasyon oluşturuldu" FontFamily="{DynamicResource BaslikFontu}" FontSize="28" />
+                    <TextBlock Text="{c:T 'Rezervasyon oluşturuldu'}" FontFamily="{DynamicResource BaslikFontu}" FontSize="28" />
                     <TextBlock Text="{Binding OlusanNo}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource Terrakota}" />
                     <TextBlock Text="{Binding SonucMetni}" FontSize="14" LineHeight="22" TextWrapping="Wrap" />
                     <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,8,0,0">
-                        <Button Classes="birincil" Content="Rezervasyonlara Git" Command="{Binding RezervasyonlaraGitCommand}" />
-                        <Button Classes="ikincil" Content="Takvimde Gör" Command="{Binding TakvimeGitCommand}" />
-                        <Button Classes="ikincil" Content="+ Yeni Rezervasyon" Command="{Binding YeniBaslatCommand}" />
+                        <Button Classes="birincil" Content="{c:T 'Rezervasyonlara Git'}" Command="{Binding RezervasyonlaraGitCommand}" />
+                        <Button Classes="ikincil" Content="{c:T 'Takvimde Gör'}" Command="{Binding TakvimeGitCommand}" />
+                        <Button Classes="ikincil" Content="{c:T '+ Yeni Rezervasyon'}" Command="{Binding YeniBaslatCommand}" />
                     </StackPanel>
                 </StackPanel>
             </Border>

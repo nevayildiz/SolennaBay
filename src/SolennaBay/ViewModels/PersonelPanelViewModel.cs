@@ -38,7 +38,7 @@ public partial class PersonelPanelViewModel : ViewModelBase, INavigasyon
     [ObservableProperty] private bool _soleAcik;
 
     public string KullaniciAdi => Oturum.Kisi?.AdSoyad ?? Oturum.Kullanici?.Eposta ?? "";
-    public string KullaniciUnvani => Oturum.Kisi?.Unvan ?? "";
+    public string KullaniciUnvani => Dil.T(Oturum.Kisi?.Unvan ?? "");
     public string BasHarfler => Oturum.Kisi?.BasHarfler ?? "?";
     public bool SoleYetkisi => Oturum.SoleYetkisi;
 
@@ -112,7 +112,7 @@ public partial class PersonelPanelViewModel : ViewModelBase, INavigasyon
         if (!SoleYetkisi) return;
         SoleAcik = true;
         if (!string.IsNullOrWhiteSpace(soru))
-            _ = Sole.SorAsync(soru);
+            _ = Sole.SorAsync(Dil.T(soru));
     }
 
     [RelayCommand]

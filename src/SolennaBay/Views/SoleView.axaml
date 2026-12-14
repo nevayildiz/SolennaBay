@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:SolennaBay.Ceviri"
              xmlns:vm="using:SolennaBay.ViewModels"
              xmlns:sys="using:System"
              x:Class="SolennaBay.Views.SoleView"
@@ -39,7 +40,7 @@
                         <TextBlock Text="{Binding Baslik}" Foreground="White" FontWeight="SemiBold" />
                         <TextBlock Text="{Binding BaglantiBilgisi}" Foreground="#C4B2A3" FontSize="11" />
                     </StackPanel>
-                    <Button Grid.Column="2" Classes="koyu" Content="Temizle" MinHeight="32" Padding="12,0"
+                    <Button Grid.Column="2" Classes="koyu" Content="{c:T 'Temizle'}" MinHeight="32" Padding="12,0"
                             Margin="0,0,40,0" FontSize="12" Command="{Binding TemizleCommand}" />
                 </Grid>
             </Border>
@@ -66,13 +67,13 @@
                     </ItemsControl>
                     </ScrollViewer>
                     <Grid ColumnDefinitions="*,8,Auto">
-                        <TextBox Text="{Binding Girdi}" Watermark="Sole'ye bir şey sorun…" MinHeight="44">
+                        <TextBox Text="{Binding Girdi}" Watermark="{c:T 'Sole’ye bir şey sorun…'}" MinHeight="44">
                             <TextBox.KeyBindings>
                                 <KeyBinding Gesture="Enter" Command="{Binding GonderCommand}" />
                             </TextBox.KeyBindings>
                         </TextBox>
                         <Button Grid.Column="2" Classes="birincil" Width="44" MinHeight="44" Padding="0"
-                                Command="{Binding GonderCommand}" ToolTip.Tip="Gönder">
+                                Command="{Binding GonderCommand}" ToolTip.Tip="{c:T 'Gönder'}">
                             <PathIcon Width="16" Height="16" Foreground="White" Data="F1 M2,21 L23,12 L2,3 L2,10 L17,12 L2,14 Z" />
                         </Button>
                     </Grid>
@@ -128,7 +129,7 @@
                 <!-- Yukarıda eski mesajları okurken görünür: tek tıkla en son mesaja iner -->
                 <Button x:Name="AltaInDugmesi" IsVisible="False" HorizontalAlignment="Center" VerticalAlignment="Bottom"
                         Margin="0,0,0,12" Classes="koyu" MinHeight="32" Padding="14,0" FontSize="12"
-                        Content="↓ Son mesaja in" />
+                        Content="{c:T '↓ Son mesaja in'}" />
             </Panel>
         </DockPanel>
     </Border>

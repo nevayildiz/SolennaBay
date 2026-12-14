@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:SolennaBay.Ceviri"
              xmlns:vm="using:SolennaBay.ViewModels"
              xmlns:v="using:SolennaBay.Views"
              x:Class="SolennaBay.Views.PersonelPanelView"
@@ -20,7 +21,7 @@
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <PathIcon Width="14" Height="14" Foreground="#2E2420"
                                       Data="F1 M12,2L14.5,9.5L22,12L14.5,14.5L12,22L9.5,14.5L2,12L9.5,9.5Z" />
-                            <TextBlock Text="Sole'ye Sor" VerticalAlignment="Center" />
+                            <TextBlock Text="{c:T 'Sole’ye Sor'}" VerticalAlignment="Center" />
                         </StackPanel>
                     </Button>
                     <Border Background="{DynamicResource EspressoAcik}" CornerRadius="12" Padding="14">
@@ -36,7 +37,8 @@
                             </StackPanel>
                         </StackPanel>
                     </Border>
-                    <Button Classes="koyu" Content="Çıkış Yap" HorizontalAlignment="Stretch"
+                    <v:DilSecici Koyu="True" HorizontalAlignment="Center" />
+                    <Button Classes="koyu" Content="{c:T 'Çıkış Yap'}" HorizontalAlignment="Stretch"
                             Command="{Binding CikisYapCommand}" />
                 </StackPanel>
 
@@ -45,7 +47,7 @@
                         <DataTemplate x:DataType="vm:MenuOgesi">
                             <StackPanel Orientation="Horizontal" Spacing="12">
                                 <PathIcon Data="{Binding Ikon}" Width="16" Height="16" />
-                                <TextBlock Text="{Binding Baslik}" FontSize="14" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Baslik, Converter={x:Static c:Cevir.Metin}}" FontSize="14" VerticalAlignment="Center" />
                             </StackPanel>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
@@ -62,7 +64,7 @@
                 <v:SoleView DataContext="{Binding Sole}" />
             </Border>
             <Button HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,18,14,0" Classes="koyu"
-                    Width="32" MinHeight="32" Padding="0" Content="✕" FontSize="14" ToolTip.Tip="Kapat"
+                    Width="32" MinHeight="32" Padding="0" Content="✕" FontSize="14" ToolTip.Tip="{c:T 'Kapat'}"
                     Command="{Binding SoleAcKapatCommand}" />
         </Panel>
     </Grid>

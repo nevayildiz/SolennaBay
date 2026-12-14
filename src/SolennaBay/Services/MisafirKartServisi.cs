@@ -104,8 +104,8 @@ public class MisafirKartServisi
         var m = await db.Misafirler.Include(x => x.Kullanici).FirstAsync(x => x.Id == misafirId);
 
         if (await db.Rezervasyonlar.AnyAsync(r => r.MisafirId == misafirId))
-            throw new IsKuraliHatasi("Bu misafirin rezervasyon kaydı var. Fatura ve konaklama kayıtları yasal olarak " +
-                                     "saklanmak zorunda olduğu için silinemez; yalnızca hiç rezervasyonu olmayan kayıtlar silinebilir.");
+            throw new IsKuraliHatasi(Dil.T("Bu misafirin rezervasyon kaydı var. Fatura ve konaklama kayıtları yasal olarak ") +
+                                     Dil.T("saklanmak zorunda olduğu için silinemez; yalnızca hiç rezervasyonu olmayan kayıtlar silinebilir."));
 
         var ad = m.AdSoyad;
         db.Misafirler.Remove(m);
@@ -123,9 +123,9 @@ public class MisafirKartServisi
         notlar = string.IsNullOrWhiteSpace(notlar) ? null : notlar.Trim();
 
         if (eposta is not null && (!eposta.Contains('@') || !eposta.Contains('.') || eposta.Length < 6))
-            throw new IsKuraliHatasi("Geçerli bir e-posta adresi girin.");
+            throw new IsKuraliHatasi(Dil.T("Geçerli bir e-posta adresi girin."));
         if (telefon is not null && telefon.Count(char.IsDigit) < 10)
-            throw new IsKuraliHatasi("Telefon numarası en az 10 haneli olmalı.");
+            throw new IsKuraliHatasi(Dil.T("Telefon numarası en az 10 haneli olmalı."));
 
         await using var db = new OtelDbContext();
         var m = await db.Misafirler.FirstAsync(x => x.Id == misafirId);

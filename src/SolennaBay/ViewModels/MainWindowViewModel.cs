@@ -16,6 +16,22 @@ public partial class MainWindowViewModel : ViewModelBase
     public MainWindowViewModel()
     {
         _aktifSayfa = new GirisViewModel(this);
+        Dil.Degisti += DilDegisti;
+    }
+
+    /// <summary>
+    /// Dil değişti: açık olan büyük ekranı yeniden kurar, böylece tüm metinler yeni dilde okunur.
+    /// Oturum ve (varsa) ziyaretçinin seçtiği oda korunur.
+    /// </summary>
+    private void DilDegisti()
+    {
+        AktifSayfa = AktifSayfa switch
+        {
+            GirisViewModel g => new GirisViewModel(this, g.MisafirSecili, string.IsNullOrWhiteSpace(g.Eposta) ? null : g.Eposta),
+            MisafirKabukViewModel => new MisafirKabukViewModel(this),
+            PersonelPanelViewModel => new PersonelPanelViewModel(this),
+            _ => AktifSayfa
+        };
     }
 
     /// <summary>Ziyaretçi oda seçip "rezervasyon yap" dediyse, giriş sonrası devam etmek için saklanır.</summary>

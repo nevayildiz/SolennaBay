@@ -1,5 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sys="using:System"
+             xmlns:c="using:SolennaBay.Ceviri"
              xmlns:vm="using:SolennaBay.ViewModels"
              x:Class="SolennaBay.Views.RezervasyonlarView"
              x:DataType="vm:RezervasyonlarViewModel">
@@ -10,22 +12,28 @@
         <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,16">
             <StackPanel Spacing="4">
                 <TextBlock Classes="soluk" Text="{Binding Ozet}" />
-                <TextBlock Classes="baslik" Text="Rezervasyonlar" />
+                <TextBlock Classes="baslik" Text="{c:T 'Rezervasyonlar'}" />
             </StackPanel>
-            <Button Grid.Column="1" Classes="birincil" Content="+ Yeni Rezervasyon" VerticalAlignment="Bottom"
+            <Button Grid.Column="1" Classes="birincil" Content="{c:T '+ Yeni Rezervasyon'}" VerticalAlignment="Bottom"
                     Command="{Binding YeniRezervasyonCommand}" />
         </Grid>
 
         <!-- ===== Arama ve filtre ===== -->
         <Grid DockPanel.Dock="Top" ColumnDefinitions="*,12,180,12,Auto" Margin="0,0,0,12">
-            <TextBox Text="{Binding Arama}" Watermark="Rezervasyon no, misafir adı veya oda numarası…">
+            <TextBox Text="{Binding Arama}" Watermark="{c:T 'Rezervasyon no, misafir adı veya oda numarası…'}">
                 <TextBox.KeyBindings>
                     <KeyBinding Gesture="Enter" Command="{Binding YukleCommand}" />
                 </TextBox.KeyBindings>
             </TextBox>
             <ComboBox Grid.Column="2" ItemsSource="{Binding DurumSecenekleri}" SelectedItem="{Binding SeciliDurum}"
-                      HorizontalAlignment="Stretch" MinHeight="46" VerticalContentAlignment="Center" CornerRadius="10" />
-            <Button Grid.Column="4" Classes="ikincil" Content="Ara" Command="{Binding YukleCommand}" />
+                      HorizontalAlignment="Stretch" MinHeight="46" VerticalContentAlignment="Center" CornerRadius="10">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="sys:String">
+                        <TextBlock Text="{Binding Converter={x:Static c:Cevir.Metin}}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <Button Grid.Column="4" Classes="ikincil" Content="{c:T 'Ara'}" Command="{Binding YukleCommand}" />
         </Grid>
 
         <Border DockPanel.Dock="Top" Background="#FBE9E3" CornerRadius="10" Padding="14,10" Margin="0,0,0,8"
@@ -41,12 +49,12 @@
             <Border Classes="kart" Padding="8">
                 <DockPanel>
                     <Grid DockPanel.Dock="Top" ColumnDefinitions="80,*,110" Margin="12,6,12,8">
-                        <TextBlock Classes="soluk" FontSize="12" Text="Oda" />
-                        <TextBlock Grid.Column="1" Classes="soluk" FontSize="12" Text="Misafir ve tarihler" />
-                        <TextBlock Grid.Column="2" Classes="soluk" FontSize="12" Text="Durum / Tutar" />
+                        <TextBlock Classes="soluk" FontSize="12" Text="{c:T 'Oda'}" />
+                        <TextBlock Grid.Column="1" Classes="soluk" FontSize="12" Text="{c:T 'Misafir ve tarihler'}" />
+                        <TextBlock Grid.Column="2" Classes="soluk" FontSize="12" Text="{c:T 'Durum / Tutar'}" />
                     </Grid>
                     <TextBlock DockPanel.Dock="Top" Classes="soluk" Margin="12" IsVisible="{Binding SonucYok}"
-                               Text="Aramaya uygun rezervasyon bulunamadı." />
+                               Text="{c:T 'Aramaya uygun rezervasyon bulunamadı.'}" />
                     <ScrollViewer>
                         <ItemsControl ItemsSource="{Binding Satirlar}">
                             <ItemsControl.ItemTemplate>
@@ -62,7 +70,7 @@
                                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                                     <TextBlock Text="{Binding Misafir}" FontWeight="SemiBold" />
                                                     <Border Classes="rozet bekliyor" Padding="6,1" IsVisible="{Binding Vip}">
-                                                        <TextBlock Text="VIP" FontSize="10" />
+                                                        <TextBlock Text="{c:T 'VIP'}" FontSize="10" />
                                                     </Border>
                                                 </StackPanel>
                                                 <TextBlock FontSize="12" Foreground="#6E625A">
@@ -77,7 +85,7 @@
                                                 <Border Classes="rdurum" Classes.konakliyor="{Binding Konakliyor}"
                                                         Classes.onayli="{Binding Onayli}" Classes.opsiyonlu="{Binding Opsiyonlu}"
                                                         Classes.tamamlandi="{Binding Tamamlandi}" Classes.iptal="{Binding Iptal}">
-                                                    <TextBlock Text="{Binding DurumAdi}" />
+                                                    <TextBlock Text="{Binding DurumAdi, Converter={x:Static c:Cevir.Metin}}" />
                                                 </Border>
                                                 <TextBlock Text="{Binding Tutar}" FontSize="12" Foreground="#6E625A" />
                                             </StackPanel>
@@ -95,9 +103,9 @@
                 <Border Classes="kart" VerticalAlignment="Top"
                         IsVisible="{Binding Folyo, Converter={x:Static ObjectConverters.IsNull}}">
                     <StackPanel Spacing="6">
-                        <TextBlock Classes="altbaslik" Text="Rezervasyon detayı" />
+                        <TextBlock Classes="altbaslik" Text="{c:T 'Rezervasyon detayı'}" />
                         <TextBlock Classes="soluk" TextWrapping="Wrap" FontSize="14"
-                                   Text="Soldaki listeden bir rezervasyon seçin. Hesap dökümü, ödemeler ve işlemler burada görünür." />
+                                   Text="{c:T 'Soldaki listeden bir rezervasyon seçin. Hesap dökümü, ödemeler ve işlemler burada görünür.'}" />
                     </StackPanel>
                 </Border>
                 <ContentControl Content="{Binding Folyo}" />

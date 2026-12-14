@@ -63,11 +63,11 @@ public partial class FaturalarViewModel : ViewModelBase
             foreach (var f in liste) Faturalar.Add(new FaturaSatiri(f, PdfAcAsync));
             Ozet = string.IsNullOrWhiteSpace(Arama)
                 ? $"Son {Faturalar.Count} fatura"
-                : $"{Faturalar.Count} sonuç";
+                : Dil.F("{0} sonuç", Faturalar.Count);
         }
         catch (Exception ex)
         {
-            HataMesaji = "Faturalar yüklenemedi: " + ex.Message;
+            HataMesaji = Dil.T("Faturalar yüklenemedi: ") + ex.Message;
         }
         finally
         {
@@ -85,7 +85,7 @@ public partial class FaturalarViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            HataMesaji = "PDF oluşturulamadı: " + ex.Message;
+            HataMesaji = Dil.T("PDF oluşturulamadı: ") + ex.Message;
         }
     }
 }

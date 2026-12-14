@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:SolennaBay.Ceviri"
              xmlns:vm="using:SolennaBay.ViewModels"
              x:Class="SolennaBay.Views.OdaPlaniView"
              x:DataType="vm:OdaPlaniViewModel">
@@ -84,20 +85,20 @@
         <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,16">
             <StackPanel Spacing="4">
                 <TextBlock Classes="soluk" Text="{Binding Ozet}" />
-                <TextBlock Classes="baslik" Text="Oda Planı" />
+                <TextBlock Classes="baslik" Text="{c:T 'Oda Planı'}" />
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Bottom">
                 <Border Background="{DynamicResource Kum}" CornerRadius="12" Padding="4">
                     <StackPanel Orientation="Horizontal" Spacing="4">
-                        <Button Classes="sekme" Classes.secili="{Binding FiltreTumu}" Content="Tüm Odalar"
+                        <Button Classes="sekme" Classes.secili="{Binding FiltreTumu}" Content="{c:T 'Tüm Odalar'}"
                                 Command="{Binding FiltreSecCommand}" CommandParameter="Tumu" MinHeight="36" />
-                        <Button Classes="sekme" Classes.secili="{Binding FiltreDeniz}" Content="Deniz Manzaralı"
+                        <Button Classes="sekme" Classes.secili="{Binding FiltreDeniz}" Content="{c:T 'Deniz Manzaralı'}"
                                 Command="{Binding FiltreSecCommand}" CommandParameter="Deniz" MinHeight="36" />
-                        <Button Classes="sekme" Classes.secili="{Binding FiltreBos}" Content="Sadece Boş"
+                        <Button Classes="sekme" Classes.secili="{Binding FiltreBos}" Content="{c:T 'Sadece Boş'}"
                                 Command="{Binding FiltreSecCommand}" CommandParameter="Bos" MinHeight="36" />
                     </StackPanel>
                 </Border>
-                <Button Classes="ikincil" Content="Yenile" Command="{Binding YenileCommand}" />
+                <Button Classes="ikincil" Content="{c:T 'Yenile'}" Command="{Binding YenileCommand}" />
             </StackPanel>
         </Grid>
 
@@ -106,28 +107,28 @@
             <Border Classes="kart" Padding="14,10" Margin="0,0,10,0">
                 <StackPanel Orientation="Horizontal" Spacing="10">
                     <Border Classes="nokta" Background="#EEF0E2" BorderBrush="#55612F" />
-                    <TextBlock Text="Boş" FontSize="13" />
+                    <TextBlock Text="{c:T 'Boş'}" FontSize="13" />
                     <TextBlock Text="{Binding BosSayisi}" FontSize="13" FontWeight="Bold" />
                 </StackPanel>
             </Border>
             <Border Classes="kart" Padding="14,10" Margin="0,0,10,0">
                 <StackPanel Orientation="Horizontal" Spacing="10">
                     <Border Classes="nokta" Background="#2E2420" BorderBrush="#2E2420" />
-                    <TextBlock Text="Dolu" FontSize="13" />
+                    <TextBlock Text="{c:T 'Dolu'}" FontSize="13" />
                     <TextBlock Text="{Binding DoluSayisi}" FontSize="13" FontWeight="Bold" />
                 </StackPanel>
             </Border>
             <Border Classes="kart" Padding="14,10" Margin="0,0,10,0">
                 <StackPanel Orientation="Horizontal" Spacing="10">
                     <Border Classes="nokta" Background="#FBF1DE" BorderBrush="#8A5A0B" />
-                    <TextBlock Text="Temizlikte" FontSize="13" />
+                    <TextBlock Text="{c:T 'Temizlikte'}" FontSize="13" />
                     <TextBlock Text="{Binding TemizlikSayisi}" FontSize="13" FontWeight="Bold" />
                 </StackPanel>
             </Border>
             <Border Classes="kart" Padding="14,10">
                 <StackPanel Orientation="Horizontal" Spacing="10">
                     <Border Classes="nokta" Background="#ECEAE6" BorderBrush="#6E625A" />
-                    <TextBlock Text="Arızalı" FontSize="13" />
+                    <TextBlock Text="{c:T 'Arızalı'}" FontSize="13" />
                     <TextBlock Text="{Binding ArizaSayisi}" FontSize="13" FontWeight="Bold" />
                 </StackPanel>
             </Border>
@@ -221,31 +222,31 @@
                         <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,12,Auto,12,Auto,12,Auto"
                               IsVisible="{Binding Detay.KonaklamaVar}">
                             <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
-                                <TextBlock Classes="soluk" Text="Misafir" />
+                                <TextBlock Classes="soluk" Text="{c:T 'Misafir'}" />
                                 <TextBlock Text="{Binding Detay.Misafir}" FontWeight="SemiBold" />
                             </StackPanel>
                             <StackPanel Grid.Row="2" Grid.Column="0">
-                                <TextBlock Classes="soluk" Text="Giriş" />
+                                <TextBlock Classes="soluk" Text="{c:T 'Giriş'}" />
                                 <TextBlock Text="{Binding Detay.Giris}" FontWeight="SemiBold" />
                             </StackPanel>
                             <StackPanel Grid.Row="2" Grid.Column="1">
-                                <TextBlock Classes="soluk" Text="Çıkış" />
+                                <TextBlock Classes="soluk" Text="{c:T 'Çıkış'}" />
                                 <TextBlock Text="{Binding Detay.Cikis}" FontWeight="SemiBold" />
                             </StackPanel>
                             <StackPanel Grid.Row="4" Grid.Column="0">
-                                <TextBlock Classes="soluk" Text="Kişi" />
+                                <TextBlock Classes="soluk" Text="{c:T 'Kişi'}" />
                                 <TextBlock Text="{Binding Detay.Kisi}" FontWeight="SemiBold" />
                             </StackPanel>
                             <StackPanel Grid.Row="4" Grid.Column="1">
-                                <TextBlock Classes="soluk" Text="Kalan" />
+                                <TextBlock Classes="soluk" Text="{c:T 'Kalan'}" />
                                 <TextBlock Text="{Binding Detay.KalanGece}" FontWeight="SemiBold" />
                             </StackPanel>
                             <StackPanel Grid.Row="6" Grid.Column="0">
-                                <TextBlock Classes="soluk" Text="Gecelik" />
+                                <TextBlock Classes="soluk" Text="{c:T 'Gecelik'}" />
                                 <TextBlock Text="{Binding Detay.Gecelik}" FontWeight="SemiBold" />
                             </StackPanel>
                             <StackPanel Grid.Row="6" Grid.Column="1">
-                                <TextBlock Classes="soluk" Text="Ekstralar" />
+                                <TextBlock Classes="soluk" Text="{c:T 'Ekstralar'}" />
                                 <TextBlock Text="{Binding Detay.Ekstralar}" FontWeight="SemiBold" />
                             </StackPanel>
                         </Grid>
@@ -253,21 +254,21 @@
                         <Border BorderBrush="{DynamicResource Kenar}" BorderThickness="0,1,0,0" Padding="0,12,0,0">
                             <StackPanel Spacing="10">
                                 <StackPanel>
-                                    <TextBlock Classes="soluk" Text="Özellikler" />
+                                    <TextBlock Classes="soluk" Text="{c:T 'Özellikler'}" />
                                     <TextBlock Text="{Binding Detay.Ozellikler}" TextWrapping="Wrap" FontSize="13" />
                                 </StackPanel>
                                 <Grid ColumnDefinitions="*,*">
                                     <StackPanel>
-                                        <TextBlock Classes="soluk" Text="Kapasite" />
+                                        <TextBlock Classes="soluk" Text="{c:T 'Kapasite'}" />
                                         <TextBlock Text="{Binding Detay.Kapasite}" FontSize="13" />
                                     </StackPanel>
                                     <StackPanel Grid.Column="1">
-                                        <TextBlock Classes="soluk" Text="Fiyat" />
+                                        <TextBlock Classes="soluk" Text="{c:T 'Fiyat'}" />
                                         <TextBlock Text="{Binding Detay.TabanFiyat}" FontSize="13" />
                                     </StackPanel>
                                 </Grid>
                                 <StackPanel>
-                                    <TextBlock Classes="soluk" Text="Sıradaki rezervasyon" />
+                                    <TextBlock Classes="soluk" Text="{c:T 'Sıradaki rezervasyon'}" />
                                     <TextBlock Text="{Binding Detay.Siradaki}" TextWrapping="Wrap" FontSize="13" />
                                 </StackPanel>
                             </StackPanel>
@@ -275,20 +276,20 @@
 
                         <!-- Duruma göre işlemler -->
                         <StackPanel Spacing="8">
-                            <Button Classes="birincil" HorizontalAlignment="Stretch" Content="Temizliğe Gönder"
+                            <Button Classes="birincil" HorizontalAlignment="Stretch" Content="{c:T 'Temizliğe Gönder'}"
                                     IsVisible="{Binding Detay.Bos}"
                                     Command="{Binding DurumDegistirCommand}" CommandParameter="Temizlikte" />
-                            <Button Classes="ikincil" HorizontalAlignment="Stretch" Content="Arızalı Olarak İşaretle"
+                            <Button Classes="ikincil" HorizontalAlignment="Stretch" Content="{c:T 'Arızalı Olarak İşaretle'}"
                                     IsVisible="{Binding Detay.Bos}"
                                     Command="{Binding DurumDegistirCommand}" CommandParameter="Arizali" />
-                            <Button Classes="birincil" HorizontalAlignment="Stretch" Content="Temizlik Tamamlandı"
+                            <Button Classes="birincil" HorizontalAlignment="Stretch" Content="{c:T 'Temizlik Tamamlandı'}"
                                     IsVisible="{Binding Detay.Temizlikte}"
                                     Command="{Binding DurumDegistirCommand}" CommandParameter="Bos" />
-                            <Button Classes="birincil" HorizontalAlignment="Stretch" Content="Arıza Giderildi"
+                            <Button Classes="birincil" HorizontalAlignment="Stretch" Content="{c:T 'Arıza Giderildi'}"
                                     IsVisible="{Binding Detay.Arizali}"
                                     Command="{Binding DurumDegistirCommand}" CommandParameter="Bos" />
                             <TextBlock Classes="soluk" TextWrapping="Wrap" IsVisible="{Binding Detay.Dolu}"
-                                       Text="Check-out ve ekstra ekleme, Giriş / Çıkış ekranıyla birlikte gelecek." />
+                                       Text="{c:T 'Check-out ve ekstra ekleme, Giriş / Çıkış ekranıyla birlikte gelecek.'}" />
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>

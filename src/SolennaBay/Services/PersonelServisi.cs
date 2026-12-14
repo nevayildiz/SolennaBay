@@ -25,10 +25,10 @@ public class PersonelServisi
 
     public static string YetkiAciklamasi(KullaniciRolu rol) => rol switch
     {
-        KullaniciRolu.Yonetici => "Tüm ekranlar: ön büro işlemleri, faturalar, raporlar ve ayarlar (personel, fiyatlar, işlem geçmişi).",
-        KullaniciRolu.Resepsiyon => "Gösterge paneli, oda planı, takvim, rezervasyonlar, giriş/çıkış, misafirler ve faturalar. Raporları ve ayarları göremez.",
-        KullaniciRolu.KatHizmetleri => "Yalnızca oda planı: odaları temizliğe gönderme, temizlik bitti, arıza bildirme. Misafir ve gelir bilgilerini göremez.",
-        KullaniciRolu.Muhasebe => "Gösterge paneli, faturalar ve raporlar. Rezervasyon oluşturamaz, giriş/çıkış yapamaz.",
+        KullaniciRolu.Yonetici => Dil.T("Tüm ekranlar: ön büro işlemleri, faturalar, raporlar ve ayarlar (personel, fiyatlar, işlem geçmişi)."),
+        KullaniciRolu.Resepsiyon => Dil.T("Gösterge paneli, oda planı, takvim, rezervasyonlar, giriş/çıkış, misafirler ve faturalar. Raporları ve ayarları göremez."),
+        KullaniciRolu.KatHizmetleri => Dil.T("Yalnızca oda planı: odaları temizliğe gönderme, temizlik bitti, arıza bildirme. Misafir ve gelir bilgilerini göremez."),
+        KullaniciRolu.Muhasebe => Dil.T("Gösterge paneli, faturalar ve raporlar. Rezervasyon oluşturamaz, giriş/çıkış yapamaz."),
         _ => ""
     };
 
@@ -65,20 +65,20 @@ public class PersonelServisi
         var eposta = f.Eposta.Trim().ToLowerInvariant();
         var telefon = string.IsNullOrWhiteSpace(f.Telefon) ? null : f.Telefon.Trim();
 
-        if (ad.Length < 2 || soyad.Length < 2) throw new IsKuraliHatasi("Ad ve soyad en az 2 harf olmalı.");
-        if (gorev.Length < 2) throw new IsKuraliHatasi("Görev (unvan) girin. Ör: Resepsiyon Görevlisi");
+        if (ad.Length < 2 || soyad.Length < 2) throw new IsKuraliHatasi(Dil.T("Ad ve soyad en az 2 harf olmalı."));
+        if (gorev.Length < 2) throw new IsKuraliHatasi(Dil.T("Görev (unvan) girin. Ör: Resepsiyon Görevlisi"));
         if (!eposta.Contains('@') || !eposta.Contains('.') || eposta.Length < 6)
-            throw new IsKuraliHatasi("Geçerli bir e-posta adresi girin. Bu adres giriş için kullanılır.");
-        if (f.Rol == KullaniciRolu.Misafir) throw new IsKuraliHatasi("Personel için bir personel rolü seçin.");
+            throw new IsKuraliHatasi(Dil.T("Geçerli bir e-posta adresi girin. Bu adres giriş için kullanılır."));
+        if (f.Rol == KullaniciRolu.Misafir) throw new IsKuraliHatasi(Dil.T("Personel için bir personel rolü seçin."));
         if (f.IseBaslama > RezervasyonServisi.Bugun.AddDays(60))
-            throw new IsKuraliHatasi("İşe başlama tarihi en fazla 60 gün sonrası olabilir.");
+            throw new IsKuraliHatasi(Dil.T("İşe başlama tarihi en fazla 60 gün sonrası olabilir."));
 
         await using var db = new OtelDbContext();
         await using var islem = await db.Database.BeginTransactionAsync();
 
         bool epostaKullanimda = await db.Kullanicilar.AnyAsync(k => k.Eposta == eposta
             && (f.PersonelId == null || !db.Personel.Any(p => p.Id == f.PersonelId && p.KullaniciId == k.Id)));
-        if (epostaKullanimda) throw new IsKuraliHatasi("Bu e-posta adresiyle kayıtlı başka bir hesap var.");
+        if (epostaKullanimda) throw new IsKuraliHatasi(Dil.T("Bu e-posta adresiyle kayıtlı başka bir hesap var."));
 
         string? geciciSifre = null;
 
@@ -109,7 +109,7 @@ public class PersonelServisi
             bool kendisi = p.KullaniciId == Oturum.Kullanici?.Id;
 
             if (kendisi && (f.Rol != p.Kullanici.Rol || !f.Aktif))
-                throw new IsKuraliHatasi("Kendi hesabınızın rolünü değiştiremez veya kendinizi pasifleştiremezsiniz.");
+                throw new IsKuraliHatasi(Dil.T("Kendi hesabınızın rolünü değiştiremez veya kendinizi pasifleştiremezsiniz."));
 
             // Otelde her zaman en az bir aktif yönetici kalmalı
             bool yoneticiligiBitiyor = p.Kullanici.Rol == KullaniciRolu.Yonetici && p.Kullanici.AktifMi
@@ -119,7 +119,7 @@ public class PersonelServisi
                 int digerYoneticiler = await db.Kullanicilar.CountAsync(k =>
                     k.Rol == KullaniciRolu.Yonetici && k.AktifMi && k.Id != p.KullaniciId);
                 if (digerYoneticiler == 0)
-                    throw new IsKuraliHatasi("Sistemde en az bir aktif yönetici kalmalı.");
+                    throw new IsKuraliHatasi(Dil.T("Sistemde en az bir aktif yönetici kalmalı."));
             }
 
             var degisenler = new List<string>();

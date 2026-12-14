@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:SolennaBay.Ceviri"
              xmlns:vm="using:SolennaBay.ViewModels"
              xmlns:v="using:SolennaBay.Views"
              x:Class="SolennaBay.Views.SifreSifirlamaView"
@@ -30,39 +31,39 @@
             <StackPanel Width="440" Margin="0,64" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16">
 
                 <StackPanel Spacing="6">
-                    <TextBlock Classes="baslik" Text="Şifrenizi mi unuttunuz?" />
+                    <TextBlock Classes="baslik" Text="{c:T 'Şifrenizi mi unuttunuz?'}" />
                     <TextBlock Classes="soluk" FontSize="14" TextWrapping="Wrap" IsVisible="{Binding FormGorunur}"
-                               Text="Hesabınızın e-posta adresini ve kayıtta kullandığınız T.C. kimlik ya da pasaport numarasını girin, ardından yeni şifrenizi belirleyin." />
+                               Text="{c:T 'Hesabınızın e-posta adresini ve kayıtta kullandığınız T.C. kimlik ya da pasaport numarasını girin, ardından yeni şifrenizi belirleyin.'}" />
                 </StackPanel>
 
                 <!-- Personel: şifreyi yalnızca yönetici sıfırlar -->
                 <Border Classes="kart" IsVisible="{Binding Personel}">
                     <StackPanel Spacing="10">
-                        <TextBlock Classes="altbaslik" Text="Personel hesapları" />
+                        <TextBlock Classes="altbaslik" Text="{c:T 'Personel hesapları'}" />
                         <TextBlock TextWrapping="Wrap" FontSize="14"
-                                   Text="Güvenlik gereği personel şifreleri yalnızca otel yöneticisi tarafından sıfırlanabilir." />
+                                   Text="{c:T 'Güvenlik gereği personel şifreleri yalnızca otel yöneticisi tarafından sıfırlanabilir.'}" />
                         <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="#6E625A"
-                                   Text="Yöneticinize başvurun: Ayarlar → Personel → adınızı seçin → Şifreyi sıfırla. Size verilen geçici şifreyle giriş yapabilirsiniz." />
+                                   Text="{c:T 'Yöneticinize başvurun: Ayarlar → Personel → adınızı seçin → Şifreyi sıfırla. Size verilen geçici şifreyle giriş yapabilirsiniz.'}" />
                     </StackPanel>
                 </Border>
 
                 <!-- Misafir: kimlik doğrulamalı yenileme -->
                 <StackPanel Spacing="14" IsVisible="{Binding FormGorunur}">
                     <StackPanel>
-                        <TextBlock Classes="etiket" Text="E-POSTA" />
-                        <TextBox Text="{Binding Eposta}" Watermark="ornek@mail.com" />
+                        <TextBlock Classes="etiket" Text="{c:T 'E-POSTA'}" />
+                        <TextBox Text="{Binding Eposta}" Watermark="{c:T 'ornek@mail.com'}" />
                     </StackPanel>
                     <StackPanel>
-                        <TextBlock Classes="etiket" Text="T.C. KİMLİK NO / PASAPORT NO" />
-                        <TextBox Text="{Binding KimlikNo}" MaxLength="20" Watermark="Kayıtta kullandığınız numara" />
+                        <TextBlock Classes="etiket" Text="{c:T 'T.C. KİMLİK NO / PASAPORT NO'}" />
+                        <TextBox Text="{Binding KimlikNo}" MaxLength="20" Watermark="{c:T 'Kayıtta kullandığınız numara'}" />
                     </StackPanel>
                     <Grid ColumnDefinitions="*,14,*">
                         <StackPanel>
-                            <TextBlock Classes="etiket" Text="YENİ ŞİFRE" />
-                            <TextBox Text="{Binding YeniSifre}" PasswordChar="•" Watermark="En az 6 karakter" />
+                            <TextBlock Classes="etiket" Text="{c:T 'YENİ ŞİFRE'}" />
+                            <TextBox Text="{Binding YeniSifre}" PasswordChar="•" Watermark="{c:T 'En az 6 karakter'}" />
                         </StackPanel>
                         <StackPanel Grid.Column="2">
-                            <TextBlock Classes="etiket" Text="YENİ ŞİFRE (TEKRAR)" />
+                            <TextBlock Classes="etiket" Text="{c:T 'YENİ ŞİFRE (TEKRAR)'}" />
                             <TextBox Text="{Binding YeniSifreTekrar}" PasswordChar="•" />
                         </StackPanel>
                     </Grid>
@@ -72,7 +73,7 @@
                         <TextBlock Text="{Binding HataMesaji}" Foreground="#8C3F21" FontSize="13" TextWrapping="Wrap" />
                     </Border>
 
-                    <Button Classes="birincil" Content="Şifremi Yenile" HorizontalAlignment="Stretch" MinHeight="48"
+                    <Button Classes="birincil" Content="{c:T 'Şifremi Yenile'}" HorizontalAlignment="Stretch" MinHeight="48"
                             FontSize="15" Command="{Binding SifreyiYenileCommand}" IsDefault="True" />
                 </StackPanel>
 
@@ -80,14 +81,14 @@
                 <Border Background="{DynamicResource ZeytinAcik}" CornerRadius="12" Padding="16,14"
                         IsVisible="{Binding Tamamlandi}">
                     <StackPanel Spacing="4">
-                        <TextBlock Text="Şifreniz yenilendi" FontWeight="SemiBold" FontSize="15"
+                        <TextBlock Text="{c:T 'Şifreniz yenilendi'}" FontWeight="SemiBold" FontSize="15"
                                    Foreground="{DynamicResource Zeytin}" />
-                        <TextBlock Text="Yeni şifrenizle giriş yapabilirsiniz." FontSize="13" TextWrapping="Wrap"
+                        <TextBlock Text="{c:T 'Yeni şifrenizle giriş yapabilirsiniz.'}" FontSize="13" TextWrapping="Wrap"
                                    Foreground="{DynamicResource Zeytin}" />
                     </StackPanel>
                 </Border>
 
-                <Button Classes="ikincil" Content="‹ Giriş ekranına dön" HorizontalAlignment="Center"
+                <Button Classes="ikincil" Content="{c:T '‹ Giriş ekranına dön'}" HorizontalAlignment="Center"
                         Command="{Binding GirisEkraninaDonCommand}" />
             </StackPanel>
         </ScrollViewer>

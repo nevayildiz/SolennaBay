@@ -69,11 +69,11 @@ public class GostergePaneliServisi
             doluluk = doluluk
                 .Select(d => d.Gelecek && sozluk.TryGetValue(d.Gun, out var o) ? d with { TahminOran = o } : d)
                 .ToList();
-            tahminNotu = $"Tahmin: ML.NET (SDCA regresyon), {tahmin.EgitimOrnekSayisi:N0} örnekle eğitildi · son 45 günde ortalama hata ±%{tahmin.OrtalamaHataYuzde:0.0}";
+            tahminNotu = Dil.F("Tahmin: ML.NET (SDCA regresyon), {0:N0} örnekle eğitildi · son 45 günde ortalama hata ±%{1:0.0}", tahmin.EgitimOrnekSayisi, tahmin.OrtalamaHataYuzde);
         }
         catch (Exception ex)
         {
-            tahminNotu = "Tahmin modeli çalıştırılamadı: " + ex.Message;
+            tahminNotu = Dil.T("Tahmin modeli çalıştırılamadı: ") + ex.Message;
         }
 
         return new GostergeOzeti(

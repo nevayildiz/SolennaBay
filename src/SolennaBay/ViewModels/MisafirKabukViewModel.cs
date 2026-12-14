@@ -37,7 +37,7 @@ public partial class MisafirKabukViewModel : ViewModelBase, IMisafirNavigasyon
     /// <summary>Giriş yapılmadan geziliyor: odalar, fiyatlar ve Sole açık; rezervasyon için giriş gerekir.</summary>
     public bool ZiyaretciMi => MisafirId == 0;
     public bool UyeMi => !ZiyaretciMi;
-    public string Selamlama => $"Merhaba, {Oturum.Kisi?.Ad}";
+    public string Selamlama => Dil.F("Merhaba, {0}", Oturum.Kisi?.Ad);
     public string BasHarfler => Oturum.Kisi?.BasHarfler ?? "?";
 
     public SoleViewModel Sole { get; }
@@ -89,7 +89,7 @@ public partial class MisafirKabukViewModel : ViewModelBase, IMisafirNavigasyon
     {
         SoleAcik = true;
         if (!string.IsNullOrWhiteSpace(soru))
-            _ = Sole.SorAsync(soru);
+            _ = Sole.SorAsync(Dil.T(soru));
     }
 
     // ----- Menü komutları -----

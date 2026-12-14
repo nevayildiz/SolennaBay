@@ -12,7 +12,7 @@ namespace SolennaBay.Services;
 /// </summary>
 public static class RaporPdfServisi
 {
-    private static readonly CultureInfo Tr = new("tr-TR");
+    private static CultureInfo Tr => Dil.Kultur;
 
     private const string Espresso = "#2E2420";
     private const string Terrakota = "#A94F2C";
@@ -37,11 +37,11 @@ public static class RaporPdfServisi
 
     private static string DonemAdi(RaporDonemi d) => d switch
     {
-        RaporDonemi.GecenAy => "Geçen Ay",
-        RaporDonemi.Son3Ay => "Son 3 Ay",
-        RaporDonemi.BuYil => "Bu Yıl",
-        RaporDonemi.Son12Ay => "Son 12 Ay",
-        _ => "Bu Ay"
+        RaporDonemi.GecenAy => Dil.T("Geçen Ay"),
+        RaporDonemi.Son3Ay => Dil.T("Son 3 Ay"),
+        RaporDonemi.BuYil => Dil.T("Bu Yıl"),
+        RaporDonemi.Son12Ay => Dil.T("Son 12 Ay"),
+        _ => Dil.T("Bu Ay")
     };
 
     private static Document Belge(DonemRaporu r, RaporDonemi donem, TahminSonucu? tahmin, string hazirlayan) =>
@@ -63,9 +63,9 @@ public static class RaporPdfServisi
                     });
                     satir.ConstantItem(240).Column(sag =>
                     {
-                        sag.Item().AlignRight().Text("YÖNETİM RAPORU").FontSize(16).Bold();
+                        sag.Item().AlignRight().Text(Dil.T("YÖNETİM RAPORU")).FontSize(16).Bold();
                         sag.Item().AlignRight().Text($"{DonemAdi(donem)} · {r.Baslangic:dd.MM.yyyy} – {r.Bitis.AddDays(-1):dd.MM.yyyy}");
-                        sag.Item().AlignRight().Text($"Hazırlayan: {hazirlayan} · {DateTime.Now:dd.MM.yyyy HH:mm}").FontSize(8).FontColor(Soluk);
+                        sag.Item().AlignRight().Text(Dil.F("Hazırlayan: {0} · {1:dd.MM.yyyy HH:mm}", hazirlayan, DateTime.Now)).FontSize(8).FontColor(Soluk);
                     });
                 });
                 c.Item().PaddingTop(10).LineHorizontal(1.5f).LineColor(Terrakota);
@@ -76,39 +76,39 @@ public static class RaporPdfServisi
                 c.Spacing(14);
 
                 // Göstergeler
-                c.Item().Element(Baslik).Text("Temel göstergeler");
+                c.Item().Element(Baslik).Text(Dil.T("Temel göstergeler"));
                 c.Item().Table(t =>
                 {
                     t.ColumnsDefinition(cd => { cd.RelativeColumn(2); cd.RelativeColumn(); cd.RelativeColumn(); cd.RelativeColumn(); });
                     t.Header(h =>
                     {
-                        h.Cell().Element(BaslikHucresi).Text("Gösterge");
-                        h.Cell().Element(BaslikHucresi).AlignRight().Text("Bu dönem");
-                        h.Cell().Element(BaslikHucresi).AlignRight().Text("Geçen yıl");
-                        h.Cell().Element(BaslikHucresi).AlignRight().Text("Değişim");
+                        h.Cell().Element(BaslikHucresi).Text(Dil.T("Gösterge"));
+                        h.Cell().Element(BaslikHucresi).AlignRight().Text(Dil.T("Bu dönem"));
+                        h.Cell().Element(BaslikHucresi).AlignRight().Text(Dil.T("Geçen yıl"));
+                        h.Cell().Element(BaslikHucresi).AlignRight().Text(Dil.T("Değişim"));
                     });
                     var o = r.Ozet;
                     var g = r.GecenYil;
-                    Satir(t, "Toplam gelir", TL(o.ToplamGelir), g is null ? "—" : TL(g.ToplamGelir), Yuzde(o.ToplamGelir, g?.ToplamGelir));
-                    Satir(t, "Oda geliri", TL(o.OdaGeliri), g is null ? "—" : TL(g.OdaGeliri), Yuzde(o.OdaGeliri, g?.OdaGeliri));
-                    Satir(t, "Ekstra hizmet geliri", TL(o.EkstraGeliri), g is null ? "—" : TL(g.EkstraGeliri), Yuzde(o.EkstraGeliri, g?.EkstraGeliri));
-                    Satir(t, "Doluluk", $"%{Math.Round(o.Doluluk * 100)}", g is null ? "—" : $"%{Math.Round(g.Doluluk * 100)}",
-                        g is null ? "—" : $"{Math.Round((o.Doluluk - g.Doluluk) * 100):+0;-0;0} puan");
-                    Satir(t, "Satılan oda-gece", o.SatilanGece.ToString("N0", Tr), g is null ? "—" : g.SatilanGece.ToString("N0", Tr),
+                    Satir(t, Dil.T("Toplam gelir"), TL(o.ToplamGelir), g is null ? "—" : TL(g.ToplamGelir), Yuzde(o.ToplamGelir, g?.ToplamGelir));
+                    Satir(t, Dil.T("Oda geliri"), TL(o.OdaGeliri), g is null ? "—" : TL(g.OdaGeliri), Yuzde(o.OdaGeliri, g?.OdaGeliri));
+                    Satir(t, Dil.T("Ekstra hizmet geliri"), TL(o.EkstraGeliri), g is null ? "—" : TL(g.EkstraGeliri), Yuzde(o.EkstraGeliri, g?.EkstraGeliri));
+                    Satir(t, Dil.T("Doluluk"), Dil.Yuzde(Math.Round(o.Doluluk * 100)), g is null ? "—" : Dil.Yuzde(Math.Round(g.Doluluk * 100)),
+                        g is null ? "—" : Dil.F("{0:+0;-0;0} puan", Math.Round((o.Doluluk - g.Doluluk) * 100)));
+                    Satir(t, Dil.T("Satılan oda-gece"), o.SatilanGece.ToString("N0", Tr), g is null ? "—" : g.SatilanGece.ToString("N0", Tr),
                         Yuzde(o.SatilanGece, g?.SatilanGece));
-                    Satir(t, "ADR (ort. gecelik fiyat)", TL(o.Adr), g is null ? "—" : TL(g.Adr), Yuzde(o.Adr, g?.Adr));
-                    Satir(t, "RevPAR", TL(o.RevPar), g is null ? "—" : TL(g.RevPar), Yuzde(o.RevPar, g?.RevPar));
+                    Satir(t, Dil.T("ADR (ort. gecelik fiyat)"), TL(o.Adr), g is null ? "—" : TL(g.Adr), Yuzde(o.Adr, g?.Adr));
+                    Satir(t, Dil.T("RevPAR"), TL(o.RevPar), g is null ? "—" : TL(g.RevPar), Yuzde(o.RevPar, g?.RevPar));
                 });
 
                 c.Item().Background(Krem).Padding(10).Text(txt =>
                 {
-                    txt.Span("Dönemde girişi olan rezervasyon: ").FontColor(Soluk);
+                    txt.Span(Dil.T("Dönemde girişi olan rezervasyon: ")).FontColor(Soluk);
                     txt.Span($"{r.RezervasyonSayisi:N0}").Bold();
-                    txt.Span("   ·   İptal oranı: ").FontColor(Soluk);
-                    txt.Span(r.RezervasyonSayisi > 0 ? $"%{Math.Round(100.0 * r.IptalSayisi / r.RezervasyonSayisi, 1)}" : "—").Bold();
-                    txt.Span("   ·   Online pay: ").FontColor(Soluk);
-                    txt.Span($"%{Math.Round(r.OnlineOran * 100)}").Bold();
-                    txt.Span("   ·   Ortalama konaklama: ").FontColor(Soluk);
+                    txt.Span(Dil.T("   ·   İptal oranı: ")).FontColor(Soluk);
+                    txt.Span(r.RezervasyonSayisi > 0 ? Dil.Yuzde(Math.Round(100.0 * r.IptalSayisi / r.RezervasyonSayisi, 1)) : "—").Bold();
+                    txt.Span(Dil.T("   ·   Online pay: ")).FontColor(Soluk);
+                    txt.Span(Dil.Yuzde(Math.Round(r.OnlineOran * 100))).Bold();
+                    txt.Span(Dil.T("   ·   Ortalama konaklama: ")).FontColor(Soluk);
                     txt.Span($"{r.OrtalamaGece:0.0} gece").Bold();
                 });
 
@@ -116,32 +116,32 @@ public static class RaporPdfServisi
                 c.Item().Row(satir =>
                 {
                     satir.Spacing(16);
-                    satir.RelativeItem().Column(k => Kirilim(k, "Oda tipine göre oda geliri", r.OdaTipleri, para: true));
-                    satir.RelativeItem().Column(k => Kirilim(k, "Satış kanalı", r.Kanallar, para: true));
+                    satir.RelativeItem().Column(k => Kirilim(k, Dil.T("Oda tipine göre oda geliri"), r.OdaTipleri, para: true));
+                    satir.RelativeItem().Column(k => Kirilim(k, Dil.T("Satış kanalı"), r.Kanallar, para: true));
                 });
                 c.Item().Row(satir =>
                 {
                     satir.Spacing(16);
-                    satir.RelativeItem().Column(k => Kirilim(k, "Ekstra hizmetler", r.Ekstralar, para: true));
-                    satir.RelativeItem().Column(k => Kirilim(k, "Misafir uyruğu", r.Uyruklar, para: false));
+                    satir.RelativeItem().Column(k => Kirilim(k, Dil.T("Ekstra hizmetler"), r.Ekstralar, para: true));
+                    satir.RelativeItem().Column(k => Kirilim(k, Dil.T("Misafir uyruğu"), r.Uyruklar, para: false));
                 });
 
                 // Son 12 ay
-                c.Item().Element(Baslik).Text("Son 12 ay");
+                c.Item().Element(Baslik).Text(Dil.T("Son 12 ay"));
                 c.Item().Table(t =>
                 {
                     t.ColumnsDefinition(cd => { cd.RelativeColumn(2); cd.RelativeColumn(2); cd.RelativeColumn(); });
                     t.Header(h =>
                     {
-                        h.Cell().Element(BaslikHucresi).Text("Ay");
-                        h.Cell().Element(BaslikHucresi).AlignRight().Text("Toplam gelir");
-                        h.Cell().Element(BaslikHucresi).AlignRight().Text("Doluluk");
+                        h.Cell().Element(BaslikHucresi).Text(Dil.T("Ay"));
+                        h.Cell().Element(BaslikHucresi).AlignRight().Text(Dil.T("Toplam gelir"));
+                        h.Cell().Element(BaslikHucresi).AlignRight().Text(Dil.T("Doluluk"));
                     });
                     foreach (var a in r.SonOnIkiAy)
                     {
-                        t.Cell().Element(Hucre).Text(a.Ay.ToString("MMMM yyyy", Tr) + (a.Suruyor ? " (devam ediyor)" : ""));
+                        t.Cell().Element(Hucre).Text(a.Ay.ToString("MMMM yyyy", Tr) + (a.Suruyor ? Dil.T(" (devam ediyor)") : ""));
                         t.Cell().Element(Hucre).AlignRight().Text(TL(a.Gelir));
-                        t.Cell().Element(Hucre).AlignRight().Text($"%{Math.Round(a.Doluluk * 100)}");
+                        t.Cell().Element(Hucre).AlignRight().Text(Dil.Yuzde(Math.Round(a.Doluluk * 100)));
                     }
                 });
 
@@ -151,12 +151,12 @@ public static class RaporPdfServisi
                     var ort = tahmin.Gunler.Average(g => g.TahminOran);
                     var zirve = tahmin.Gunler.MaxBy(g => g.TahminOran)!;
                     var kesin = tahmin.Gunler.Average(g => g.RezerveOran);
-                    c.Item().Element(Baslik).Text("Önümüzdeki 30 gün · ML.NET doluluk tahmini");
+                    c.Item().Element(Baslik).Text(Dil.T("Önümüzdeki 30 gün · ML.NET doluluk tahmini"));
                     c.Item().Background(Krem).Padding(10).Column(k =>
                     {
-                        k.Item().Text($"Beklenen ortalama doluluk: %{Math.Round(ort * 100)}   (bugün itibarıyla kesin rezervasyon: %{Math.Round(kesin * 100)})");
-                        k.Item().Text($"En yoğun gün: {zirve.Tarih.ToString("d MMMM dddd", Tr)} · %{Math.Round(zirve.TahminOran * 100)}");
-                        k.Item().PaddingTop(4).Text($"Model: SDCA regresyon, {tahmin.EgitimOrnekSayisi:N0} örnek, geçmiş ortalama hata ±%{tahmin.OrtalamaHataYuzde:0.0}")
+                        k.Item().Text(Dil.F("Beklenen ortalama doluluk: %{0}   (bugün itibarıyla kesin rezervasyon: %{1})", Math.Round(ort * 100), Math.Round(kesin * 100)));
+                        k.Item().Text(Dil.F("En yoğun gün: {0} · %{1}", zirve.Tarih.ToString("d MMMM dddd", Tr), Math.Round(zirve.TahminOran * 100)));
+                        k.Item().PaddingTop(4).Text(Dil.F("Model: SDCA regresyon, {0:N0} örnek, geçmiş ortalama hata ±%{1:0.0}", tahmin.EgitimOrnekSayisi, tahmin.OrtalamaHataYuzde))
                             .FontSize(8).FontColor(Soluk);
                     });
                 }
@@ -164,7 +164,7 @@ public static class RaporPdfServisi
 
             sayfa.Footer().AlignCenter().Text(t =>
             {
-                t.Span("Solenna Bay Hotel & Spa · Gizli — yalnızca şirket içi kullanım · Sayfa ").FontSize(8).FontColor(Soluk);
+                t.Span(Dil.T("Solenna Bay Hotel & Spa · Gizli — yalnızca şirket içi kullanım · Sayfa ")).FontSize(8).FontColor(Soluk);
                 t.CurrentPageNumber().FontSize(8).FontColor(Soluk);
             });
         }));
@@ -174,7 +174,7 @@ public static class RaporPdfServisi
         c.Item().Element(Baslik).Text(baslik);
         if (satirlar.Count == 0)
         {
-            c.Item().PaddingTop(4).Text("Bu dönemde kayıt yok.").FontColor(Soluk);
+            c.Item().PaddingTop(4).Text(Dil.T("Bu dönemde kayıt yok.")).FontColor(Soluk);
             return;
         }
         c.Item().Table(t =>
@@ -184,11 +184,11 @@ public static class RaporPdfServisi
             {
                 t.Cell().Element(Hucre).Column(h =>
                 {
-                    h.Item().Text(s.Ad);
+                    h.Item().Text(Dil.T(s.Ad));
                     h.Item().Text(s.Ek).FontSize(7.5f).FontColor(Soluk);
                 });
                 t.Cell().Element(Hucre).AlignRight().AlignMiddle().Text(para ? TL(s.Deger) : s.Deger.ToString("N0", Tr));
-                t.Cell().Element(Hucre).AlignRight().AlignMiddle().Text($"%{Math.Round(s.Oran * 100)}").FontColor(Soluk);
+                t.Cell().Element(Hucre).AlignRight().AlignMiddle().Text(Dil.Yuzde(Math.Round(s.Oran * 100))).FontColor(Soluk);
             }
         });
     }

@@ -1,3 +1,4 @@
+using SolennaBay.Services;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -41,7 +42,7 @@ public interface IMisafirNavigasyon
 /// <summary>Listelerde gösterilen tek bir rezervasyon satırı.</summary>
 public partial class RezervasyonSatiri : ObservableObject
 {
-    private static readonly CultureInfo Tr = new("tr-TR");
+    private static CultureInfo Tr => Dil.Kultur;
 
     public RezervasyonSatiri(Rezervasyon r, Action<RezervasyonSatiri> sec)
     {
@@ -50,11 +51,11 @@ public partial class RezervasyonSatiri : ObservableObject
         Misafir = r.Misafir.AdSoyad;
         Vip = r.Misafir.VipMi;
         OdaNo = r.Oda.OdaNo;
-        OdaTipi = r.Oda.OdaTipi.Ad;
+        OdaTipi = Dil.T(r.Oda.OdaTipi.Ad);
         Tarihler = $"{r.GirisTarihi.ToString("d MMM", Tr)} – {r.CikisTarihi.ToString("d MMM yyyy", Tr)}";
-        Gece = $"{r.GeceSayisi} gece";
+        Gece = Dil.Sayi(r.GeceSayisi, "{0} gece", "{0} night");
         Tutar = r.ToplamTutar.ToString("C0", Tr);
-        DurumAdi = r.DurumAdi;
+        DurumAdi = Dil.T(r.DurumAdi);
         Konakliyor = r.Durum == RezervasyonDurumu.Konakliyor;
         Onayli = r.Durum == RezervasyonDurumu.Onayli;
         Opsiyonlu = r.Durum == RezervasyonDurumu.Opsiyonlu;
@@ -88,7 +89,8 @@ public partial class RezervasyonSatiri : ObservableObject
 
 public static class Bicim
 {
-    public static readonly CultureInfo Tr = new("tr-TR");
+    /// <summary>Geçerli dilin kültürü (adı eski kullanımdan kaldı: Türkçede tr-TR, İngilizcede en-GB).</summary>
+    public static CultureInfo Tr => Dil.Kultur;
 
     public static string TL(decimal tutar) => tutar.ToString("C2", Tr);
 

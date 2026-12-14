@@ -38,7 +38,7 @@ public class RezervasyonServisi
     public async Task<List<UygunOda>> UygunOdalarAsync(DateOnly giris, DateOnly cikis, int yetiskin, int cocuk)
     {
         if (cikis <= giris)
-            throw new IsKuraliHatasi("Çıkış tarihi giriş tarihinden sonra olmalı.");
+            throw new IsKuraliHatasi(Dil.T("Çıkış tarihi giriş tarihinden sonra olmalı."));
 
         await using var db = new OtelDbContext();
 
@@ -92,7 +92,7 @@ public class RezervasyonServisi
         }
         catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: "23505" })
         {
-            throw new IsKuraliHatasi("Bu T.C. kimlik numarasıyla kayıtlı bir misafir zaten var. Arama kutusundan bulabilirsiniz.");
+            throw new IsKuraliHatasi(Dil.T("Bu T.C. kimlik numarasıyla kayıtlı bir misafir zaten var. Arama kutusundan bulabilirsiniz."));
         }
         return misafir;
     }
@@ -105,7 +105,7 @@ public class RezervasyonServisi
 
         var oda = await db.Odalar.Include(o => o.OdaTipi).FirstAsync(o => o.Id == istek.OdaId);
         if (!oda.OdaTipi.KapasiteyeUygunMu(istek.Yetiskin, istek.Cocuk))
-            throw new IsKuraliHatasi($"Bu oda en fazla {oda.OdaTipi.Kapasite} kişiliktir.");
+            throw new IsKuraliHatasi(Dil.F("Bu oda en fazla {0} kişiliktir.", oda.OdaTipi.Kapasite));
 
         // Fiyat her zaman sunucu tarafında yeniden hesaplanır
         IFiyatHesaplayici fiyat = await SezonFiyatHesaplayici.OlusturAsync();
@@ -139,7 +139,7 @@ public class RezervasyonServisi
         catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: "23P01" })
         {
             // Veritabanındaki EXCLUDE kısıtı devreye girdi: bu arada başka biri aynı odayı ayırmış
-            throw new IsKuraliHatasi("Bu oda seçilen tarihlerde başka bir rezervasyonla çakışıyor. Lütfen başka bir oda seçin.");
+            throw new IsKuraliHatasi(Dil.T("Bu oda seçilen tarihlerde başka bir rezervasyonla çakışıyor. Lütfen başka bir oda seçin."));
         }
 
         // Rezervasyon numarası veritabanında üretildiği için geçmiş kaydı kayıttan sonra eklenir
@@ -235,11 +235,11 @@ public class RezervasyonServisi
         var r = await db.Rezervasyonlar.Include(x => x.Oda).Include(x => x.Misafir).FirstAsync(x => x.Id == id);
 
         if (r.Durum is not (RezervasyonDurumu.Onayli or RezervasyonDurumu.Opsiyonlu))
-            throw new IsKuraliHatasi("Sadece onaylı veya opsiyonlu rezervasyonlara giriş yapılabilir.");
+            throw new IsKuraliHatasi(Dil.T("Sadece onaylı veya opsiyonlu rezervasyonlara giriş yapılabilir."));
         if (r.GirisTarihi > Bugun)
-            throw new IsKuraliHatasi($"Giriş tarihi {r.GirisTarihi:dd.MM.yyyy}; erken giriş yapılamaz.");
+            throw new IsKuraliHatasi(Dil.F("Giriş tarihi {0:dd.MM.yyyy}; erken giriş yapılamaz.", r.GirisTarihi));
         if (r.Oda.Durum == OdaDurumu.Arizali)
-            throw new IsKuraliHatasi("Oda arızalı olarak işaretli. Önce arızayı giderin veya misafiri başka odaya alın.");
+            throw new IsKuraliHatasi(Dil.T("Oda arızalı olarak işaretli. Önce arızayı giderin veya misafiri başka odaya alın."));
 
         r.Durum = RezervasyonDurumu.Konakliyor;
         r.Oda.Durum = OdaDurumu.Dolu;
@@ -251,14 +251,14 @@ public class RezervasyonServisi
     /// <param name="girisOncesiIzinli">Misafir uygulamasından: henüz gelmemiş misafir de hizmet ekleyebilir (transfer, spa…).</param>
     public async Task EkstraEkleAsync(int rezervasyonId, int hizmetId, int adet, bool girisOncesiIzinli = false)
     {
-        if (adet < 1) throw new IsKuraliHatasi("Adet en az 1 olmalı.");
+        if (adet < 1) throw new IsKuraliHatasi(Dil.T("Adet en az 1 olmalı."));
 
         await using var db = new OtelDbContext();
         var r = await db.Rezervasyonlar.FirstAsync(x => x.Id == rezervasyonId);
         bool uygun = r.Durum == RezervasyonDurumu.Konakliyor
                      || (girisOncesiIzinli && r.Durum is RezervasyonDurumu.Onayli or RezervasyonDurumu.Opsiyonlu);
         if (!uygun)
-            throw new IsKuraliHatasi("Bu rezervasyona ekstra hizmet eklenemez.");
+            throw new IsKuraliHatasi(Dil.T("Bu rezervasyona ekstra hizmet eklenemez."));
 
         var hizmet = await db.EkstraHizmetler.FirstAsync(h => h.Id == hizmetId);
         db.RezervasyonEkstralari.Add(new RezervasyonEkstrasi
@@ -285,10 +285,10 @@ public class RezervasyonServisi
             .Include(e => e.Rezervasyon)
             .Include(e => e.EkstraHizmet)
             .FirstOrDefaultAsync(e => e.Id == ekstraId && e.RezervasyonId == rezervasyonId)
-            ?? throw new IsKuraliHatasi("Hizmet kaydı bulunamadı; sayfa yenilenmiş olabilir.");
+            ?? throw new IsKuraliHatasi(Dil.T("Hizmet kaydı bulunamadı; sayfa yenilenmiş olabilir."));
 
         if (x.Rezervasyon.Durum is RezervasyonDurumu.Tamamlandi or RezervasyonDurumu.Iptal)
-            throw new IsKuraliHatasi("Hesabı kapanmış (çıkışı yapılmış ya da iptal edilmiş) rezervasyondan hizmet silinemez.");
+            throw new IsKuraliHatasi(Dil.T("Hesabı kapanmış (çıkışı yapılmış ya da iptal edilmiş) rezervasyondan hizmet silinemez."));
 
         db.RezervasyonEkstralari.Remove(x);
         IslemGunlugu.Ekle(db, IslemTuru.Ekstra,
@@ -299,12 +299,12 @@ public class RezervasyonServisi
 
     public async Task OdemeAlAsync(int rezervasyonId, decimal tutar, OdemeYontemi yontem)
     {
-        if (tutar <= 0) throw new IsKuraliHatasi("Ödeme tutarı sıfırdan büyük olmalı.");
+        if (tutar <= 0) throw new IsKuraliHatasi(Dil.T("Ödeme tutarı sıfırdan büyük olmalı."));
 
         await using var db = new OtelDbContext();
         var r = await db.Rezervasyonlar.FirstAsync(x => x.Id == rezervasyonId);
         if (r.Durum is RezervasyonDurumu.Iptal or RezervasyonDurumu.Tamamlandi)
-            throw new IsKuraliHatasi("İptal edilmiş veya tamamlanmış rezervasyona ödeme alınamaz.");
+            throw new IsKuraliHatasi(Dil.T("İptal edilmiş veya tamamlanmış rezervasyona ödeme alınamaz."));
 
         db.Odemeler.Add(new Odeme { RezervasyonId = rezervasyonId, Tutar = tutar, Yontem = yontem });
         IslemGunlugu.Ekle(db, IslemTuru.Odeme, $"Ödeme alındı · {r.RezervasyonNo} · {IslemGunlugu.TL(tutar)} · {yontem}", r.Id);
@@ -316,7 +316,7 @@ public class RezervasyonServisi
         await using var db = new OtelDbContext();
         var r = await db.Rezervasyonlar.FirstAsync(x => x.Id == id);
         if (r.Durum is not (RezervasyonDurumu.Onayli or RezervasyonDurumu.Opsiyonlu))
-            throw new IsKuraliHatasi("Sadece henüz giriş yapılmamış rezervasyonlar iptal edilebilir.");
+            throw new IsKuraliHatasi(Dil.T("Sadece henüz giriş yapılmamış rezervasyonlar iptal edilebilir."));
 
         r.Durum = RezervasyonDurumu.Iptal;
         var kim = Oturum.Kisi?.AdSoyad ?? "personel";
@@ -343,7 +343,7 @@ public class RezervasyonServisi
             .FirstAsync(x => x.Id == id);
 
         if (r.Durum != RezervasyonDurumu.Konakliyor)
-            throw new IsKuraliHatasi("Sadece konaklayan misafirler için çıkış yapılabilir.");
+            throw new IsKuraliHatasi(Dil.T("Sadece konaklayan misafirler için çıkış yapılabilir."));
 
         var bugun = Bugun;
         if (bugun > r.GirisTarihi && bugun < r.CikisTarihi)

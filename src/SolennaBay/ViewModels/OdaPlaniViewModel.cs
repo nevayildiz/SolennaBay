@@ -30,14 +30,14 @@ public partial class OdaKutusu : ObservableObject
     public OdaDurumu Durum { get; }
 
     public string OdaNo => Oda.OdaNo;
-    public string TipKisa => Oda.OdaTipi.KategoriAdi;
+    public string TipKisa => Dil.T(Oda.OdaTipi.KategoriAdi);
 
     public string Not => Durum switch
     {
         OdaDurumu.Dolu => KisaAd(Konaklama!.Misafir),
-        OdaDurumu.Temizlikte => "Temizlikte",
-        OdaDurumu.Arizali => "Arızalı",
-        _ => "Boş"
+        OdaDurumu.Temizlikte => Dil.T("Temizlikte"),
+        OdaDurumu.Arizali => Dil.T("Arızalı"),
+        _ => Dil.T("Boş")
     };
 
     public bool Bos => Durum == OdaDurumu.Bos;
@@ -70,37 +70,37 @@ public class KatGrubu
 /// <summary>Sağdaki detay panelinde gösterilen, seçili odaya ait bilgiler.</summary>
 public class OdaDetayi
 {
-    private static readonly CultureInfo Tr = new("tr-TR");
+    private static CultureInfo Tr => Dil.Kultur;
 
     public OdaDetayi(OdaKutusu k)
     {
         var o = k.Oda;
         Baslik = $"Oda {o.OdaNo}";
-        AltBaslik = $"{o.OdaTipi.Ad} · {o.OdaTipi.Metrekare} m² · {o.Kat}. kat";
+        AltBaslik = Dil.F("{0} · {1} m² · {2}. kat", Dil.T(o.OdaTipi.Ad), o.OdaTipi.Metrekare, o.Kat);
         DurumMetni = k.Durum switch
         {
-            OdaDurumu.Dolu => "Dolu",
-            OdaDurumu.Temizlikte => "Temizlikte",
-            OdaDurumu.Arizali => "Arızalı",
-            _ => "Boş"
+            OdaDurumu.Dolu => Dil.T("Dolu"),
+            OdaDurumu.Temizlikte => Dil.T("Temizlikte"),
+            OdaDurumu.Arizali => Dil.T("Arızalı"),
+            _ => Dil.T("Boş")
         };
         Bos = k.Bos; Dolu = k.Dolu; Temizlikte = k.Temizlikte; Arizali = k.Arizali;
 
-        Ozellikler = string.Join(" · ", o.OdaTipi.Ozellikler);
-        Kapasite = $"{o.OdaTipi.Kapasite} kişi";
-        TabanFiyat = o.OdaTipi.TabanFiyat.ToString("C0", Tr) + " / gece (taban)";
+        Ozellikler = string.Join(" · ", o.OdaTipi.Ozellikler.Select(Dil.T));
+        Kapasite = Dil.F("{0} kişi", o.OdaTipi.Kapasite);
+        TabanFiyat = o.OdaTipi.TabanFiyat.ToString("C0", Tr) + Dil.T(" / gece (taban)");
 
         if (k.Konaklama is { } r)
         {
             KonaklamaVar = true;
             Misafir = r.Misafir.AdSoyad + (r.Misafir.VipMi ? "  ★ VIP" : "");
             RezervasyonNo = r.RezervasyonNo;
-            Kisi = r.Cocuk > 0 ? $"{r.Yetiskin} yetişkin, {r.Cocuk} çocuk" : $"{r.Yetiskin} yetişkin";
+            Kisi = r.Cocuk > 0 ? Dil.F("{0} yetişkin, {1} çocuk", r.Yetiskin, r.Cocuk) : Dil.F("{0} yetişkin", r.Yetiskin);
             Giris = r.GirisTarihi.ToString("d MMM yyyy", Tr);
             Cikis = r.CikisTarihi.ToString("d MMM yyyy", Tr);
             Gecelik = r.GecelikFiyat.ToString("C0", Tr);
             Ekstralar = r.EkstraToplami.ToString("C0", Tr);
-            KalanGece = $"{r.CikisTarihi.DayNumber - DateOnly.FromDateTime(DateTime.Today).DayNumber} gece kaldı";
+            KalanGece = Dil.F("{0} gece kaldı", r.CikisTarihi.DayNumber - DateOnly.FromDateTime(DateTime.Today).DayNumber);
         }
 
         if (k.Siradaki is { } s)
@@ -131,7 +131,7 @@ public class OdaDetayi
     public string Ekstralar { get; } = "";
     public string KalanGece { get; } = "";
 
-    public string Siradaki { get; } = "Önümüzdeki 90 günde rezervasyon yok";
+    public string Siradaki { get; } = Dil.T("Önümüzdeki 90 günde rezervasyon yok");
 }
 
 public partial class OdaPlaniViewModel : ViewModelBase
@@ -198,7 +198,7 @@ public partial class OdaPlaniViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            HataMesaji = "Oda planı yüklenemedi: " + ex.Message;
+            HataMesaji = Dil.T("Oda planı yüklenemedi: ") + ex.Message;
         }
         finally
         {
@@ -220,8 +220,8 @@ public partial class OdaPlaniViewModel : ViewModelBase
         {
             var odalar = kat.ToList();
             var tipler = string.Join(" · ", odalar.Select(k => k.TipKisa).Distinct());
-            var bilgi = $"{odalar.Count} oda · {odalar.Count(k => k.Dolu)} dolu · {odalar.Count(k => k.Bos)} boş";
-            Katlar.Add(new KatGrubu($"{kat.Key}. Kat · {tipler}", bilgi, odalar));
+            var bilgi = Dil.F("{0} oda · {1} dolu · {2} boş", odalar.Count, odalar.Count(k => k.Dolu), odalar.Count(k => k.Bos));
+            Katlar.Add(new KatGrubu(Dil.F("{0}. Kat · {1}", kat.Key, tipler), bilgi, odalar));
         }
     }
 
@@ -255,7 +255,7 @@ public partial class OdaPlaniViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            HataMesaji = "Oda durumu güncellenemedi: " + ex.Message;
+            HataMesaji = Dil.T("Oda durumu güncellenemedi: ") + ex.Message;
         }
     }
 }

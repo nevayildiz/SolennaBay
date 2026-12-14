@@ -17,9 +17,9 @@ public partial class MisafirSatiri : ObservableObject
         Vip = o.Vip;
         Konakliyor = o.SuAnKonakliyor;
         Bilgi = o.KonaklamaSayisi == 0
-            ? $"{o.Uyruk} · henüz konaklama yok"
-            : $"{o.Uyruk} · {o.KonaklamaSayisi} konaklama";
-        SonZiyaret = o.SonKonaklama is { } son ? "Son: " + son.ToString("d MMM yyyy", Bicim.Tr) : "";
+            ? Dil.F("{0} · henüz konaklama yok", Dil.T(o.Uyruk))
+            : Dil.F("{0} · {1} konaklama", Dil.T(o.Uyruk), o.KonaklamaSayisi);
+        SonZiyaret = o.SonKonaklama is { } son ? Dil.T("Son: ") + son.ToString("d MMM yyyy", Bicim.Tr) : "";
         Harcama = o.ToplamHarcama > 0 ? Bicim.TL0(o.ToplamHarcama) : "";
         SecCommand = new RelayCommand(() => sec(this));
     }
@@ -45,8 +45,8 @@ public class KonaklamaSatiri
         Id = r.Id;
         RezervasyonNo = r.RezervasyonNo;
         Tarihler = $"{r.GirisTarihi.ToString("d MMM", Bicim.Tr)} – {r.CikisTarihi.ToString("d MMM yyyy", Bicim.Tr)}";
-        Oda = $"Oda {r.Oda.OdaNo} · {r.Oda.OdaTipi.Ad} · {r.GeceSayisi} gece";
-        Kanal = r.Kanal == RezervasyonKanali.Online ? "Online" : "Resepsiyon";
+        Oda = Dil.F("Oda {0} · {1} · {2} gece", r.Oda.OdaNo, Dil.T(r.Oda.OdaTipi.Ad), r.GeceSayisi);
+        Kanal = r.Kanal == RezervasyonKanali.Online ? Dil.T("Online") : Dil.T("Resepsiyon");
         Tutar = Bicim.TL0(r.Fatura?.Toplam ?? r.ToplamTutar + r.EkstraToplami);
         DurumAdi = r.DurumAdi;
         Konakliyor = r.Durum == RezervasyonDurumu.Konakliyor;
@@ -164,10 +164,10 @@ public partial class MisafirlerViewModel : ViewModelBase
         try
         {
             var s = await _servis.SayilarAsync();
-            TumuBaslik = $"Tümü ({s.Toplam})";
-            VipBaslik = $"VIP ({s.Vip})";
-            KonaklayanBaslik = $"Oteldekiler ({s.Konaklayan})";
-            YabanciBaslik = $"Yabancı ({s.Yabanci})";
+            TumuBaslik = Dil.F("Tümü ({0})", s.Toplam);
+            VipBaslik = Dil.F("VIP ({0})", s.Vip);
+            KonaklayanBaslik = Dil.F("Oteldekiler ({0})", s.Konaklayan);
+            YabanciBaslik = Dil.F("Yabancı ({0})", s.Yabanci);
         }
         catch
         {
@@ -186,7 +186,7 @@ public partial class MisafirlerViewModel : ViewModelBase
             Satirlar.Clear();
             foreach (var o in liste) Satirlar.Add(new MisafirSatiri(o, Sec));
             SonucYok = Satirlar.Count == 0;
-            Ozet = Satirlar.Count == 200 ? "İlk 200 misafir gösteriliyor · aramayla daraltın" : $"{Satirlar.Count} misafir";
+            Ozet = Satirlar.Count == 200 ? Dil.T("İlk 200 misafir gösteriliyor · aramayla daraltın") : Dil.F("{0} misafir", Satirlar.Count);
 
             var tekrar = Satirlar.FirstOrDefault(s => s.Id == _misafirId);
             if (tekrar is not null)
@@ -201,7 +201,7 @@ public partial class MisafirlerViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            HataMesaji = "Misafirler yüklenemedi: " + ex.Message;
+            HataMesaji = Dil.T("Misafirler yüklenemedi: ") + ex.Message;
         }
         finally
         {
@@ -232,13 +232,13 @@ public partial class MisafirlerViewModel : ViewModelBase
 
             AdSoyad = m.AdSoyad;
             BasHarfler = m.BasHarfler;
-            KimlikTuru = m.TcKimlikNo is not null ? "T.C. Kimlik No" : "Pasaport No";
+            KimlikTuru = m.TcKimlikNo is not null ? Dil.T("T.C. Kimlik No") : Dil.T("Pasaport No");
             Kimlik = Maskele(m.TcKimlikNo ?? m.PasaportNo ?? "");
-            Uyruk = m.Uyruk;
+            Uyruk = Dil.T(m.Uyruk);
             DogumTarihi = m.DogumTarihi?.ToString("d MMMM yyyy", Bicim.Tr) ?? "—";
             HesapDurumu = m.Kullanici is not null
-                ? $"Online hesabı var · {m.Kullanici.Eposta}"
-                : "Online hesabı yok · resepsiyondan kaydedildi";
+                ? Dil.F("Online hesabı var · {0}", m.Kullanici.Eposta)
+                : Dil.T("Online hesabı yok · resepsiyondan kaydedildi");
 
             var konaklayan = m.Rezervasyonlar.FirstOrDefault(r => r.Durum == RezervasyonDurumu.Konakliyor);
             var yaklasan = m.Rezervasyonlar
@@ -246,9 +246,9 @@ public partial class MisafirlerViewModel : ViewModelBase
                 .OrderBy(r => r.GirisTarihi).FirstOrDefault();
             SuAnOtelde = konaklayan is not null;
             OtelDurumu = konaklayan is not null
-                ? $"Şu an otelde · Oda {konaklayan.Oda.OdaNo} · çıkış {konaklayan.CikisTarihi.ToString("d MMM", Bicim.Tr)}"
+                ? Dil.F("Şu an otelde · Oda {0} · çıkış {1}", konaklayan.Oda.OdaNo, konaklayan.CikisTarihi.ToString("d MMM", Bicim.Tr))
                 : yaklasan is not null
-                    ? $"Yaklaşan rezervasyon · {yaklasan.GirisTarihi.ToString("d MMM yyyy", Bicim.Tr)} · Oda {yaklasan.Oda.OdaNo}"
+                    ? Dil.F("Yaklaşan rezervasyon · {0} · Oda {1}", yaklasan.GirisTarihi.ToString("d MMM yyyy", Bicim.Tr), yaklasan.Oda.OdaNo)
                     : "";
 
             var gerceklesen = m.Rezervasyonlar
@@ -260,7 +260,7 @@ public partial class MisafirlerViewModel : ViewModelBase
                 ? gerceklesen.Min(r => r.GirisTarihi).ToString("MMMM yyyy", Bicim.Tr)
                 : "—";
             FavoriOda = gerceklesen.Count > 0
-                ? gerceklesen.GroupBy(r => r.Oda.OdaTipi.Ad).OrderByDescending(g => g.Count()).First().Key
+                ? Dil.T(gerceklesen.GroupBy(r => r.Oda.OdaTipi.Ad).OrderByDescending(g => g.Count()).First().Key)
                 : "—";
 
             Telefon = m.Telefon ?? "";
@@ -278,7 +278,7 @@ public partial class MisafirlerViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            HataMesaji = "Misafir kartı yüklenemedi: " + ex.Message;
+            HataMesaji = Dil.T("Misafir kartı yüklenemedi: ") + ex.Message;
         }
     }
 
@@ -296,7 +296,7 @@ public partial class MisafirlerViewModel : ViewModelBase
         {
             await _servis.GuncelleAsync(_misafirId, Telefon, Eposta, Notlar, Vip);
             KartHatasi = false;
-            KartMesaji = "Misafir bilgileri kaydedildi.";
+            KartMesaji = Dil.T("Misafir bilgileri kaydedildi.");
             await SayilariYukleAsync();
             await YukleAsync();
         }
@@ -308,7 +308,7 @@ public partial class MisafirlerViewModel : ViewModelBase
         catch (Exception ex)
         {
             KartHatasi = true;
-            KartMesaji = "Kaydedilemedi: " + ex.Message;
+            KartMesaji = Dil.T("Kaydedilemedi: ") + ex.Message;
         }
     }
 
@@ -340,7 +340,7 @@ public partial class MisafirlerViewModel : ViewModelBase
         catch (Exception ex)
         {
             KartHatasi = true;
-            KartMesaji = "Silinemedi: " + ex.Message;
+            KartMesaji = Dil.T("Silinemedi: ") + ex.Message;
         }
     }
 

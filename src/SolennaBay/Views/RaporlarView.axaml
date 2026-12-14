@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:SolennaBay.Ceviri"
              xmlns:vm="using:SolennaBay.ViewModels"
              x:Class="SolennaBay.Views.RaporlarView"
              x:DataType="vm:RaporlarViewModel">
@@ -54,24 +55,24 @@
             <Grid ColumnDefinitions="*,Auto,Auto">
                 <StackPanel Spacing="4" VerticalAlignment="Bottom">
                     <TextBlock Classes="soluk" Text="{Binding DonemMetni}" />
-                    <TextBlock Classes="baslik" Text="Raporlar" />
+                    <TextBlock Classes="baslik" Text="{c:T 'Raporlar'}" />
                 </StackPanel>
                 <Border Grid.Column="1" Background="{DynamicResource Kum}" CornerRadius="12" Padding="4"
                         VerticalAlignment="Bottom" Margin="0,0,12,0">
                     <StackPanel Orientation="Horizontal" Spacing="4">
-                        <Button Classes="sekme" Classes.secili="{Binding BuAySecili}" Content="Bu Ay" MinHeight="36"
+                        <Button Classes="sekme" Classes.secili="{Binding BuAySecili}" Content="{c:T 'Bu Ay'}" MinHeight="36"
                                 Command="{Binding DonemSecCommand}" CommandParameter="BuAy" />
-                        <Button Classes="sekme" Classes.secili="{Binding GecenAySecili}" Content="Geçen Ay" MinHeight="36"
+                        <Button Classes="sekme" Classes.secili="{Binding GecenAySecili}" Content="{c:T 'Geçen Ay'}" MinHeight="36"
                                 Command="{Binding DonemSecCommand}" CommandParameter="GecenAy" />
-                        <Button Classes="sekme" Classes.secili="{Binding Son3AySecili}" Content="Son 3 Ay" MinHeight="36"
+                        <Button Classes="sekme" Classes.secili="{Binding Son3AySecili}" Content="{c:T 'Son 3 Ay'}" MinHeight="36"
                                 Command="{Binding DonemSecCommand}" CommandParameter="Son3Ay" />
-                        <Button Classes="sekme" Classes.secili="{Binding BuYilSecili}" Content="Bu Yıl" MinHeight="36"
+                        <Button Classes="sekme" Classes.secili="{Binding BuYilSecili}" Content="{c:T 'Bu Yıl'}" MinHeight="36"
                                 Command="{Binding DonemSecCommand}" CommandParameter="BuYil" />
-                        <Button Classes="sekme" Classes.secili="{Binding Son12AySecili}" Content="Son 12 Ay" MinHeight="36"
+                        <Button Classes="sekme" Classes.secili="{Binding Son12AySecili}" Content="{c:T 'Son 12 Ay'}" MinHeight="36"
                                 Command="{Binding DonemSecCommand}" CommandParameter="Son12Ay" />
                     </StackPanel>
                 </Border>
-                <Button Grid.Column="2" Classes="birincil" Content="PDF olarak kaydet" VerticalAlignment="Bottom"
+                <Button Grid.Column="2" Classes="birincil" Content="{c:T 'PDF olarak kaydet'}" VerticalAlignment="Bottom"
                         Command="{Binding PdfKaydetCommand}" />
             </Grid>
 
@@ -113,19 +114,19 @@
             <Border Classes="kart" Padding="20,14">
                 <UniformGrid Columns="4">
                     <StackPanel Spacing="2">
-                        <TextBlock Classes="kucuk" Text="Dönemde girişi olan rezervasyon" />
+                        <TextBlock Classes="kucuk" Text="{c:T 'Dönemde girişi olan rezervasyon'}" />
                         <TextBlock Text="{Binding RezervasyonSayisi}" FontSize="18" FontWeight="Bold" />
                     </StackPanel>
                     <StackPanel Spacing="2">
-                        <TextBlock Classes="kucuk" Text="İptal oranı" />
+                        <TextBlock Classes="kucuk" Text="{c:T 'İptal oranı'}" />
                         <TextBlock Text="{Binding IptalOrani}" FontSize="18" FontWeight="Bold" />
                     </StackPanel>
                     <StackPanel Spacing="2">
-                        <TextBlock Classes="kucuk" Text="Online rezervasyon payı" />
+                        <TextBlock Classes="kucuk" Text="{c:T 'Online rezervasyon payı'}" />
                         <TextBlock Text="{Binding OnlineOrani}" FontSize="18" FontWeight="Bold" />
                     </StackPanel>
                     <StackPanel Spacing="2">
-                        <TextBlock Classes="kucuk" Text="Ortalama konaklama" />
+                        <TextBlock Classes="kucuk" Text="{c:T 'Ortalama konaklama'}" />
                         <TextBlock Text="{Binding OrtalamaGece}" FontSize="18" FontWeight="Bold" />
                     </StackPanel>
                 </UniformGrid>
@@ -135,9 +136,9 @@
             <Border Classes="kart">
                 <StackPanel Spacing="14">
                     <WrapPanel>
-                        <TextBlock Classes="altbaslik" Text="Son 12 ay · toplam gelir ve doluluk" Margin="0,0,20,4" />
+                        <TextBlock Classes="altbaslik" Text="{c:T 'Son 12 ay · toplam gelir ve doluluk'}" Margin="0,0,20,4" />
                         <TextBlock Classes="kucuk" VerticalAlignment="Center" Margin="0,0,0,4"
-                                   Text="Açık renkli çubuk: devam eden ay" />
+                                   Text="{c:T 'Açık renkli çubuk: devam eden ay'}" />
                     </WrapPanel>
                     <ItemsControl ItemsSource="{Binding Aylar}" Height="230">
                         <ItemsControl.ItemsPanel>
@@ -169,7 +170,7 @@
             <Grid ColumnDefinitions="*,16,*">
                 <Border Classes="kart">
                     <StackPanel Spacing="12">
-                        <TextBlock Classes="altbaslik" Text="Oda tipine göre oda geliri" />
+                        <TextBlock Classes="altbaslik" Text="{c:T 'Oda tipine göre oda geliri'}" />
                         <ItemsControl ItemsSource="{Binding OdaTipleri}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:KirilimGorunumu">
@@ -191,7 +192,7 @@
                 </Border>
                 <Border Grid.Column="2" Classes="kart">
                     <StackPanel Spacing="12">
-                        <TextBlock Classes="altbaslik" Text="Satış kanalı" />
+                        <TextBlock Classes="altbaslik" Text="{c:T 'Satış kanalı'}" />
                         <ItemsControl ItemsSource="{Binding Kanallar}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:KirilimGorunumu">
@@ -210,7 +211,7 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
 
-                        <TextBlock Classes="altbaslik" Text="Misafir uyruğu" Margin="0,8,0,0" />
+                        <TextBlock Classes="altbaslik" Text="{c:T 'Misafir uyruğu'}" Margin="0,8,0,0" />
                         <ItemsControl ItemsSource="{Binding Uyruklar}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:KirilimGorunumu">
@@ -231,8 +232,8 @@
                 <!-- Ekstra hizmetler -->
                 <Border Classes="kart">
                     <StackPanel Spacing="12">
-                        <TextBlock Classes="altbaslik" Text="Ekstra hizmet gelirleri" />
-                        <TextBlock Classes="soluk" IsVisible="{Binding EkstraYok}" Text="Bu dönemde ekstra hizmet satışı yok." />
+                        <TextBlock Classes="altbaslik" Text="{c:T 'Ekstra hizmet gelirleri'}" />
+                        <TextBlock Classes="soluk" IsVisible="{Binding EkstraYok}" Text="{c:T 'Bu dönemde ekstra hizmet satışı yok.'}" />
                         <ItemsControl ItemsSource="{Binding Ekstralar}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:KirilimGorunumu">
@@ -260,7 +261,7 @@
                                 <PathIcon Width="13" Height="13" Foreground="#2E2420"
                                           Data="F1 M12,2L14.5,9.5L22,12L14.5,14.5L12,22L9.5,14.5L2,12L9.5,9.5Z" />
                             </Border>
-                            <TextBlock Text="Önümüzdeki 30 gün · doluluk tahmini" Foreground="White" FontSize="16"
+                            <TextBlock Text="{c:T 'Önümüzdeki 30 gün · doluluk tahmini'}" Foreground="White" FontSize="16"
                                        FontWeight="SemiBold" VerticalAlignment="Center" />
                         </StackPanel>
 
@@ -268,16 +269,16 @@
 
                         <UniformGrid Columns="3">
                             <StackPanel Spacing="2">
-                                <TextBlock Text="Beklenen ortalama" Foreground="#C4B2A3" FontSize="11" />
+                                <TextBlock Text="{c:T 'Beklenen ortalama'}" Foreground="#C4B2A3" FontSize="11" />
                                 <TextBlock Text="{Binding TahminOrtalama}" Foreground="White" FontSize="22" FontWeight="Bold" />
                             </StackPanel>
                             <StackPanel Spacing="2">
-                                <TextBlock Text="En yoğun gün" Foreground="#C4B2A3" FontSize="11" />
+                                <TextBlock Text="{c:T 'En yoğun gün'}" Foreground="#C4B2A3" FontSize="11" />
                                 <TextBlock Text="{Binding TahminZirve}" Foreground="White" FontSize="13" FontWeight="SemiBold"
                                            TextWrapping="Wrap" />
                             </StackPanel>
                             <StackPanel Spacing="2">
-                                <TextBlock Text="Beklenen oda geliri" Foreground="#C4B2A3" FontSize="11" />
+                                <TextBlock Text="{c:T 'Beklenen oda geliri'}" Foreground="#C4B2A3" FontSize="11" />
                                 <TextBlock Text="{Binding TahminGelir}" Foreground="White" FontSize="16" FontWeight="Bold" />
                             </StackPanel>
                         </UniformGrid>
@@ -307,11 +308,11 @@
                         <StackPanel Orientation="Horizontal" Spacing="16">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <Border Width="10" Height="10" CornerRadius="2" Background="#D9A45E" />
-                                <TextBlock Text="Kesin rezervasyon" Foreground="#C4B2A3" FontSize="11" />
+                                <TextBlock Text="{c:T 'Kesin rezervasyon'}" Foreground="#C4B2A3" FontSize="11" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <Border Width="10" Height="10" CornerRadius="2" Background="#F1DACB" />
-                                <TextBlock Text="ML.NET tahmini (cuma-cumartesi koyu)" Foreground="#C4B2A3" FontSize="11" />
+                                <TextBlock Text="{c:T 'ML.NET tahmini (cuma-cumartesi koyu)'}" Foreground="#C4B2A3" FontSize="11" />
                             </StackPanel>
                         </StackPanel>
                         <TextBlock Text="{Binding TahminNotu}" Foreground="#C4B2A3" FontSize="11" TextWrapping="Wrap" />

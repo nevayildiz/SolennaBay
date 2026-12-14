@@ -140,22 +140,22 @@ public class RaporServisi
 
         var uyrukGruplari = gecerli.GroupBy(r => r.Uyruk).OrderByDescending(g => g.Count()).ToList();
         var uyruklar = uyrukGruplari.Take(5)
-            .Select(g => new KirilimSatiri(g.Key, g.Count(), (double)g.Count() / Math.Max(1, gecerli.Count), $"{g.Count()} rezervasyon"))
+            .Select(g => new KirilimSatiri(g.Key, g.Count(), (double)g.Count() / Math.Max(1, gecerli.Count), Dil.F("{0} rezervasyon", g.Count())))
             .ToList();
         int digerUyruk = uyrukGruplari.Skip(5).Sum(g => g.Count());
         if (digerUyruk > 0)
-            uyruklar.Add(new KirilimSatiri("Diğer", digerUyruk, (double)digerUyruk / gecerli.Count, $"{digerUyruk} rezervasyon"));
+            uyruklar.Add(new KirilimSatiri(Dil.T("Diğer"), digerUyruk, (double)digerUyruk / gecerli.Count, Dil.F("{0} rezervasyon", digerUyruk)));
 
         var odaTipleri = tipKirilim
             .Select(t => new KirilimSatiri(t.Key, t.Value.Gelir, ozet.OdaGeliri > 0 ? (double)(t.Value.Gelir / ozet.OdaGeliri) : 0,
-                $"{t.Value.Gece} gece · ADR {IslemGunlugu.TL(t.Value.Gece > 0 ? t.Value.Gelir / t.Value.Gece : 0)}"))
+                Dil.F("{0} gece · ADR {1}", t.Value.Gece, IslemGunlugu.TL(t.Value.Gece > 0 ? t.Value.Gelir / t.Value.Gece : 0))))
             .OrderByDescending(k => k.Deger).ToList();
 
         var ekstraDonem = ekstraGunluk.Where(x => x.Gun >= bas && x.Gun < bit).ToList();
         var ekstraKirilim = ekstraDonem
             .GroupBy(x => x.Ad)
             .Select(g => new KirilimSatiri(g.Key, g.Sum(x => x.Tutar),
-                ozet.EkstraGeliri > 0 ? (double)(g.Sum(x => x.Tutar) / ozet.EkstraGeliri) : 0, $"{g.Count()} satış"))
+                ozet.EkstraGeliri > 0 ? (double)(g.Sum(x => x.Tutar) / ozet.EkstraGeliri) : 0, Dil.F("{0} satış", g.Count())))
             .OrderByDescending(k => k.Deger).ToList();
 
         // Son 12 ay (seçilen dönemden bağımsız trend)

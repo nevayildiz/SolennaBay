@@ -42,11 +42,11 @@ public class TakvimCubugu
         Genislik = Math.Max(10, (bit - bas) * hucre - 4);
 
         var ad = r.Misafir.Ad.Length > 0 ? $"{r.Misafir.Ad[0]}. {r.Misafir.Soyad}" : r.Misafir.Soyad;
-        Metin = r.GeceSayisi >= 3 ? $"{ad} · {r.GeceSayisi} gece" : ad;
+        Metin = r.GeceSayisi >= 3 ? ad + " · " + Dil.F("{0} gece", r.GeceSayisi) : ad;
 
-        Ipucu = $"{r.RezervasyonNo} · {r.DurumAdi}\n{r.Misafir.AdSoyad}\n" +
-                $"{r.GirisTarihi.ToString("d MMM", tr)} – {r.CikisTarihi.ToString("d MMM yyyy", tr)} ({r.GeceSayisi} gece)\n" +
-                $"Toplam {r.ToplamTutar.ToString("C0", tr)} · {(r.Kanal == RezervasyonKanali.Online ? "Online" : "Resepsiyon")}";
+        Ipucu = $"{r.RezervasyonNo} · {Dil.T(r.DurumAdi)}\n{r.Misafir.AdSoyad}\n" +
+                $"{r.GirisTarihi.ToString("d MMM", tr)} – {r.CikisTarihi.ToString("d MMM yyyy", tr)} (" + Dil.Sayi(r.GeceSayisi, "{0} gece", "{0} night") + ")\n" +
+                Dil.F("Toplam {0}", r.ToplamTutar.ToString("C0", tr)) + " · " + Dil.T(r.Kanal == RezervasyonKanali.Online ? "Online" : "Resepsiyon");
 
         Konakliyor = r.Durum == RezervasyonDurumu.Konakliyor;
         Onayli = r.Durum == RezervasyonDurumu.Onayli;
@@ -70,7 +70,7 @@ public class TakvimSatiri
     public TakvimSatiri(Oda oda, IReadOnlyList<TakvimGunu> gunler, List<TakvimCubugu> cubuklar, double genislik)
     {
         OdaNo = oda.OdaNo;
-        Tip = oda.OdaTipi.Ad;
+        Tip = Dil.T(oda.OdaTipi.Ad);
         Arizali = oda.Durum == OdaDurumu.Arizali;
         Gunler = gunler;
         Cubuklar = cubuklar;
@@ -87,7 +87,7 @@ public class TakvimSatiri
 
 public partial class TakvimViewModel : ViewModelBase
 {
-    private static readonly CultureInfo Tr = new("tr-TR");
+    private static CultureInfo Tr => Dil.Kultur;
     private readonly OdaServisi _servis = new();
     private List<Oda>? _odalar;
 
@@ -158,11 +158,11 @@ public partial class TakvimViewModel : ViewModelBase
             }
 
             var gosterilenOdalar = odalar.Select(o => o.Id).ToHashSet();
-            Ozet = $"{odalar.Count} oda · bu aralıkta {rezervasyonlar.Count(r => gosterilenOdalar.Contains(r.OdaId))} rezervasyon";
+            Ozet = Dil.F("{0} oda · bu aralıkta {1} rezervasyon", odalar.Count, rezervasyonlar.Count(r => gosterilenOdalar.Contains(r.OdaId)));
         }
         catch (Exception ex)
         {
-            HataMesaji = "Takvim yüklenemedi: " + ex.Message;
+            HataMesaji = Dil.T("Takvim yüklenemedi: ") + ex.Message;
         }
         finally
         {

@@ -111,6 +111,13 @@ Giriş ekranındaki **"Giriş yapmadan odalara ve fiyatlara göz atın"** bağla
 - Online rezervasyon (otomatik oda atama, daha uygun tarih önerisi), kart doğrulama (Luhn; ödeme simülasyondur, kart bilgisi saklanmaz)
 - Rezervasyonlarım: online check-in, kalan ödeme, ekstra hizmet talebi, iptal (girişe 2 gün kalana kadar), fatura PDF
 
+**Dil desteği (Türkçe / İngilizce)**
+- Giriş ekranında, misafir uygulamasının üst çubuğunda ve personel menüsünde TR | EN seçici; seçim bilgisayarda saklanır
+- Tüm ekranlar, hata mesajları, tarih ve sayı biçimleri, oda / hizmet adları, fatura ve rapor PDF'leri seçilen dile göre gösterilir
+- Sole, uygulama İngilizceyken İngilizce yanıt verir
+- Altyapı: `Services/Dil.cs` (dil seçimi, kültür), `Services/Sozluk.cs` (Türkçe → İngilizce sözlük), AXAML'de `{c:T 'Metin'}` işaretleme uzantısı
+- İşlem geçmişine yazılan kayıtlar ve misafir notları girildikleri dilde (Türkçe) kalır
+
 ## Yapay zeka
 
 1. **Sole — sohbet asistanı (Gemini / Ollama).** Personel Türkçe soru sorar ("Bu hafta sonu deniz manzaralı boş oda var mı?", "Geçen ay gelirimiz ne kadardı?"). Model, yanıt uydurmak yerine **araç çağırma (function calling)** ile uygulamanın veritabanı sorgularını kullanır: boş odalar, doluluk, gelir, günün hareketleri, misafir ve rezervasyon arama, ML.NET tahmini. Araçlar **yalnızca okuma** yapar.

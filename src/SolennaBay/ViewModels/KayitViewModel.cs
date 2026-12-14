@@ -36,8 +36,8 @@ public partial class KayitViewModel : ViewModelBase
     {
         HataMesaji = null;
 
-        if (Sifre != SifreTekrar) { HataMesaji = "Şifreler birbiriyle aynı değil."; return; }
-        if (!KvkkOnay) { HataMesaji = "Devam etmek için kişisel verilerin işlenmesine onay vermelisiniz."; return; }
+        if (Sifre != SifreTekrar) { HataMesaji = Dil.T("Şifreler birbiriyle aynı değil."); return; }
+        if (!KvkkOnay) { HataMesaji = Dil.T("Devam etmek için kişisel verilerin işlenmesine onay vermelisiniz."); return; }
 
         try
         {
@@ -49,7 +49,7 @@ public partial class KayitViewModel : ViewModelBase
             if (sonuc == GirisSonucu.Basarili)
                 _anaPencere.GirisBasarili();
             else
-                HataMesaji = "Hesap oluşturuldu ancak giriş yapılamadı. Giriş ekranından tekrar deneyin.";
+                HataMesaji = Dil.T("Hesap oluşturuldu ancak giriş yapılamadı. Giriş ekranından tekrar deneyin.");
         }
         catch (IsKuraliHatasi ex)
         {
@@ -57,7 +57,7 @@ public partial class KayitViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            HataMesaji = "Kayıt yapılamadı: " + ex.Message;
+            HataMesaji = Dil.T("Kayıt yapılamadı: ") + ex.Message;
         }
     }
 

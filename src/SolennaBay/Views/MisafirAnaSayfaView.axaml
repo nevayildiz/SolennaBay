@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:SolennaBay.Ceviri"
              xmlns:vm="using:SolennaBay.ViewModels"
              x:Class="SolennaBay.Views.MisafirAnaSayfaView"
              x:DataType="vm:MisafirAnaSayfaViewModel">
@@ -25,10 +26,10 @@
                         </Viewbox>
                         <StackPanel Margin="56,0" VerticalAlignment="Center" MaxWidth="560" HorizontalAlignment="Left"
                                     Spacing="12">
-                            <TextBlock Text="EGE’NİN EN SICAK GÜN BATIMI" Foreground="#F2D29A" FontSize="13" FontWeight="SemiBold" />
-                            <TextBlock Text="Denize sıfır bir kaçamak sizi bekliyor" TextWrapping="Wrap" Foreground="White"
+                            <TextBlock Text="{c:T 'EGE’NİN EN SICAK GÜN BATIMI'}" Foreground="#F2D29A" FontSize="13" FontWeight="SemiBold" />
+                            <TextBlock Text="{c:T 'Denize sıfır bir kaçamak sizi bekliyor'}" TextWrapping="Wrap" Foreground="White"
                                        FontFamily="{DynamicResource BaslikFontu}" FontSize="50" LineHeight="56" />
-                            <TextBlock Text="120 oda, özel plaj, spa ve Ege mutfağı. Tarihinizi seçin, uygun odaları anında görün."
+                            <TextBlock Text="{c:T '120 oda, özel plaj, spa ve Ege mutfağı. Tarihinizi seçin, uygun odaları anında görün.'}"
                                        TextWrapping="Wrap" Foreground="#F3EBE3" FontSize="16" />
                         </StackPanel>
                     </Panel>
@@ -41,24 +42,24 @@
                 <StackPanel Spacing="10">
                     <Grid ColumnDefinitions="*,14,*,14,120,14,120,14,Auto">
                         <StackPanel>
-                            <TextBlock Classes="etiket" Text="GİRİŞ TARİHİ" />
+                            <TextBlock Classes="etiket" Text="{c:T 'GİRİŞ TARİHİ'}" />
                             <CalendarDatePicker SelectedDate="{Binding GirisTarihi}" DisplayDateStart="{Binding EnErkenGiris}" HorizontalAlignment="Stretch" />
                         </StackPanel>
                         <StackPanel Grid.Column="2">
-                            <TextBlock Classes="etiket" Text="ÇIKIŞ TARİHİ" />
+                            <TextBlock Classes="etiket" Text="{c:T 'ÇIKIŞ TARİHİ'}" />
                             <CalendarDatePicker SelectedDate="{Binding CikisTarihi}" DisplayDateStart="{Binding EnErkenCikis}" HorizontalAlignment="Stretch" />
                         </StackPanel>
                         <StackPanel Grid.Column="4">
-                            <TextBlock Classes="etiket" Text="YETİŞKİN" />
+                            <TextBlock Classes="etiket" Text="{c:T 'YETİŞKİN'}" />
                             <NumericUpDown Value="{Binding Yetiskin}" Minimum="1" Maximum="4" Increment="1"
                                            FormatString="0" MinHeight="46" />
                         </StackPanel>
                         <StackPanel Grid.Column="6">
-                            <TextBlock Classes="etiket" Text="ÇOCUK" />
+                            <TextBlock Classes="etiket" Text="{c:T 'ÇOCUK'}" />
                             <NumericUpDown Value="{Binding Cocuk}" Minimum="0" Maximum="4" Increment="1"
                                            FormatString="0" MinHeight="46" />
                         </StackPanel>
-                        <Button Grid.Column="8" Classes="birincil" Content="Müsaitlik Ara" MinHeight="46"
+                        <Button Grid.Column="8" Classes="birincil" Content="{c:T 'Müsaitlik Ara'}" MinHeight="46"
                                 VerticalAlignment="Bottom" Command="{Binding AraCommand}" IsDefault="True" />
                     </Grid>
                     <TextBlock Text="{Binding HataMesaji}" Foreground="#8C3F21" FontSize="13" TextWrapping="Wrap"
@@ -71,37 +72,37 @@
                 <Grid ColumnDefinitions="Auto,*,Auto">
                     <Border Background="{DynamicResource Espresso}" Padding="24,18">
                         <StackPanel Spacing="2" VerticalAlignment="Center">
-                            <TextBlock Text="YAKLAŞAN REZERVASYONUNUZ" Foreground="{DynamicResource Bal}" FontSize="11" />
+                            <TextBlock Text="{c:T 'YAKLAŞAN REZERVASYONUNUZ'}" Foreground="{DynamicResource Bal}" FontSize="11" />
                             <TextBlock Text="{Binding RezervasyonNo}" Foreground="White" FontSize="20" FontWeight="Bold" />
                             <TextBlock Foreground="#DCCDC0" FontSize="13">
-                                <Run Text="Girişinize " />
+                                <Run Text="{c:T 'Girişinize '}" />
                                 <Run Text="{Binding KalanGun}" FontWeight="SemiBold" Foreground="White" />
                             </TextBlock>
                         </StackPanel>
                     </Border>
                     <Grid Grid.Column="1" ColumnDefinitions="*,*,*" Margin="24,16" VerticalAlignment="Center">
                         <StackPanel>
-                            <TextBlock Classes="soluk" Text="Tarihler" />
+                            <TextBlock Classes="soluk" Text="{c:T 'Tarihler'}" />
                             <TextBlock Text="{Binding Tarihler}" FontWeight="SemiBold" TextWrapping="Wrap" />
                         </StackPanel>
                         <StackPanel Grid.Column="1">
-                            <TextBlock Classes="soluk" Text="Oda" />
+                            <TextBlock Classes="soluk" Text="{c:T 'Oda'}" />
                             <TextBlock Text="{Binding OdaBilgisi}" FontWeight="SemiBold" TextWrapping="Wrap" />
                         </StackPanel>
                         <StackPanel Grid.Column="2">
-                            <TextBlock Classes="soluk" Text="Ödeme" />
+                            <TextBlock Classes="soluk" Text="{c:T 'Ödeme'}" />
                             <TextBlock Text="{Binding OdemeDurumu}" FontWeight="SemiBold" Foreground="{DynamicResource Zeytin}"
                                        TextWrapping="Wrap" />
                         </StackPanel>
                     </Grid>
-                    <Button Grid.Column="2" Classes="ikincil" Content="Detaylar ›" Margin="0,0,20,0" VerticalAlignment="Center"
+                    <Button Grid.Column="2" Classes="ikincil" Content="{c:T 'Detaylar ›'}" Margin="0,0,20,0" VerticalAlignment="Center"
                             Command="{Binding RezervasyonlarimGitCommand}" />
                 </Grid>
             </Border>
 
             <!-- ===== Odalarımız ===== -->
             <StackPanel Spacing="14">
-                <TextBlock Text="Odalarımız" FontFamily="{DynamicResource BaslikFontu}" FontSize="30" />
+                <TextBlock Text="{c:T 'Odalarımız'}" FontFamily="{DynamicResource BaslikFontu}" FontSize="30" />
                 <ItemsControl ItemsSource="{Binding OdaTipleri}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
@@ -129,7 +130,7 @@
                                             </Viewbox>
                                             <Border Classes="rozet" Background="White" IsVisible="{Binding EnCokTercih}"
                                                     VerticalAlignment="Top">
-                                                <TextBlock Text="En çok tercih edilen" Foreground="#2E2420" />
+                                                <TextBlock Text="{c:T 'En çok tercih edilen'}" Foreground="#2E2420" />
                                             </Border>
                                         </Panel>
                                     </Border>
@@ -140,9 +141,9 @@
                                         <Grid ColumnDefinitions="*,Auto" Margin="0,10,0,0">
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="{Binding Fiyat}" FontSize="19" FontWeight="Bold" />
-                                                <TextBlock Text="gecelik başlayan fiyat" FontSize="11" Foreground="#6E625A" />
+                                                <TextBlock Text="{c:T 'gecelik başlayan fiyat'}" FontSize="11" Foreground="#6E625A" />
                                             </StackPanel>
-                                            <Button Grid.Column="1" Classes="ikincil" Content="Ara ›" MinHeight="36"
+                                            <Button Grid.Column="1" Classes="ikincil" Content="{c:T 'Ara ›'}" MinHeight="36"
                                                     Padding="14,0" Command="{Binding AraCommand}" />
                                         </Grid>
                                     </StackPanel>
@@ -161,15 +162,15 @@
                                   Data="F1 M12,2L14.5,9.5L22,12L14.5,14.5L12,22L9.5,14.5L2,12L9.5,9.5Z" />
                     </Border>
                     <StackPanel Grid.Column="1" Margin="18,0" VerticalAlignment="Center" Spacing="4">
-                        <TextBlock Text="Sorunuz mu var? Dijital konsiyerjimiz Sole 7/24 yanınızda." Foreground="White"
+                        <TextBlock Text="{c:T 'Sorunuz mu var? Dijital konsiyerjimiz Sole 7/24 yanınızda.'}" Foreground="White"
                                    FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" />
-                        <TextBlock Text="Giriş saatleri, spa, restoran, transfer veya boş odalar… Türkçe sorun, hemen yanıtlasın."
+                        <TextBlock Text="{c:T 'Giriş saatleri, spa, restoran, transfer veya boş odalar… Türkçe sorun, hemen yanıtlasın.'}"
                                    Foreground="#DCCDC0" FontSize="13" TextWrapping="Wrap" />
                     </StackPanel>
                     <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                        <Button Classes="koyu" BorderBrush="#6A564B" BorderThickness="1" Content="Check-in saat kaçta?"
+                        <Button Classes="koyu" BorderBrush="#6A564B" BorderThickness="1" Content="{c:T 'Check-in saat kaçta?'}"
                                 Command="{Binding SoleSorCommand}" CommandParameter="Check-in ve check-out saatleri nedir?" />
-                        <Button Classes="birincil" Content="Sole'ye sorun"
+                        <Button Classes="birincil" Content="{c:T 'Sole’ye sorun'}"
                                 Command="{Binding SoleSorCommand}" CommandParameter="" />
                     </StackPanel>
                 </Grid>

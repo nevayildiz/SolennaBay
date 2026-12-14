@@ -14,12 +14,12 @@ public partial class PersonelSatiri : ObservableObject
         Ozet = o;
         AdSoyad = $"{o.Ad} {o.Soyad}";
         BasHarfler = $"{(o.Ad.Length > 0 ? o.Ad[0] : ' ')}{(o.Soyad.Length > 0 ? o.Soyad[0] : ' ')}".Trim().ToUpperInvariant();
-        Gorev = o.Gorev;
-        RolAdi = Kullanici.RolAdiGetir(o.Rol);
+        Gorev = Dil.T(o.Gorev);
+        RolAdi = Dil.T(Kullanici.RolAdiGetir(o.Rol));
         Eposta = o.Eposta;
         Aktif = o.Aktif;
-        SonIslem = o.SonIslem is { } z ? "Son işlem: " + GecmisGorunumu.Once(z) : "Henüz işlem yok";
-        Son30 = o.Son30GunIslem > 0 ? $"30 günde {o.Son30GunIslem} işlem" : "";
+        SonIslem = o.SonIslem is { } z ? Dil.T("Son işlem: ") + GecmisGorunumu.Once(z) : Dil.T("Henüz işlem yok");
+        Son30 = o.Son30GunIslem > 0 ? Dil.F("30 günde {0} işlem", o.Son30GunIslem) : "";
         Kendisi = o.KullaniciId == Oturum.Kullanici?.Id;
         SecCommand = new RelayCommand(() => sec(this));
     }
@@ -84,12 +84,12 @@ public partial class EkstraFiyatSatiri : ObservableObject
         SilVazgecCommand = new RelayCommand(() => SilOnayi = false);
         SilCommand = new AsyncRelayCommand(() => sil(this));
         Id = e.Id;
-        Ad = e.Ad;
+        Ad = Dil.T(e.Ad);
         Kategori = e.Kategori switch
         {
-            EkstraKategori.GecCikis => "Geç çıkış",
-            EkstraKategori.Diger => "Diğer",
-            _ => e.Kategori.ToString()
+            EkstraKategori.GecCikis => Dil.T("Geç çıkış"),
+            EkstraKategori.Diger => Dil.T("Diğer"),
+            _ => Dil.T(e.Kategori.ToString())
         };
         OrijinalFiyat = e.Fiyat;
         OrijinalAktif = e.AktifMi;
@@ -126,12 +126,14 @@ public class GecmisGorunumu
     {
         var yerel = g.Zaman.ToLocalTime();
         Saat = yerel.ToString("HH:mm");
-        Tarih = yerel.Date == DateTime.Today ? "Bugün"
-              : yerel.Date == DateTime.Today.AddDays(-1) ? "Dün"
+        Tarih = yerel.Date == DateTime.Today ? Dil.T("Bugün")
+              : yerel.Date == DateTime.Today.AddDays(-1) ? Dil.T("Dün")
               : yerel.ToString("d MMM", Bicim.Tr);
-        Kisi = g.Kisi;
-        KisiAlt = g.KisiAlt;
-        IslemAdi = IslemKaydi.IslemAdiGetir(g.Islem);
+        Kisi = Dil.T(g.Kisi);
+        KisiAlt = g.KisiAlt.EndsWith(" · ayrıldı")
+            ? Dil.T(g.KisiAlt[..^" · ayrıldı".Length]) + Dil.T(" · ayrıldı")
+            : Dil.T(g.KisiAlt);
+        IslemAdi = Dil.T(IslemKaydi.IslemAdiGetir(g.Islem));
         Aciklama = g.Aciklama;
         Rezervasyon = g.Islem is IslemTuru.Rezervasyon;
         Giris = g.Islem is IslemTuru.CheckIn;
@@ -158,10 +160,10 @@ public class GecmisGorunumu
     public static string Once(DateTime utc)
     {
         var fark = DateTime.UtcNow - utc;
-        if (fark.TotalMinutes < 1) return "az önce";
-        if (fark.TotalMinutes < 60) return $"{(int)fark.TotalMinutes} dk önce";
-        if (fark.TotalHours < 24) return $"{(int)fark.TotalHours} saat önce";
-        if (fark.TotalDays < 7) return $"{(int)fark.TotalDays} gün önce";
+        if (fark.TotalMinutes < 1) return Dil.T("az önce");
+        if (fark.TotalMinutes < 60) return Dil.F("{0} dk önce", (int)fark.TotalMinutes);
+        if (fark.TotalHours < 24) return Dil.F("{0} saat önce", (int)fark.TotalHours);
+        if (fark.TotalDays < 7) return Dil.F("{0} gün önce", (int)fark.TotalDays);
         return utc.ToLocalTime().ToString("d MMM yyyy", Bicim.Tr);
     }
 }
@@ -254,7 +256,7 @@ public partial class AyarlarViewModel : ViewModelBase
             PersonelListesi.Clear();
             foreach (var p in liste) PersonelListesi.Add(new PersonelSatiri(p, PersonelSec));
             int aktif = liste.Count(p => p.Aktif);
-            PersonelOzeti = $"{aktif} aktif personel · {liste.Count - aktif} pasif hesap";
+            PersonelOzeti = Dil.F("{0} aktif personel · {1} pasif hesap", aktif, liste.Count - aktif);
 
             var secilecek = PersonelListesi.FirstOrDefault(p => p.Ozet.PersonelId == secilecekPersonelId)
                             ?? (FormYeni ? null : PersonelListesi.FirstOrDefault());
@@ -262,7 +264,7 @@ public partial class AyarlarViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            HataMesaji = "Personel listesi yüklenemedi: " + ex.Message;
+            HataMesaji = Dil.T("Personel listesi yüklenemedi: ") + ex.Message;
         }
     }
 
@@ -274,7 +276,7 @@ public partial class AyarlarViewModel : ViewModelBase
 
         var o = satir.Ozet;
         FormYeni = false;
-        FormBaslik = "Personel bilgileri";
+        FormBaslik = Dil.T("Personel bilgileri");
         FormAd = o.Ad;
         FormSoyad = o.Soyad;
         FormTelefon = o.Telefon ?? "";
@@ -314,7 +316,7 @@ public partial class AyarlarViewModel : ViewModelBase
         if (SeciliPersonel is not null) SeciliPersonel.Secili = false;
         SeciliPersonel = null;
         FormYeni = true;
-        FormBaslik = "Yeni personel";
+        FormBaslik = Dil.T("Yeni personel");
         FormAd = FormSoyad = FormTelefon = FormEposta = FormGorev = "";
         FormRol = "Resepsiyon";
         RolAciklamasi = PersonelServisi.YetkiAciklamasi(KullaniciRolu.Resepsiyon);
@@ -346,7 +348,7 @@ public partial class AyarlarViewModel : ViewModelBase
             var eposta = FormEposta.Trim().ToLowerInvariant();
 
             FormHatasi = false;
-            FormMesaj = FormYeni ? $"{ad} personel olarak eklendi." : "Değişiklikler kaydedildi.";
+            FormMesaj = FormYeni ? Dil.F("{0} personel olarak eklendi.", ad) : Dil.T("Değişiklikler kaydedildi.");
             var mesaj = FormMesaj;
             FormYeni = false;
 
@@ -359,7 +361,7 @@ public partial class AyarlarViewModel : ViewModelBase
             if (yeniSifre is not null)
             {
                 GeciciSifre = yeniSifre;
-                GeciciSifreAciklama = $"{eposta} hesabının geçici şifresi. Personele iletin; bu şifre bir daha gösterilmez.";
+                GeciciSifreAciklama = Dil.F("{0} hesabının geçici şifresi. Personele iletin; bu şifre bir daha gösterilmez.", eposta);
             }
         }
         catch (IsKuraliHatasi ex)
@@ -370,7 +372,7 @@ public partial class AyarlarViewModel : ViewModelBase
         catch (Exception ex)
         {
             FormHatasi = true;
-            FormMesaj = "Kaydedilemedi: " + ex.Message;
+            FormMesaj = Dil.T("Kaydedilemedi: ") + ex.Message;
         }
     }
 
@@ -389,15 +391,15 @@ public partial class AyarlarViewModel : ViewModelBase
         {
             var sifre = await _personel.SifreSifirlaAsync(SeciliPersonel.Ozet.PersonelId);
             GeciciSifre = sifre;
-            GeciciSifreAciklama = $"{SeciliPersonel.AdSoyad} için yeni geçici şifre. Personele iletin; bu şifre bir daha gösterilmez.";
+            GeciciSifreAciklama = Dil.F("{0} için yeni geçici şifre. Personele iletin; bu şifre bir daha gösterilmez.", SeciliPersonel.AdSoyad);
             FormHatasi = false;
-            FormMesaj = "Şifre sıfırlandı. Eski şifre artık çalışmaz.";
+            FormMesaj = Dil.T("Şifre sıfırlandı. Eski şifre artık çalışmaz.");
             _ = SonIslemleriYukleAsync(SeciliPersonel.Ozet.KullaniciId);
         }
         catch (Exception ex)
         {
             FormHatasi = true;
-            FormMesaj = "Şifre sıfırlanamadı: " + ex.Message;
+            FormMesaj = Dil.T("Şifre sıfırlanamadı: ") + ex.Message;
         }
     }
 
@@ -431,11 +433,11 @@ public partial class AyarlarViewModel : ViewModelBase
             var (tipler, sezonlar, ekstralar) = await _ayar.FiyatlarAsync();
             OdaTipiFiyatlari.Clear();
             foreach (var t in tipler)
-                OdaTipiFiyatlari.Add(new FiyatSatiri(t.Id, t.Ad, $"{t.KategoriAdi} · {t.Kapasite} kişi · {t.Odalar.Count} oda", t.TabanFiyat));
+                OdaTipiFiyatlari.Add(new FiyatSatiri(t.Id, Dil.T(t.Ad), Dil.F("{0} · {1} kişi · {2} oda", Dil.T(t.KategoriAdi), t.Kapasite, t.Odalar.Count), t.TabanFiyat));
 
             SezonKatsayilari.Clear();
             foreach (var s in sezonlar)
-                SezonKatsayilari.Add(new FiyatSatiri(s.Id, s.Ad,
+                SezonKatsayilari.Add(new FiyatSatiri(s.Id, Dil.T(s.Ad),
                     $"{s.Baslangic.ToString("d MMM yyyy", Bicim.Tr)} – {s.Bitis.ToString("d MMM yyyy", Bicim.Tr)}", s.Carpan,
                     SezonSilAsync));
 
@@ -447,7 +449,7 @@ public partial class AyarlarViewModel : ViewModelBase
         catch (Exception ex)
         {
             FiyatHatasi = true;
-            FiyatMesaj = "Fiyatlar yüklenemedi: " + ex.Message;
+            FiyatMesaj = Dil.T("Fiyatlar yüklenemedi: ") + ex.Message;
         }
     }
 
@@ -464,8 +466,8 @@ public partial class AyarlarViewModel : ViewModelBase
 
             FiyatHatasi = false;
             FiyatMesaj = sayi == 0
-                ? "Değişiklik yok."
-                : $"{sayi} değişiklik kaydedildi. Yeni fiyatlar bundan sonraki rezervasyonlara uygulanır; mevcut rezervasyonların fiyatı değişmez.";
+                ? Dil.T("Değişiklik yok.")
+                : Dil.F("{0} değişiklik kaydedildi. Yeni fiyatlar bundan sonraki rezervasyonlara uygulanır; mevcut rezervasyonların fiyatı değişmez.", sayi);
             await FiyatlariYukleAsync();
             if (_gecmisYuklendi) await GecmisYukleAsync();
         }
@@ -477,7 +479,7 @@ public partial class AyarlarViewModel : ViewModelBase
         catch (Exception ex)
         {
             FiyatHatasi = true;
-            FiyatMesaj = "Kaydedilemedi: " + ex.Message;
+            FiyatMesaj = Dil.T("Kaydedilemedi: ") + ex.Message;
         }
     }
 
@@ -506,7 +508,7 @@ public partial class AyarlarViewModel : ViewModelBase
         if (!OdaTipiFiyatlari.Any(f => f.Degisti) && !SezonKatsayilari.Any(f => f.Degisti) && !EkstraFiyatlari.Any(f => f.Degisti))
             return false;
         FiyatHatasi = true;
-        FiyatMesaj = "Önce yaptığınız fiyat değişikliklerini kaydedin ya da geri alın.";
+        FiyatMesaj = Dil.T("Önce yaptığınız fiyat değişikliklerini kaydedin ya da geri alın.");
         return true;
     }
 
@@ -536,7 +538,7 @@ public partial class AyarlarViewModel : ViewModelBase
         catch (Exception ex)
         {
             FiyatHatasi = true;
-            FiyatMesaj = "İşlem yapılamadı: " + ex.Message;
+            FiyatMesaj = Dil.T("İşlem yapılamadı: ") + ex.Message;
         }
     }
 
@@ -546,7 +548,7 @@ public partial class AyarlarViewModel : ViewModelBase
         if (YeniSezonBaslangic is null || YeniSezonBitis is null)
         {
             FiyatHatasi = true;
-            FiyatMesaj = "Yeni sezon için başlangıç ve bitiş tarihlerini seçin.";
+            FiyatMesaj = Dil.T("Yeni sezon için başlangıç ve bitiş tarihlerini seçin.");
             return Task.CompletedTask;
         }
         var ad = YeniSezonAd;
@@ -557,16 +559,16 @@ public partial class AyarlarViewModel : ViewModelBase
             YeniSezonAd = "";
             YeniSezonBaslangic = YeniSezonBitis = null;
             YeniSezonCarpan = 1.2m;
-        }, $"\"{ad.Trim()}\" sezonu eklendi.");
+        }, Dil.F("\"{0}\" sezonu eklendi.", ad.Trim()));
     }
 
     private async Task SezonSilAsync(FiyatSatiri satir)
     {
         SezonFiyati? silinen = null;
-        await FiyatIslemiAsync(async () => silinen = await _ayar.SezonSilAsync(satir.Id), $"\"{satir.Ad}\" sezonu silindi.");
+        await FiyatIslemiAsync(async () => silinen = await _ayar.SezonSilAsync(satir.Id), Dil.F("\"{0}\" sezonu silindi.", satir.Ad));
         if (silinen is { } s)
             SilmeyiGeriAlinabilirYap(() => _ayar.SezonEkleAsync(s.Ad, s.Baslangic, s.Bitis, s.Carpan, s.OdaTipiId, geriYukleme: true),
-                $"\"{s.Ad}\" sezonu geri yüklendi.");
+                Dil.F("\"{0}\" sezonu geri yüklendi.", Dil.T(s.Ad)));
     }
 
     [RelayCommand]
@@ -579,16 +581,16 @@ public partial class AyarlarViewModel : ViewModelBase
             await _ayar.EkstraHizmetEkleAsync(ad, kategori, YeniHizmetFiyat ?? 0);
             YeniHizmetAd = "";
             YeniHizmetFiyat = 500;
-        }, $"\"{ad.Trim()}\" hizmeti eklendi ve satışa açıldı.");
+        }, Dil.F("\"{0}\" hizmeti eklendi ve satışa açıldı.", ad.Trim()));
     }
 
     private async Task HizmetSilAsync(EkstraFiyatSatiri satir)
     {
         EkstraHizmet? silinen = null;
-        await FiyatIslemiAsync(async () => silinen = await _ayar.EkstraHizmetSilAsync(satir.Id), $"\"{satir.Ad}\" hizmeti silindi.");
+        await FiyatIslemiAsync(async () => silinen = await _ayar.EkstraHizmetSilAsync(satir.Id), Dil.F("\"{0}\" hizmeti silindi.", satir.Ad));
         if (silinen is { } e)
             SilmeyiGeriAlinabilirYap(() => _ayar.EkstraHizmetEkleAsync(e.Ad, e.Kategori, e.Fiyat, e.AktifMi, geriYukleme: true),
-                $"\"{e.Ad}\" hizmeti geri yüklendi.");
+                Dil.F("\"{0}\" hizmeti geri yüklendi.", Dil.T(e.Ad)));
     }
 
     private void SilmeyiGeriAlinabilirYap(Func<Task> geriAl, string basari)
@@ -606,8 +608,8 @@ public partial class AyarlarViewModel : ViewModelBase
     [ObservableProperty] private KisiSecenegi? _seciliKisi;
 
     public List<string> TurSecenekleri { get; } =
-        new[] { "Tüm işlemler" }.Concat(Enum.GetValues<IslemTuru>().Select(IslemKaydi.IslemAdiGetir)).ToList();
-    [ObservableProperty] private string _seciliTur = "Tüm işlemler";
+        new[] { Dil.T("Tüm işlemler") }.Concat(Enum.GetValues<IslemTuru>().Select(t => Dil.T(IslemKaydi.IslemAdiGetir(t)))).ToList();
+    [ObservableProperty] private string _seciliTur = Dil.T("Tüm işlemler");
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Gun1), nameof(Gun7), nameof(Gun30), nameof(Gun90))]
@@ -627,9 +629,9 @@ public partial class AyarlarViewModel : ViewModelBase
     private async Task GecmisHazirlaAsync()
     {
         KisiSecenekleri.Clear();
-        KisiSecenekleri.Add(new KisiSecenegi(null, "Tüm personel"));
+        KisiSecenekleri.Add(new KisiSecenegi(null, Dil.T("Tüm personel")));
         foreach (var p in PersonelListesi)
-            KisiSecenekleri.Add(new KisiSecenegi(p.Ozet.KullaniciId, p.Aktif ? p.AdSoyad : $"{p.AdSoyad} (ayrıldı)"));
+            KisiSecenekleri.Add(new KisiSecenegi(p.Ozet.KullaniciId, p.Aktif ? p.AdSoyad : Dil.F("{0} (ayrıldı)", p.AdSoyad)));
         SeciliKisi = KisiSecenekleri[0]; // _gecmisYuklendi henüz false: yeniden yükleme tetiklenmez
         _gecmisYuklendi = true;
         await GecmisYukleAsync();
@@ -660,20 +662,20 @@ public partial class AyarlarViewModel : ViewModelBase
             foreach (var k in kayitlar) GecmisSatirlari.Add(new GecmisGorunumu(k));
             GecmisBos = GecmisSatirlari.Count == 0;
 
-            var donem = GecmisGun == 1 ? "bugün" : $"son {GecmisGun} gün";
+            var donem = GecmisGun == 1 ? Dil.T("bugün") : Dil.F("son {0} gün", GecmisGun);
             GecmisOzet = kayitlar.Count >= 400
-                ? $"{donem} · en yeni 400 kayıt gösteriliyor (filtreyle daraltın)"
-                : $"{donem} · {kayitlar.Count} kayıt";
+                ? Dil.F("{0} · en yeni 400 kayıt gösteriliyor (filtreyle daraltın)", donem)
+                : Dil.F("{0} · {1} kayıt", donem, kayitlar.Count);
             if (SeciliKisi?.KullaniciId is null && kayitlar.Count > 0)
             {
                 var enAktif = kayitlar.Where(k => k.KisiAlt != "" && !k.KisiAlt.StartsWith("Misafir") && k.KisiAlt != "Web sitesi")
                     .GroupBy(k => k.Kisi).OrderByDescending(g => g.Count()).FirstOrDefault();
-                if (enAktif is not null) GecmisOzet += $" · en çok işlem: {enAktif.Key} ({enAktif.Count()})";
+                if (enAktif is not null) GecmisOzet += Dil.F(" · en çok işlem: {0} ({1})", enAktif.Key, enAktif.Count());
             }
         }
         catch (Exception ex)
         {
-            HataMesaji = "İşlem geçmişi yüklenemedi: " + ex.Message;
+            HataMesaji = Dil.T("İşlem geçmişi yüklenemedi: ") + ex.Message;
         }
         finally
         {

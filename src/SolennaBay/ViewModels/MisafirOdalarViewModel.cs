@@ -15,13 +15,13 @@ public class MisafirOdaKarti
         Tip = tip;
         Manzara = manzara;
         Toplam = toplam;
-        Ad = tip.Ad;
-        Bilgi = $"{tip.Metrekare} m² · en fazla {tip.Kapasite} kişi";
+        Ad = Dil.T(tip.Ad);
+        Bilgi = Dil.F("{0} m² · en fazla {1} kişi", tip.Metrekare, tip.Kapasite);
         Ozellikler = tip.Ozellikler.Take(5).ToList();
         ToplamMetni = Bicim.TL0(toplam);
-        GecelikMetni = $"{Bicim.TL0(Math.Round(toplam / gece))} / gece · {gece} gece";
+        GecelikMetni = Dil.F("{0} / gece · {1} gece", Bicim.TL0(Math.Round(toplam / gece)), gece);
         AzKaldi = bosOda <= 3;
-        KalanMetni = bosOda <= 3 ? $"Son {bosOda} oda" : $"{bosOda} oda müsait";
+        KalanMetni = bosOda <= 3 ? Dil.F("Son {0} oda", bosOda) : Dil.F("{0} oda müsait", bosOda);
         KahvaltiDahil = tip.Ozellikler.Any(o => o.Contains("Kahvaltı", StringComparison.OrdinalIgnoreCase));
         GorselRengi = Brush.Parse(tip.KategoriAdi switch
         {
@@ -63,8 +63,8 @@ public partial class MisafirOdalarViewModel : ViewModelBase
         Yetiskin = yetiskin;
         Cocuk = cocuk;
         int gece = cikis.DayNumber - giris.DayNumber;
-        AramaOzeti = $"{giris.ToString("d MMMM", Bicim.Tr)} – {cikis.ToString("d MMMM yyyy", Bicim.Tr)} · {gece} gece · " +
-                     (cocuk > 0 ? $"{yetiskin} yetişkin, {cocuk} çocuk" : $"{yetiskin} yetişkin");
+        AramaOzeti = Dil.F("{0} – {1} · {2} gece · ", giris.ToString("d MMMM", Bicim.Tr), cikis.ToString("d MMMM yyyy", Bicim.Tr), gece) +
+                     (cocuk > 0 ? Dil.F("{0} yetişkin, {1} çocuk", yetiskin, cocuk) : Dil.F("{0} yetişkin", yetiskin));
         _ = YukleAsync();
     }
 
@@ -108,14 +108,14 @@ public partial class MisafirOdalarViewModel : ViewModelBase
             {
                 var oneri = await _misafir.DahaUygunTarihAsync(_tumu[0].Tip, Giris, Cikis, Yetiskin, Cocuk);
                 if (oneri is not null)
-                    Oneri = $"{oneri.Giris.ToString("d MMMM", Bicim.Tr)} – {oneri.Cikis.ToString("d MMMM", Bicim.Tr)} tarihlerinde " +
-                            $"gelirseniz {_tumu[0].Ad} için gecelik fiyat yaklaşık %{oneri.IndirimYuzde} daha uygun " +
-                            $"({Bicim.TL0(oneri.GecelikOrtalama)} / gece).";
+                    Oneri = Dil.F("{0} – {1} tarihlerinde ", oneri.Giris.ToString("d MMMM", Bicim.Tr), oneri.Cikis.ToString("d MMMM", Bicim.Tr)) +
+                            Dil.F("gelirseniz {0} için gecelik fiyat yaklaşık %{1} daha uygun ", Dil.T(_tumu[0].Ad), oneri.IndirimYuzde) +
+                            Dil.F("({0} / gece).", Bicim.TL0(oneri.GecelikOrtalama));
             }
         }
         catch (Exception ex)
         {
-            HataMesaji = "Odalar aranamadı: " + ex.Message;
+            HataMesaji = Dil.T("Odalar aranamadı: ") + ex.Message;
         }
         finally
         {

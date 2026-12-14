@@ -1,5 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sys="using:System"
+             xmlns:c="using:SolennaBay.Ceviri"
              xmlns:vm="using:SolennaBay.ViewModels"
              x:Class="SolennaBay.Views.AyarlarView"
              x:DataType="vm:AyarlarViewModel">
@@ -55,16 +57,16 @@
         <!-- ===== Başlık + sekmeler ===== -->
         <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,16">
             <StackPanel Spacing="4">
-                <TextBlock Classes="soluk" Text="Yalnızca yöneticiler görebilir · tüm değişiklikler işlem geçmişine yazılır" />
-                <TextBlock Classes="baslik" Text="Ayarlar" />
+                <TextBlock Classes="soluk" Text="{c:T 'Yalnızca yöneticiler görebilir · tüm değişiklikler işlem geçmişine yazılır'}" />
+                <TextBlock Classes="baslik" Text="{c:T 'Ayarlar'}" />
             </StackPanel>
             <Border Grid.Column="1" Background="{DynamicResource Kum}" CornerRadius="12" Padding="4" VerticalAlignment="Bottom">
                 <StackPanel Orientation="Horizontal" Spacing="4">
-                    <Button Classes="sekme" Classes.secili="{Binding PersonelSekmesi}" Content="Personel" MinHeight="36"
+                    <Button Classes="sekme" Classes.secili="{Binding PersonelSekmesi}" Content="{c:T 'Personel'}" MinHeight="36"
                             Command="{Binding SekmeSecCommand}" CommandParameter="Personel" />
-                    <Button Classes="sekme" Classes.secili="{Binding FiyatSekmesi}" Content="Fiyatlar" MinHeight="36"
+                    <Button Classes="sekme" Classes.secili="{Binding FiyatSekmesi}" Content="{c:T 'Fiyatlar'}" MinHeight="36"
                             Command="{Binding SekmeSecCommand}" CommandParameter="Fiyatlar" />
-                    <Button Classes="sekme" Classes.secili="{Binding GecmisSekmesi}" Content="İşlem Geçmişi" MinHeight="36"
+                    <Button Classes="sekme" Classes.secili="{Binding GecmisSekmesi}" Content="{c:T 'İşlem Geçmişi'}" MinHeight="36"
                             Command="{Binding SekmeSecCommand}" CommandParameter="Gecmis" />
                 </StackPanel>
             </Border>
@@ -84,7 +86,7 @@
                     <DockPanel>
                         <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="12,6,6,10">
                             <TextBlock Classes="soluk" Text="{Binding PersonelOzeti}" VerticalAlignment="Center" />
-                            <Button Grid.Column="1" Classes="birincil" Content="+ Yeni Personel" MinHeight="38"
+                            <Button Grid.Column="1" Classes="birincil" Content="{c:T '+ Yeni Personel'}" MinHeight="38"
                                     Command="{Binding YeniPersonelCommand}" />
                         </Grid>
                         <ScrollViewer>
@@ -104,10 +106,10 @@
                                                     <StackPanel Orientation="Horizontal" Spacing="6">
                                                         <TextBlock Text="{Binding AdSoyad}" FontWeight="SemiBold" />
                                                         <Border Classes="rozet bekliyor" Padding="6,1" IsVisible="{Binding Kendisi}">
-                                                            <TextBlock Text="Siz" FontSize="10" />
+                                                            <TextBlock Text="{c:T 'Siz'}" FontSize="10" />
                                                         </Border>
                                                         <Border CornerRadius="12" Padding="6,1" Background="#ECEAE6" IsVisible="{Binding Pasif}">
-                                                            <TextBlock Text="Pasif" FontSize="10" FontWeight="SemiBold" Foreground="#6E625A" />
+                                                            <TextBlock Text="{c:T 'Pasif'}" FontSize="10" FontWeight="SemiBold" Foreground="#6E625A" />
                                                         </Border>
                                                     </StackPanel>
                                                     <TextBlock FontSize="12" Foreground="#6E625A">
@@ -141,53 +143,59 @@
 
                                 <Grid ColumnDefinitions="*,12,*">
                                     <StackPanel Spacing="4">
-                                        <TextBlock Classes="etiket" Text="AD" />
+                                        <TextBlock Classes="etiket" Text="{c:T 'AD'}" />
                                         <TextBox Text="{Binding FormAd}" />
                                     </StackPanel>
                                     <StackPanel Grid.Column="2" Spacing="4">
-                                        <TextBlock Classes="etiket" Text="SOYAD" />
+                                        <TextBlock Classes="etiket" Text="{c:T 'SOYAD'}" />
                                         <TextBox Text="{Binding FormSoyad}" />
                                     </StackPanel>
                                 </Grid>
                                 <StackPanel Spacing="4">
-                                    <TextBlock Classes="etiket" Text="E-POSTA (GİRİŞ ADI)" />
-                                    <TextBox Text="{Binding FormEposta}" Watermark="ad.soyad@solennabay.com" />
+                                    <TextBlock Classes="etiket" Text="{c:T 'E-POSTA (GİRİŞ ADI)'}" />
+                                    <TextBox Text="{Binding FormEposta}" Watermark="{c:T 'ad.soyad@solennabay.com'}" />
                                 </StackPanel>
                                 <Grid ColumnDefinitions="*,12,*">
                                     <StackPanel Spacing="4">
-                                        <TextBlock Classes="etiket" Text="TELEFON" />
-                                        <TextBox Text="{Binding FormTelefon}" Watermark="05xx xxx xx xx" />
+                                        <TextBlock Classes="etiket" Text="{c:T 'TELEFON'}" />
+                                        <TextBox Text="{Binding FormTelefon}" Watermark="{c:T '05xx xxx xx xx'}" />
                                     </StackPanel>
                                     <StackPanel Grid.Column="2" Spacing="4">
-                                        <TextBlock Classes="etiket" Text="İŞE BAŞLAMA" />
+                                        <TextBlock Classes="etiket" Text="{c:T 'İŞE BAŞLAMA'}" />
                                         <CalendarDatePicker SelectedDate="{Binding FormIseBaslama}" HorizontalAlignment="Stretch" />
                                     </StackPanel>
                                 </Grid>
                                 <StackPanel Spacing="4">
-                                    <TextBlock Classes="etiket" Text="GÖREV (UNVAN)" />
-                                    <TextBox Text="{Binding FormGorev}" Watermark="Ör: Resepsiyon Görevlisi" />
+                                    <TextBlock Classes="etiket" Text="{c:T 'GÖREV (UNVAN)'}" />
+                                    <TextBox Text="{Binding FormGorev}" Watermark="{c:T 'Ör: Resepsiyon Görevlisi'}" />
                                 </StackPanel>
                                 <StackPanel Spacing="4">
-                                    <TextBlock Classes="etiket" Text="ROL (YETKİ)" />
+                                    <TextBlock Classes="etiket" Text="{c:T 'ROL (YETKİ)'}" />
                                     <ComboBox ItemsSource="{Binding RolSecenekleri}" SelectedItem="{Binding FormRol}"
                                               IsEnabled="{Binding RolDegistirilebilir}"
                                               HorizontalAlignment="Stretch" MinHeight="46" VerticalContentAlignment="Center"
-                                              CornerRadius="10" />
+                                              CornerRadius="10">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate x:DataType="sys:String">
+                                                <TextBlock Text="{Binding Converter={x:Static c:Cevir.Metin}}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
                                 </StackPanel>
                                 <Border Background="{DynamicResource Kum}" CornerRadius="10" Padding="12,10">
                                     <TextBlock Text="{Binding RolAciklamasi}" FontSize="12" TextWrapping="Wrap" Foreground="#43352E" />
                                 </Border>
                                 <CheckBox IsChecked="{Binding FormAktif}" IsEnabled="{Binding RolDegistirilebilir}"
-                                          Content="Hesap aktif (giriş yapabilir)" />
+                                          Content="{c:T 'Hesap aktif (giriş yapabilir)'}" />
                                 <TextBlock Classes="kucuk" TextWrapping="Wrap" IsVisible="{Binding KendiHesabi}"
-                                           Text="Kendi hesabınızın rolü ve durumu buradan değiştirilemez." />
+                                           Text="{c:T 'Kendi hesabınızın rolü ve durumu buradan değiştirilemez.'}" />
                                 <TextBlock Classes="kucuk" TextWrapping="Wrap" IsVisible="{Binding !FormAktif}"
-                                           Text="Pasif hesap giriş yapamaz; personel silinmez, geçmiş işlemlerde adı görünmeye devam eder." />
+                                           Text="{c:T 'Pasif hesap giriş yapamaz; personel silinmez, geçmiş işlemlerde adı görünmeye devam eder.'}" />
 
                                 <Grid ColumnDefinitions="*,8,Auto">
-                                    <Button Classes="birincil" Content="Kaydet" HorizontalAlignment="Stretch"
+                                    <Button Classes="birincil" Content="{c:T 'Kaydet'}" HorizontalAlignment="Stretch"
                                             Command="{Binding PersonelKaydetCommand}" />
-                                    <Button Grid.Column="2" Classes="ikincil" Content="Vazgeç" Command="{Binding FormVazgecCommand}" />
+                                    <Button Grid.Column="2" Classes="ikincil" Content="{c:T 'Vazgeç'}" Command="{Binding FormVazgecCommand}" />
                                 </Grid>
 
                                 <TextBlock Classes="mesaj" Classes.hata="{Binding FormHatasi}" Text="{Binding FormMesaj}"
@@ -197,7 +205,7 @@
                                 <Border Background="{DynamicResource AmberAcik}" CornerRadius="10" Padding="14,12"
                                         IsVisible="{Binding GeciciSifre, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
                                     <StackPanel Spacing="6">
-                                        <TextBlock Text="Geçici şifre" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Amber}" />
+                                        <TextBlock Text="{c:T 'Geçici şifre'}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Amber}" />
                                         <SelectableTextBlock Text="{Binding GeciciSifre}" FontFamily="Menlo, Consolas, monospace"
                                                              FontSize="20" FontWeight="Bold" Foreground="#2B2420" />
                                         <TextBlock Text="{Binding GeciciSifreAciklama}" FontSize="12" TextWrapping="Wrap"
@@ -207,16 +215,16 @@
 
                                 <!-- Şifre sıfırlama (iki adımlı) -->
                                 <StackPanel Spacing="8" IsVisible="{Binding !FormYeni}">
-                                    <Button Classes="ikincil" Content="Şifreyi sıfırla" HorizontalAlignment="Left"
+                                    <Button Classes="ikincil" Content="{c:T 'Şifreyi sıfırla'}" HorizontalAlignment="Left"
                                             IsVisible="{Binding !SifreOnayiBekleniyor}" Command="{Binding SifreSifirlaIsteCommand}" />
                                     <Border Background="#FBE9E3" CornerRadius="10" Padding="12" IsVisible="{Binding SifreOnayiBekleniyor}">
                                         <StackPanel Spacing="8">
-                                            <TextBlock Text="Mevcut şifre geçersiz olacak ve yeni bir geçici şifre üretilecek. Emin misiniz?"
+                                            <TextBlock Text="{c:T 'Mevcut şifre geçersiz olacak ve yeni bir geçici şifre üretilecek. Emin misiniz?'}"
                                                        TextWrapping="Wrap" FontSize="13" Foreground="#8C3F21" />
                                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                                <Button Classes="birincil" Content="Evet, sıfırla" MinHeight="36"
+                                                <Button Classes="birincil" Content="{c:T 'Evet, sıfırla'}" MinHeight="36"
                                                         Command="{Binding SifreSifirlaCommand}" />
-                                                <Button Classes="ikincil" Content="Vazgeç" MinHeight="36"
+                                                <Button Classes="ikincil" Content="{c:T 'Vazgeç'}" MinHeight="36"
                                                         Command="{Binding SifreSifirlaVazgecCommand}" />
                                             </StackPanel>
                                         </StackPanel>
@@ -228,7 +236,7 @@
                         <!-- Seçili personelin son işlemleri -->
                         <Border Classes="kart" IsVisible="{Binding SonIslemVar}">
                             <StackPanel Spacing="10">
-                                <TextBlock Classes="altbaslik" Text="Son işlemleri" />
+                                <TextBlock Classes="altbaslik" Text="{c:T 'Son işlemleri'}" />
                                 <ItemsControl ItemsSource="{Binding PersonelSonIslemler}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate x:DataType="vm:GecmisGorunumu">
@@ -258,13 +266,13 @@
                             <TextBlock Classes="mesaj" Classes.hata="{Binding FiyatHatasi}" Text="{Binding FiyatMesaj}"
                                        VerticalAlignment="Center"
                                        IsVisible="{Binding FiyatMesaj, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-                            <Button Classes="baglanti" Content="Silmeyi geri al" IsVisible="{Binding SilmeGeriAlinabilir}"
+                            <Button Classes="baglanti" Content="{c:T 'Silmeyi geri al'}" IsVisible="{Binding SilmeGeriAlinabilir}"
                                     Command="{Binding SilmeyiGeriAlCommand}" />
                         </StackPanel>
-                        <Button Grid.Column="1" Classes="ikincil" Content="Değişiklikleri geri al"
-                                ToolTip.Tip="Henüz kaydedilmemiş fiyat değişikliklerini eski haline getirir"
+                        <Button Grid.Column="1" Classes="ikincil" Content="{c:T 'Değişiklikleri geri al'}"
+                                ToolTip.Tip="{c:T 'Henüz kaydedilmemiş fiyat değişikliklerini eski haline getirir'}"
                                 Command="{Binding FiyatlariGeriAlCommand}" />
-                        <Button Grid.Column="3" Classes="birincil" Content="Fiyatları kaydet" Command="{Binding FiyatlariKaydetCommand}" />
+                        <Button Grid.Column="3" Classes="birincil" Content="{c:T 'Fiyatları kaydet'}" Command="{Binding FiyatlariKaydetCommand}" />
                     </Grid>
                 </Border>
 
@@ -272,7 +280,7 @@
                     <StackPanel Spacing="16" Margin="0,0,8,0">
                         <Border Background="{DynamicResource AmberAcik}" CornerRadius="10" Padding="14,10">
                             <TextBlock Foreground="{DynamicResource Amber}" FontSize="13" TextWrapping="Wrap"
-                                       Text="Gecelik fiyat = taban fiyat × sezon katsayısı (Deluxe'te cuma-cumartesi +%10, Suit'te 3. kişi, Aile odasında 2'den fazla çocuk için ek ücret). Değişiklikler yalnızca yeni rezervasyonlara uygulanır; alınmış rezervasyonların fiyatı sabittir. Değişen alanlar sarı noktayla işaretlenir." />
+                                       Text="{c:T 'Gecelik fiyat = taban fiyat × sezon katsayısı (Deluxe’te cuma-cumartesi +%10, Suit’te 3. kişi, Aile odasında 2’den fazla çocuk için ek ücret). Değişiklikler yalnızca yeni rezervasyonlara uygulanır; alınmış rezervasyonların fiyatı sabittir. Değişen alanlar sarı noktayla işaretlenir.'}" />
                         </Border>
 
                         <Grid ColumnDefinitions="*,16,*">
@@ -280,7 +288,7 @@
                                 <!-- Oda tipleri -->
                                 <Border Classes="kart">
                                     <StackPanel Spacing="10">
-                                        <TextBlock Classes="altbaslik" Text="Oda tipleri · gecelik taban fiyat" />
+                                        <TextBlock Classes="altbaslik" Text="{c:T 'Oda tipleri · gecelik taban fiyat'}" />
                                         <ItemsControl ItemsSource="{Binding OdaTipiFiyatlari}">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate x:DataType="vm:FiyatSatiri">
@@ -302,9 +310,9 @@
                                 <!-- Sezonlar -->
                                 <Border Classes="kart">
                                     <StackPanel Spacing="10">
-                                        <TextBlock Classes="altbaslik" Text="Sezon katsayıları" />
+                                        <TextBlock Classes="altbaslik" Text="{c:T 'Sezon katsayıları'}" />
                                         <TextBlock Classes="kucuk" TextWrapping="Wrap"
-                                                   Text="Taban fiyat bu katsayıyla çarpılır. Ör: yaz ×1,40 → ₺6.800'lük Deluxe oda ₺9.520. Sezona girmeyen günlerde katsayı ×1,00'dır." />
+                                                   Text="{c:T 'Taban fiyat bu katsayıyla çarpılır. Ör: yaz ×1,40 → ₺6.800’lük Deluxe oda ₺9.520. Sezona girmeyen günlerde katsayı ×1,00’dır.'}" />
                                         <ItemsControl ItemsSource="{Binding SezonKatsayilari}">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate x:DataType="vm:FiyatSatiri">
@@ -317,16 +325,16 @@
                                                         <NumericUpDown Grid.Column="3" Value="{Binding Deger}" Minimum="0.5" Maximum="3"
                                                                        Increment="0.05" FormatString="0.00" />
                                                         <Button Grid.Column="5" Classes="ikincil" Content="✕" Width="34" MinHeight="34" Padding="0"
-                                                                FontSize="12" VerticalAlignment="Center" ToolTip.Tip="Sezonu sil"
+                                                                FontSize="12" VerticalAlignment="Center" ToolTip.Tip="{c:T 'Sezonu sil'}"
                                                                 Command="{Binding SilIsteCommand}" />
                                                         <!-- Silme (iki adımlı onay) -->
                                                         <StackPanel Grid.Row="1" Grid.ColumnSpan="6" Orientation="Horizontal" Spacing="8"
                                                                     Margin="0,6,0,0" IsVisible="{Binding SilOnayi}">
-                                                            <TextBlock Text="Bu sezon silinsin mi?" FontSize="12" Foreground="#8C3F21"
+                                                            <TextBlock Text="{c:T 'Bu sezon silinsin mi?'}" FontSize="12" Foreground="#8C3F21"
                                                                        VerticalAlignment="Center" />
-                                                            <Button Classes="birincil" Content="Sil" MinHeight="30" Padding="12,0"
+                                                            <Button Classes="birincil" Content="{c:T 'Sil'}" MinHeight="30" Padding="12,0"
                                                                     Command="{Binding SilCommand}" />
-                                                            <Button Classes="ikincil" Content="Vazgeç" MinHeight="30" Padding="12,0"
+                                                            <Button Classes="ikincil" Content="{c:T 'Vazgeç'}" MinHeight="30" Padding="12,0"
                                                                     Command="{Binding SilVazgecCommand}" />
                                                         </StackPanel>
                                                     </Grid>
@@ -337,17 +345,17 @@
                                         <!-- Yeni sezon -->
                                         <Border Background="{DynamicResource Krem}" CornerRadius="10" Padding="12" Margin="0,4,0,0">
                                             <StackPanel Spacing="8">
-                                                <TextBlock Text="Yeni sezon ekle" FontWeight="SemiBold" FontSize="13" />
-                                                <TextBox Text="{Binding YeniSezonAd}" Watermark="Sezon adı (ör. Bayram 2027)" />
+                                                <TextBlock Text="{c:T 'Yeni sezon ekle'}" FontWeight="SemiBold" FontSize="13" />
+                                                <TextBox Text="{Binding YeniSezonAd}" Watermark="{c:T 'Sezon adı (ör. Bayram 2027)'}" />
                                                 <Grid ColumnDefinitions="*,8,*,8,110">
-                                                    <CalendarDatePicker SelectedDate="{Binding YeniSezonBaslangic}" Watermark="Başlangıç"
+                                                    <CalendarDatePicker SelectedDate="{Binding YeniSezonBaslangic}" Watermark="{c:T 'Başlangıç'}"
                                                                         HorizontalAlignment="Stretch" />
-                                                    <CalendarDatePicker Grid.Column="2" SelectedDate="{Binding YeniSezonBitis}" Watermark="Bitiş"
+                                                    <CalendarDatePicker Grid.Column="2" SelectedDate="{Binding YeniSezonBitis}" Watermark="{c:T 'Bitiş'}"
                                                                         HorizontalAlignment="Stretch" />
                                                     <NumericUpDown Grid.Column="4" Value="{Binding YeniSezonCarpan}" Minimum="0.5" Maximum="3"
-                                                                   Increment="0.05" FormatString="0.00" ToolTip.Tip="Katsayı" />
+                                                                   Increment="0.05" FormatString="0.00" ToolTip.Tip="{c:T 'Katsayı'}" />
                                                 </Grid>
-                                                <Button Classes="ikincil" Content="+ Sezonu ekle" HorizontalAlignment="Left"
+                                                <Button Classes="ikincil" Content="{c:T '+ Sezonu ekle'}" HorizontalAlignment="Left"
                                                         Command="{Binding SezonEkleCommand}" />
                                             </StackPanel>
                                         </Border>
@@ -358,9 +366,9 @@
                             <!-- Ekstra hizmetler -->
                             <Border Grid.Column="2" Classes="kart" VerticalAlignment="Top">
                                 <StackPanel Spacing="10">
-                                    <TextBlock Classes="altbaslik" Text="Ekstra hizmetler" />
+                                    <TextBlock Classes="altbaslik" Text="{c:T 'Ekstra hizmetler'}" />
                                     <TextBlock Classes="kucuk" TextWrapping="Wrap"
-                                               Text="Satıştan kaldırılan hizmet folyoda ve misafir uygulamasında görünmez; geçmiş satışlar etkilenmez." />
+                                               Text="{c:T 'Satıştan kaldırılan hizmet folyoda ve misafir uygulamasında görünmez; geçmiş satışlar etkilenmez.'}" />
                                     <ItemsControl ItemsSource="{Binding EkstraFiyatlari}">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate x:DataType="vm:EkstraFiyatSatiri">
@@ -372,19 +380,19 @@
                                                     <Ellipse Grid.Column="1" Classes="degisti" IsVisible="{Binding Degisti}" />
                                                     <NumericUpDown Grid.Column="3" Value="{Binding Fiyat}" Minimum="0" Maximum="100000"
                                                                    Increment="50" FormatString="N0" />
-                                                    <CheckBox Grid.Column="5" IsChecked="{Binding Aktif}" Content="Satışta"
+                                                    <CheckBox Grid.Column="5" IsChecked="{Binding Aktif}" Content="{c:T 'Satışta'}"
                                                               VerticalAlignment="Center" />
                                                     <Button Grid.Column="7" Classes="ikincil" Content="✕" Width="34" MinHeight="34" Padding="0"
-                                                            FontSize="12" VerticalAlignment="Center" ToolTip.Tip="Hizmeti sil"
+                                                            FontSize="12" VerticalAlignment="Center" ToolTip.Tip="{c:T 'Hizmeti sil'}"
                                                             Command="{Binding SilIsteCommand}" />
                                                     <!-- Silme (iki adımlı onay) -->
                                                     <StackPanel Grid.Row="1" Grid.ColumnSpan="8" Orientation="Horizontal" Spacing="8"
                                                                 Margin="0,6,0,0" IsVisible="{Binding SilOnayi}">
-                                                        <TextBlock Text="Bu hizmet silinsin mi?" FontSize="12" Foreground="#8C3F21"
+                                                        <TextBlock Text="{c:T 'Bu hizmet silinsin mi?'}" FontSize="12" Foreground="#8C3F21"
                                                                    VerticalAlignment="Center" />
-                                                        <Button Classes="birincil" Content="Sil" MinHeight="30" Padding="12,0"
+                                                        <Button Classes="birincil" Content="{c:T 'Sil'}" MinHeight="30" Padding="12,0"
                                                                 Command="{Binding SilCommand}" />
-                                                        <Button Classes="ikincil" Content="Vazgeç" MinHeight="30" Padding="12,0"
+                                                        <Button Classes="ikincil" Content="{c:T 'Vazgeç'}" MinHeight="30" Padding="12,0"
                                                                 Command="{Binding SilVazgecCommand}" />
                                                     </StackPanel>
                                                 </Grid>
@@ -395,19 +403,25 @@
                                     <!-- Yeni hizmet -->
                                     <Border Background="{DynamicResource Krem}" CornerRadius="10" Padding="12" Margin="0,4,0,0">
                                         <StackPanel Spacing="8">
-                                            <TextBlock Text="Yeni ekstra hizmet ekle" FontWeight="SemiBold" FontSize="13" />
-                                            <TextBox Text="{Binding YeniHizmetAd}" Watermark="Hizmet adı (ör. Tekne turu, yarım gün)" />
+                                            <TextBlock Text="{c:T 'Yeni ekstra hizmet ekle'}" FontWeight="SemiBold" FontSize="13" />
+                                            <TextBox Text="{Binding YeniHizmetAd}" Watermark="{c:T 'Hizmet adı (ör. Tekne turu, yarım gün)'}" />
                                             <Grid ColumnDefinitions="*,8,130">
                                                 <ComboBox ItemsSource="{Binding KategoriSecenekleri}" SelectedItem="{Binding YeniHizmetKategori}"
                                                           HorizontalAlignment="Stretch" MinHeight="44" VerticalContentAlignment="Center"
-                                                          CornerRadius="10" />
+                                                          CornerRadius="10">
+                                                    <ComboBox.ItemTemplate>
+                                                        <DataTemplate x:DataType="sys:String">
+                                                            <TextBlock Text="{Binding Converter={x:Static c:Cevir.Metin}}" />
+                                                        </DataTemplate>
+                                                    </ComboBox.ItemTemplate>
+                                                </ComboBox>
                                                 <NumericUpDown Grid.Column="2" Value="{Binding YeniHizmetFiyat}" Minimum="0" Maximum="100000"
-                                                               Increment="50" FormatString="N0" ToolTip.Tip="Fiyat (₺)" />
+                                                               Increment="50" FormatString="N0" ToolTip.Tip="{c:T 'Fiyat (₺)'}" />
                                             </Grid>
-                                            <Button Classes="ikincil" Content="+ Hizmeti ekle" HorizontalAlignment="Left"
+                                            <Button Classes="ikincil" Content="{c:T '+ Hizmeti ekle'}" HorizontalAlignment="Left"
                                                     Command="{Binding HizmetEkleCommand}" />
                                             <TextBlock Classes="kucuk" TextWrapping="Wrap"
-                                                       Text="Daha önce satılmış bir hizmet silinemez (geçmiş faturalarda yer alır); onun yerine satıştan kaldırın." />
+                                                       Text="{c:T 'Daha önce satılmış bir hizmet silinemez (geçmiş faturalarda yer alır); onun yerine satıştan kaldırın.'}" />
                                         </StackPanel>
                                     </Border>
                                 </StackPanel>
@@ -424,21 +438,21 @@
                               HorizontalAlignment="Stretch" MinHeight="46" VerticalContentAlignment="Center" CornerRadius="10" />
                     <ComboBox Grid.Column="2" ItemsSource="{Binding TurSecenekleri}" SelectedItem="{Binding SeciliTur}"
                               HorizontalAlignment="Stretch" MinHeight="46" VerticalContentAlignment="Center" CornerRadius="10" />
-                    <TextBox Grid.Column="4" Text="{Binding GecmisArama}" Watermark="Rezervasyon no, oda, misafir adı…">
+                    <TextBox Grid.Column="4" Text="{Binding GecmisArama}" Watermark="{c:T 'Rezervasyon no, oda, misafir adı…'}">
                         <TextBox.KeyBindings>
                             <KeyBinding Gesture="Enter" Command="{Binding GecmisYukleCommand}" />
                         </TextBox.KeyBindings>
                     </TextBox>
-                    <Button Grid.Column="6" Classes="ikincil" Content="Ara" Command="{Binding GecmisYukleCommand}" />
+                    <Button Grid.Column="6" Classes="ikincil" Content="{c:T 'Ara'}" Command="{Binding GecmisYukleCommand}" />
                     <Border Grid.Column="8" Background="{DynamicResource Kum}" CornerRadius="12" Padding="4">
                         <StackPanel Orientation="Horizontal" Spacing="4">
-                            <Button Classes="sekme" Classes.secili="{Binding Gun1}" Content="Bugün" MinHeight="36"
+                            <Button Classes="sekme" Classes.secili="{Binding Gun1}" Content="{c:T 'Bugün'}" MinHeight="36"
                                     Command="{Binding GunSecCommand}" CommandParameter="1" />
-                            <Button Classes="sekme" Classes.secili="{Binding Gun7}" Content="7 gün" MinHeight="36"
+                            <Button Classes="sekme" Classes.secili="{Binding Gun7}" Content="{c:T '7 gün'}" MinHeight="36"
                                     Command="{Binding GunSecCommand}" CommandParameter="7" />
-                            <Button Classes="sekme" Classes.secili="{Binding Gun30}" Content="30 gün" MinHeight="36"
+                            <Button Classes="sekme" Classes.secili="{Binding Gun30}" Content="{c:T '30 gün'}" MinHeight="36"
                                     Command="{Binding GunSecCommand}" CommandParameter="30" />
-                            <Button Classes="sekme" Classes.secili="{Binding Gun90}" Content="90 gün" MinHeight="36"
+                            <Button Classes="sekme" Classes.secili="{Binding Gun90}" Content="{c:T '90 gün'}" MinHeight="36"
                                     Command="{Binding GunSecCommand}" CommandParameter="90" />
                         </StackPanel>
                     </Border>
@@ -451,13 +465,13 @@
                 <Border Classes="kart" Padding="8">
                     <DockPanel>
                         <Grid DockPanel.Dock="Top" ColumnDefinitions="90,200,130,*" Margin="12,6,12,8">
-                            <TextBlock Classes="kucuk" Text="Zaman" />
-                            <TextBlock Grid.Column="1" Classes="kucuk" Text="Kim" />
-                            <TextBlock Grid.Column="2" Classes="kucuk" Text="İşlem" />
-                            <TextBlock Grid.Column="3" Classes="kucuk" Text="Ayrıntı" />
+                            <TextBlock Classes="kucuk" Text="{c:T 'Zaman'}" />
+                            <TextBlock Grid.Column="1" Classes="kucuk" Text="{c:T 'Kim'}" />
+                            <TextBlock Grid.Column="2" Classes="kucuk" Text="{c:T 'İşlem'}" />
+                            <TextBlock Grid.Column="3" Classes="kucuk" Text="{c:T 'Ayrıntı'}" />
                         </Grid>
                         <TextBlock DockPanel.Dock="Top" Classes="soluk" Margin="12" IsVisible="{Binding GecmisBos}"
-                                   Text="Bu filtreye uygun işlem bulunamadı." />
+                                   Text="{c:T 'Bu filtreye uygun işlem bulunamadı.'}" />
                         <ScrollViewer>
                             <ItemsControl ItemsSource="{Binding GecmisSatirlari}">
                                 <ItemsControl.ItemTemplate>

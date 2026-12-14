@@ -73,13 +73,13 @@ public class AsistanServisi
     public async Task<string> SorAsync(string soru, IProgress<string>? durum = null, CancellationToken iptal = default)
     {
         if (!Hazir)
-            throw new AsistanHatasi("Sole için API anahtarı girilmemiş. appsettings.json dosyasında \"YapayZeka\" → \"ApiAnahtari\" alanına Google AI Studio'dan aldığınız Gemini anahtarını yazın.");
+            throw new AsistanHatasi(Dil.T("Sole için API anahtarı girilmemiş. appsettings.json dosyasında \"YapayZeka\" → \"ApiAnahtari\" alanına Google AI Studio'dan aldığınız Gemini anahtarını yazın."));
 
         _gecmis.Add(new JsonObject { ["role"] = "user", ["content"] = soru });
 
         for (int adim = 0; adim < AzamiAdim; adim++)
         {
-            durum?.Report(adim == 0 ? "Sole soruyu düşünüyor…" : "Sole yanıtı hazırlıyor…");
+            durum?.Report(adim == 0 ? Dil.T("Sole soruyu düşünüyor…") : Dil.T("Sole yanıtı hazırlıyor…"));
             var mesaj = await IstekGonderAsync(iptal);
 
             if (mesaj["tool_calls"] is JsonArray cagrilar && cagrilar.Count > 0)
@@ -127,13 +127,13 @@ public class AsistanServisi
                 _ => ""
             };
             cevap = cevap.Replace("**", "").Trim();
-            if (cevap.Length == 0) cevap = "Bu soruya bir yanıt oluşturamadım. Farklı bir şekilde sorar mısınız?";
+            if (cevap.Length == 0) cevap = Dil.T("Bu soruya bir yanıt oluşturamadım. Farklı bir şekilde sorar mısınız?");
 
             _gecmis.Add(new JsonObject { ["role"] = "assistant", ["content"] = cevap });
             return cevap;
         }
 
-        return "Bu soruyu yanıtlamak çok fazla adım gerektirdi. Soruyu biraz daha basit sorar mısınız?";
+        return Dil.T("Bu soruyu yanıtlamak çok fazla adım gerektirdi. Soruyu biraz daha basit sorar mısınız?");
     }
 
     /// <summary>
@@ -163,7 +163,7 @@ public class AsistanServisi
             }
         }
 
-        throw sonHata ?? new AsistanHatasi("Yapay zekaya ulaşılamadı.");
+        throw sonHata ?? new AsistanHatasi(Dil.T("Yapay zekaya ulaşılamadı."));
     }
 
     /// <summary>Tekrar denenebilecek hatalar (sunucu yoğun, zaman aşımı).</summary>
@@ -203,12 +203,12 @@ public class AsistanServisi
         catch (HttpRequestException)
         {
             throw new AsistanHatasi(Ollama
-                ? "Ollama'ya bağlanılamadı. Ollama uygulamasının açık olduğundan ve modelin indirildiğinden emin olun (Terminal: ollama pull " + Model + ")."
-                : "Gemini'ye bağlanılamadı. İnternet bağlantınızı kontrol edin.");
+                ? Dil.T("Ollama'ya bağlanılamadı. Ollama uygulamasının açık olduğundan ve modelin indirildiğinden emin olun (Terminal: ollama pull ") + Model + ")."
+                : Dil.T("Gemini'ye bağlanılamadı. İnternet bağlantınızı kontrol edin."));
         }
         catch (OperationCanceledException) when (!iptal.IsCancellationRequested)
         {
-            throw new GeciciHata("Yapay zeka çok geç yanıt verdi (zaman aşımı). Biraz sonra tekrar deneyin.");
+            throw new GeciciHata(Dil.T("Yapay zeka çok geç yanıt verdi (zaman aşımı). Biraz sonra tekrar deneyin."));
         }
 
         using (yanit)
@@ -219,15 +219,15 @@ public class AsistanServisi
                 || (yanit.StatusCode == HttpStatusCode.NotFound && !Ollama && model != Model))
             {
                 throw new GeciciHata(yanit.StatusCode == HttpStatusCode.TooManyRequests
-                    ? "Ücretsiz kullanım limitine ulaşıldı. Bir dakika bekleyip tekrar deneyin."
-                    : "Google'ın yapay zeka sunucuları şu an çok yoğun. Birkaç dakika sonra tekrar deneyin.");
+                    ? Dil.T("Ücretsiz kullanım limitine ulaşıldı. Bir dakika bekleyip tekrar deneyin.")
+                    : Dil.T("Google'ın yapay zeka sunucuları şu an çok yoğun. Birkaç dakika sonra tekrar deneyin."));
             }
             if (!yanit.IsSuccessStatusCode)
                 throw new AsistanHatasi(HataAciklamasi(yanit.StatusCode, metin));
 
             var json = JsonNode.Parse(metin);
             var mesaj = json?["choices"]?[0]?["message"];
-            return mesaj ?? throw new AsistanHatasi("Yapay zekadan beklenmeyen bir yanıt geldi.");
+            return mesaj ?? throw new AsistanHatasi(Dil.T("Yapay zekadan beklenmeyen bir yanıt geldi."));
         }
     }
 
@@ -246,16 +246,23 @@ public class AsistanServisi
         return kod switch
         {
             HttpStatusCode.BadRequest when govde.Contains("API key", StringComparison.OrdinalIgnoreCase)
-                => "API anahtarı geçersiz. appsettings.json içindeki ApiAnahtari değerini kontrol edin.",
+                => Dil.T("API anahtarı geçersiz. appsettings.json içindeki ApiAnahtari değerini kontrol edin."),
             HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden
-                => $"API anahtarı reddedildi ({(int)kod}). Google'ın mesajı: {ayrinti}",
+                => Dil.F("API anahtarı reddedildi ({0}). Google'ın mesajı: {1}", (int)kod, ayrinti),
             HttpStatusCode.NotFound
-                => $"\"{Model}\" modeli bulunamadı. appsettings.json içine geçerli bir \"Model\" adı yazın.",
+                => Dil.F("\"{0}\" modeli bulunamadı. appsettings.json içine geçerli bir \"Model\" adı yazın.", Model),
             HttpStatusCode.TooManyRequests
-                => "Ücretsiz kullanım limitine ulaşıldı. Bir dakika bekleyip tekrar deneyin.",
-            _ => $"Yapay zeka hatası ({(int)kod}): {ayrinti}"
+                => Dil.T("Ücretsiz kullanım limitine ulaşıldı. Bir dakika bekleyip tekrar deneyin."),
+            _ => Dil.F("Yapay zeka hatası ({0}): {1}", (int)kod, ayrinti)
         };
     }
+
+    /// <summary>Uygulama İngilizceyse Sole de İngilizce yanıtlar; araçların Türkçe döndürdüğü adları çevirir.</summary>
+    private static string IngilizceKurali() => Dil.Ingilizce
+        ? "- ÖNEMLİ: Kullanıcı uygulamayı İngilizce kullanıyor. Yanıtını HER ZAMAN İngilizce yaz (IMPORTANT: always reply in English). " +
+          "Araçlar Türkçe sonuç döndürür; oda adlarını, hizmet adlarını ve diğer ayrıntıları İngilizceye çevir. " +
+          "Tutarları ₺6,800 biçiminde (virgüllü binlik ayırıcıyla) yaz."
+        : "";
 
     private static string KonsiyerjMesaji()
     {
@@ -266,7 +273,7 @@ public class AsistanServisi
             Otelin misafiri {ad} ile konuşuyorsun. Bugünün tarihi: {bugun:yyyy-MM-dd} ({bugun.ToString("dddd", Bicimler.Tr)}).
 
             Kurallar:
-            - Her zaman Türkçe, sıcak, misafirperver ve kısa yanıt ver (en fazla 8 satır). Gerekirse • ile liste yap; markdown kullanma.
+            - Her zaman {(Dil.Ingilizce ? "İngilizce" : "Türkçe")}, sıcak, misafirperver ve kısa yanıt ver (en fazla 8 satır). Gerekirse • ile liste yap; markdown kullanma.
             - Otel kuralları, saatler, hizmetler ve fiyatlar için mutlaka otel_bilgisi veya ekstra_hizmetler aracını kullan; bilgi uydurma.
             - Müsaitlik sorularında uygun_odalari_bul aracını kullan. Tarihleri YYYY-AA-GG biçiminde ver; "bu hafta sonu" Cuma girişi Pazar çıkışıdır.
             - Misafirin kendi rezervasyonları için rezervasyonlarim, geç çıkış soruları için gec_cikis_kontrol aracını kullan.
@@ -277,6 +284,7 @@ public class AsistanServisi
             {(Oturum.Kullanici is null
                 ? "- Bu kişi henüz giriş yapmamış bir ziyaretçi: rezervasyonlarına bakamazsın. Oda ve fiyat sorularını yanıtla; rezervasyon için sağ üstteki \"Giriş Yap\" ya da \"Hesap Oluştur\" düğmesini öner."
                 : "")}
+            {IngilizceKurali()}
             """;
     }
 
@@ -290,7 +298,7 @@ public class AsistanServisi
             Bugünün tarihi: {bugun:yyyy-MM-dd} ({bugun.ToString("dddd", Bicimler.Tr)}).
 
             Kurallar:
-            - Her zaman Türkçe, kısa, net ve samimi ama profesyonel yanıt ver.
+            - Her zaman {(Dil.Ingilizce ? "İngilizce" : "Türkçe")}, kısa, net ve samimi ama profesyonel yanıt ver.
             - Otelle ilgili sayısal veya güncel her bilgi için mutlaka araçları kullan. Araç sonucunda olmayan bir bilgiyi asla uydurma.
             - Araçlara tarihleri YYYY-AA-GG biçiminde ver. "yarın", "bu hafta sonu" (Cuma girişi, Pazar çıkışı), "gelecek ay" gibi ifadeleri bugünün tarihine göre hesapla.
             - Tutarları Türk lirası olarak binlik ayırıcıyla yaz (örnek: ₺12.400). Oda fiyatları KDV hariçtir; faturalarda %10 KDV vardır.
@@ -298,6 +306,7 @@ public class AsistanServisi
             - Sen rezervasyon oluşturamaz, değiştiremez veya iptal edemezsin. Böyle bir istek gelirse uygun odayı bulup "Yeni Rezervasyon" sihirbazını veya Rezervasyonlar ekranını kullanmalarını öner.
             - Misafirlerin kimlik numarası gibi hassas bilgilerini yanıtlarında tekrar etme.
             - Otel dışı konularda kibarca otelle ilgili nasıl yardımcı olabileceğini söyle.
+            {IngilizceKurali()}
             """;
     }
 }

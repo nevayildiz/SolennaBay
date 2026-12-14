@@ -58,8 +58,8 @@ public partial class RezervasyonlarViewModel : ViewModelBase
 
             SonucYok = Satirlar.Count == 0;
             Ozet = string.IsNullOrWhiteSpace(Arama) && DurumFiltresi is null
-                ? $"Geçen haftadan itibaren {Satirlar.Count} rezervasyon (en fazla 200)"
-                : $"{Satirlar.Count} sonuç";
+                ? Dil.F("Geçen haftadan itibaren {0} rezervasyon (en fazla 200)", Satirlar.Count)
+                : Dil.F("{0} sonuç", Satirlar.Count);
 
             var tekrar = Satirlar.FirstOrDefault(s => s.Id == seciliId);
             if (tekrar is not null)
@@ -70,7 +70,7 @@ public partial class RezervasyonlarViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            HataMesaji = "Rezervasyonlar yüklenemedi: " + ex.Message;
+            HataMesaji = Dil.T("Rezervasyonlar yüklenemedi: ") + ex.Message;
         }
         finally
         {

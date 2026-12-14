@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:SolennaBay.Ceviri"
              xmlns:vm="using:SolennaBay.ViewModels"
              xmlns:v="using:SolennaBay.Views"
              x:Class="SolennaBay.Views.MisafirKabukView"
@@ -39,21 +40,22 @@
                 <v:Logo Boyut="38" Foreground="{DynamicResource Metin}" VerticalAlignment="Center" />
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="28" HorizontalAlignment="Center">
-                    <Button Classes="ustmenu" Classes.aktif="{Binding AnaSayfaAktif}" Content="Ana Sayfa"
+                    <Button Classes="ustmenu" Classes.aktif="{Binding AnaSayfaAktif}" Content="{c:T 'Ana Sayfa'}"
                             Command="{Binding AnaSayfaGitCommand}" />
-                    <Button Classes="ustmenu" Classes.aktif="{Binding OdalarAktif}" Content="Odalar"
+                    <Button Classes="ustmenu" Classes.aktif="{Binding OdalarAktif}" Content="{c:T 'Odalar'}"
                             Command="{Binding OdalarGitCommand}" />
-                    <Button Classes="ustmenu" Classes.aktif="{Binding RezervasyonlarimAktif}" Content="Rezervasyonlarım"
+                    <Button Classes="ustmenu" Classes.aktif="{Binding RezervasyonlarimAktif}" Content="{c:T 'Rezervasyonlarım'}"
                             Command="{Binding RezervasyonlarimGitCommand}" IsVisible="{Binding UyeMi}" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <v:DilSecici VerticalAlignment="Center" />
                     <Button Classes="birincil" Command="{Binding SoleAcKapatCommand}" MinHeight="38"
                             Background="{DynamicResource Bal}" Foreground="{DynamicResource Espresso}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <PathIcon Width="13" Height="13" Foreground="#2E2420"
                                       Data="F1 M12,2L14.5,9.5L22,12L14.5,14.5L12,22L9.5,14.5L2,12L9.5,9.5Z" />
-                            <TextBlock Text="Sole'ye sorun" VerticalAlignment="Center" />
+                            <TextBlock Text="{c:T 'Sole’ye sorun'}" VerticalAlignment="Center" />
                         </StackPanel>
                     </Button>
                     <!-- Üye -->
@@ -63,12 +65,12 @@
                                    HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <TextBlock Text="{Binding Selamlama}" VerticalAlignment="Center" IsVisible="{Binding UyeMi}" />
-                    <Button Classes="ikincil" Content="Çıkış" MinHeight="36" Padding="14,0" Command="{Binding CikisYapCommand}"
+                    <Button Classes="ikincil" Content="{c:T 'Çıkış Yap'}" MinHeight="36" Padding="14,0" Command="{Binding CikisYapCommand}"
                             IsVisible="{Binding UyeMi}" />
                     <!-- Ziyaretçi -->
-                    <Button Classes="ikincil" Content="Giriş Yap" MinHeight="38" Padding="16,0" Command="{Binding GirisYapCommand}"
+                    <Button Classes="ikincil" Content="{c:T 'Giriş Yap'}" MinHeight="38" Padding="16,0" Command="{Binding GirisYapCommand}"
                             IsVisible="{Binding ZiyaretciMi}" />
-                    <Button Classes="birincil" Content="Hesap Oluştur" MinHeight="38" Padding="16,0"
+                    <Button Classes="birincil" Content="{c:T 'Hesap Oluştur'}" MinHeight="38" Padding="16,0"
                             Command="{Binding HesapOlusturCommand}" IsVisible="{Binding ZiyaretciMi}" />
                 </StackPanel>
             </Grid>
@@ -77,7 +79,7 @@
         <!-- Ziyaretçi bilgi şeridi -->
         <Border DockPanel.Dock="Top" Background="{DynamicResource AmberAcik}" Padding="40,9" IsVisible="{Binding ZiyaretciMi}">
             <TextBlock Foreground="{DynamicResource Amber}" FontSize="13" TextWrapping="Wrap" HorizontalAlignment="Center"
-                       Text="Giriş yapmadan odaları, fiyatları ve müsaitliği inceleyebilirsiniz. Rezervasyon için giriş yapmanız ya da hesap oluşturmanız yeterli." />
+                       Text="{c:T 'Giriş yapmadan odaları, fiyatları ve müsaitliği inceleyebilirsiniz. Rezervasyon için giriş yapmanız ya da hesap oluşturmanız yeterli.'}" />
         </Border>
 
         <!-- ===== İçerik + Sole çekmecesi ===== -->
@@ -89,7 +91,7 @@
                     <v:SoleView DataContext="{Binding Sole}" />
                 </Border>
                 <Button HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,18,14,0" Classes="koyu"
-                        Width="32" MinHeight="32" Padding="0" Content="✕" FontSize="14" ToolTip.Tip="Kapat"
+                        Width="32" MinHeight="32" Padding="0" Content="✕" FontSize="14" ToolTip.Tip="{c:T 'Kapat'}"
                         Command="{Binding SoleAcKapatCommand}" />
             </Panel>
         </Panel>

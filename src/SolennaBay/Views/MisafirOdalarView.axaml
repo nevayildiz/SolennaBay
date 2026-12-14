@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:SolennaBay.Ceviri"
              xmlns:vm="using:SolennaBay.ViewModels"
              xmlns:sys="using:System"
              x:Class="SolennaBay.Views.MisafirOdalarView"
@@ -11,18 +12,18 @@
             <!-- ===== Başlık + adımlar ===== -->
             <Grid ColumnDefinitions="*,Auto">
                 <StackPanel Spacing="4">
-                    <TextBlock Classes="baslik" Text="Uygun Odalar" />
+                    <TextBlock Classes="baslik" Text="{c:T 'Uygun Odalar'}" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <TextBlock Classes="soluk" FontSize="14" Text="{Binding AramaOzeti}" VerticalAlignment="Center" />
-                        <Button Classes="ikincil" Content="Değiştir" MinHeight="30" Padding="12,0" FontSize="12"
+                        <Button Classes="ikincil" Content="{c:T 'Değiştir'}" MinHeight="30" Padding="12,0" FontSize="12"
                                 Command="{Binding AramayiDegistirCommand}" />
                     </StackPanel>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                    <Border Classes="adim aktif"><TextBlock Text="1 · Oda Seçimi" FontSize="13" FontWeight="SemiBold" /></Border>
-                    <Border Classes="adim"><TextBlock Text="2 · Bilgiler" FontSize="13" /></Border>
-                    <Border Classes="adim"><TextBlock Text="3 · Ödeme" FontSize="13" /></Border>
-                    <Border Classes="adim"><TextBlock Text="4 · Onay" FontSize="13" /></Border>
+                    <Border Classes="adim aktif"><TextBlock Text="{c:T '1 · Oda Seçimi'}" FontSize="13" FontWeight="SemiBold" /></Border>
+                    <Border Classes="adim"><TextBlock Text="{c:T '2 · Bilgiler'}" FontSize="13" /></Border>
+                    <Border Classes="adim"><TextBlock Text="{c:T '3 · Ödeme'}" FontSize="13" /></Border>
+                    <Border Classes="adim"><TextBlock Text="{c:T '4 · Onay'}" FontSize="13" /></Border>
                 </StackPanel>
             </Grid>
 
@@ -38,10 +39,10 @@
                 <StackPanel Spacing="16" VerticalAlignment="Top">
                     <Border Classes="kart">
                         <StackPanel Spacing="12">
-                            <TextBlock Classes="altbaslik" Text="Filtrele" />
-                            <CheckBox Content="Deniz manzarası" IsChecked="{Binding SadeceDeniz}" />
-                            <CheckBox Content="Balkonlu" IsChecked="{Binding SadeceBalkonlu}" />
-                            <CheckBox Content="Kahvaltı dahil" IsChecked="{Binding SadeceKahvaltili}" />
+                            <TextBlock Classes="altbaslik" Text="{c:T 'Filtrele'}" />
+                            <CheckBox Content="{c:T 'Deniz manzarası'}" IsChecked="{Binding SadeceDeniz}" />
+                            <CheckBox Content="{c:T 'Balkonlu'}" IsChecked="{Binding SadeceBalkonlu}" />
+                            <CheckBox Content="{c:T 'Kahvaltı dahil'}" IsChecked="{Binding SadeceKahvaltili}" />
                         </StackPanel>
                     </Border>
 
@@ -51,7 +52,7 @@
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <PathIcon Width="14" Height="14" Foreground="#A94F2C"
                                           Data="F1 M12,2L14.5,9.5L22,12L14.5,14.5L12,22L9.5,14.5L2,12L9.5,9.5Z" />
-                                <TextBlock Text="Sole'nin önerisi" FontWeight="Bold" FontSize="13" Foreground="#8C3F21" />
+                                <TextBlock Text="{c:T 'Sole’nin önerisi'}" FontWeight="Bold" FontSize="13" Foreground="#8C3F21" />
                             </StackPanel>
                             <TextBlock Text="{Binding Oneri}" TextWrapping="Wrap" FontSize="13" LineHeight="19" />
                         </StackPanel>
@@ -59,9 +60,9 @@
 
                     <Border Classes="kart">
                         <StackPanel Spacing="6">
-                            <TextBlock Text="Esnek iptal" FontWeight="SemiBold" FontSize="13" />
+                            <TextBlock Text="{c:T 'Esnek iptal'}" FontWeight="SemiBold" FontSize="13" />
                             <TextBlock Classes="soluk" TextWrapping="Wrap"
-                                       Text="Girişinize 2 gün kalana kadar Rezervasyonlarım sayfasından ücretsiz iptal edebilirsiniz." />
+                                       Text="{c:T 'Girişinize 2 gün kalana kadar Rezervasyonlarım sayfasından ücretsiz iptal edebilirsiniz.'}" />
                         </StackPanel>
                     </Border>
                 </StackPanel>
@@ -70,9 +71,9 @@
                 <StackPanel Grid.Column="2" Spacing="16">
                     <Border Classes="kart" IsVisible="{Binding SonucYok}">
                         <StackPanel Spacing="6">
-                            <TextBlock Classes="altbaslik" Text="Uygun oda bulunamadı" />
+                            <TextBlock Classes="altbaslik" Text="{c:T 'Uygun oda bulunamadı'}" />
                             <TextBlock Classes="soluk" FontSize="14" TextWrapping="Wrap"
-                                       Text="Bu tarihlerde aradığınız özelliklerde boş oda yok. Filtreleri kaldırmayı veya farklı tarihleri denemeyi önerebiliriz." />
+                                       Text="{c:T 'Bu tarihlerde aradığınız özelliklerde boş oda yok. Filtreleri kaldırmayı veya farklı tarihleri denemeyi önerebiliriz.'}" />
                         </StackPanel>
                     </Border>
 
@@ -114,12 +115,12 @@
                                                 <ItemsControl.ItemTemplate>
                                                     <DataTemplate x:DataType="sys:String">
                                                         <Border Background="#F1E8DC" CornerRadius="12" Padding="10,4" Margin="0,0,6,6">
-                                                            <TextBlock Text="{Binding}" FontSize="12" Foreground="#5A4B42" />
+                                                            <TextBlock Text="{Binding Converter={x:Static c:Cevir.Metin}}" FontSize="12" Foreground="#5A4B42" />
                                                         </Border>
                                                     </DataTemplate>
                                                 </ItemsControl.ItemTemplate>
                                             </ItemsControl>
-                                            <TextBlock Text="✓ Girişe 2 gün kalana kadar ücretsiz iptal" FontSize="12"
+                                            <TextBlock Text="{c:T '✓ Girişe 2 gün kalana kadar ücretsiz iptal'}" FontSize="12"
                                                        FontWeight="SemiBold" Foreground="#55612F" />
                                         </StackPanel>
 
@@ -128,10 +129,10 @@
                                             <TextBlock Text="{Binding ToplamMetni}" FontSize="24" FontWeight="Bold"
                                                        HorizontalAlignment="Right" />
                                             <TextBlock Classes="soluk" Text="{Binding GecelikMetni}" HorizontalAlignment="Right" />
-                                            <TextBlock Text="KDV hariç" FontSize="11" Foreground="#6E625A" HorizontalAlignment="Right" />
+                                            <TextBlock Text="{c:T 'KDV hariç'}" FontSize="11" Foreground="#6E625A" HorizontalAlignment="Right" />
                                             <TextBlock Text="{Binding KalanMetni}" FontSize="12" Foreground="#55612F"
                                                        HorizontalAlignment="Right" Margin="0,4,0,8" />
-                                            <Button Classes="birincil" Content="Bu Odayı Seç" Command="{Binding SecCommand}" />
+                                            <Button Classes="birincil" Content="{c:T 'Bu Odayı Seç'}" Command="{Binding SecCommand}" />
                                         </StackPanel>
                                     </Grid>
                                 </Border>

@@ -35,11 +35,11 @@ public class AyarServisi
         List<FiyatDegisikligi> odaTipleri, List<FiyatDegisikligi> sezonlar, List<EkstraDegisikligi> ekstralar)
     {
         if (odaTipleri.Any(d => d.YeniDeger < 500 || d.YeniDeger > 200_000))
-            throw new IsKuraliHatasi("Oda taban fiyatı ₺500 ile ₺200.000 arasında olmalı.");
+            throw new IsKuraliHatasi(Dil.T("Oda taban fiyatı ₺500 ile ₺200.000 arasında olmalı."));
         if (sezonlar.Any(d => d.YeniDeger < 0.5m || d.YeniDeger > 3m))
-            throw new IsKuraliHatasi("Sezon katsayısı 0,50 ile 3,00 arasında olmalı.");
+            throw new IsKuraliHatasi(Dil.T("Sezon katsayısı 0,50 ile 3,00 arasında olmalı."));
         if (ekstralar.Any(d => d.Fiyat < 0 || d.Fiyat > 100_000))
-            throw new IsKuraliHatasi("Ekstra hizmet fiyatı ₺0 ile ₺100.000 arasında olmalı.");
+            throw new IsKuraliHatasi(Dil.T("Ekstra hizmet fiyatı ₺0 ile ₺100.000 arasında olmalı."));
 
         await using var db = new OtelDbContext();
         int sayi = 0;
@@ -92,14 +92,14 @@ public class AyarServisi
         int? odaTipiId = null, bool geriYukleme = false)
     {
         ad = ad.Trim();
-        if (ad.Length < 2) throw new IsKuraliHatasi("Sezon adı girin. Ör: Bayram 2027");
-        if (bitis < baslangic) throw new IsKuraliHatasi("Sezonun bitiş tarihi başlangıçtan önce olamaz.");
-        if (carpan < 0.5m || carpan > 3m) throw new IsKuraliHatasi("Sezon katsayısı 0,50 ile 3,00 arasında olmalı.");
+        if (ad.Length < 2) throw new IsKuraliHatasi(Dil.T("Sezon adı girin. Ör: Bayram 2027"));
+        if (bitis < baslangic) throw new IsKuraliHatasi(Dil.T("Sezonun bitiş tarihi başlangıçtan önce olamaz."));
+        if (carpan < 0.5m || carpan > 3m) throw new IsKuraliHatasi(Dil.T("Sezon katsayısı 0,50 ile 3,00 arasında olmalı."));
 
         await using var db = new OtelDbContext();
         var cakisan = await db.SezonFiyatlari.FirstOrDefaultAsync(s => s.Baslangic <= bitis && s.Bitis >= baslangic);
         if (cakisan is not null)
-            throw new IsKuraliHatasi($"Bu tarihler \"{cakisan.Ad}\" sezonuyla çakışıyor " +
+            throw new IsKuraliHatasi(Dil.F("Bu tarihler \"{0}\" sezonuyla çakışıyor ", cakisan.Ad) +
                                      $"({cakisan.Baslangic:dd.MM.yyyy} – {cakisan.Bitis:dd.MM.yyyy}).");
 
         db.SezonFiyatlari.Add(new SezonFiyati
@@ -126,12 +126,12 @@ public class AyarServisi
         bool aktif = true, bool geriYukleme = false)
     {
         ad = ad.Trim();
-        if (ad.Length < 2) throw new IsKuraliHatasi("Hizmet adı girin. Ör: Tekne turu (yarım gün)");
-        if (fiyat < 0 || fiyat > 100_000) throw new IsKuraliHatasi("Hizmet fiyatı ₺0 ile ₺100.000 arasında olmalı.");
+        if (ad.Length < 2) throw new IsKuraliHatasi(Dil.T("Hizmet adı girin. Ör: Tekne turu (yarım gün)"));
+        if (fiyat < 0 || fiyat > 100_000) throw new IsKuraliHatasi(Dil.T("Hizmet fiyatı ₺0 ile ₺100.000 arasında olmalı."));
 
         await using var db = new OtelDbContext();
         if (await db.EkstraHizmetler.AnyAsync(e => e.Ad.ToLower() == ad.ToLower()))
-            throw new IsKuraliHatasi("Bu adla bir hizmet zaten var.");
+            throw new IsKuraliHatasi(Dil.T("Bu adla bir hizmet zaten var."));
 
         db.EkstraHizmetler.Add(new EkstraHizmet { Ad = ad, Kategori = kategori, Fiyat = fiyat, AktifMi = aktif });
         IslemGunlugu.Ekle(db, IslemTuru.Fiyat,
@@ -149,8 +149,8 @@ public class AyarServisi
         await using var db = new OtelDbContext();
         var e = await db.EkstraHizmetler.FirstAsync(x => x.Id == hizmetId);
         if (await db.RezervasyonEkstralari.AnyAsync(x => x.EkstraHizmetId == hizmetId))
-            throw new IsKuraliHatasi($"\"{e.Ad}\" daha önce satıldığı için geçmiş folyo ve faturalarda yer alıyor, silinemez. " +
-                                     "\"Satışta\" kutusunun işaretini kaldırıp kaydederek satıştan kaldırabilirsiniz.");
+            throw new IsKuraliHatasi(Dil.F("\"{0}\" daha önce satıldığı için geçmiş folyo ve faturalarda yer alıyor, silinemez. ", e.Ad) +
+                                     Dil.T("\"Satışta\" kutusunun işaretini kaldırıp kaydederek satıştan kaldırabilirsiniz."));
 
         db.EkstraHizmetler.Remove(e);
         IslemGunlugu.Ekle(db, IslemTuru.Fiyat, $"Ekstra hizmet silindi · {e.Ad}");

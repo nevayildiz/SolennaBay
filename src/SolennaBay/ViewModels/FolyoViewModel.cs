@@ -129,8 +129,8 @@ public partial class FolyoViewModel : ViewModelBase
             MisafirIletisim = string.Join(" · ", new[] { r.Misafir.Telefon, r.Misafir.Eposta }.Where(x => !string.IsNullOrEmpty(x)));
             Oda = $"Oda {r.Oda.OdaNo} · {r.Oda.OdaTipi.Ad}";
             Tarihler = $"{r.GirisTarihi.ToString("d MMM yyyy", Bicim.Tr)} – {r.CikisTarihi.ToString("d MMM yyyy", Bicim.Tr)}";
-            Kisi = r.Cocuk > 0 ? $"{r.Yetiskin} yetişkin, {r.Cocuk} çocuk" : $"{r.Yetiskin} yetişkin";
-            Kanal = r.Kanal == RezervasyonKanali.Online ? "Online" : "Resepsiyon";
+            Kisi = r.Cocuk > 0 ? Dil.F("{0} yetişkin, {1} çocuk", r.Yetiskin, r.Cocuk) : Dil.F("{0} yetişkin", r.Yetiskin);
+            Kanal = r.Kanal == RezervasyonKanali.Online ? Dil.T("Online") : Dil.T("Resepsiyon");
             Notlar = r.Notlar;
 
             // Konaklama tutarı: konaklayan misafir bugün çıkarsa sadece kalınan geceler ücretlendirilir
@@ -141,29 +141,29 @@ public partial class FolyoViewModel : ViewModelBase
             {
                 gece = bugun.DayNumber - r.GirisTarihi.DayNumber;
                 konaklama = r.GecelikFiyat * gece;
-                BilgiNotu = $"Planlanan çıkış {r.CikisTarihi.ToString("d MMM", Bicim.Tr)}. Bugün çıkış yapılırsa {gece} gece ücretlendirilir.";
+                BilgiNotu = Dil.F("Planlanan çıkış {0}. Bugün çıkış yapılırsa {1} gece ücretlendirilir.", r.CikisTarihi.ToString("d MMM", Bicim.Tr), gece);
             }
             else if (Konakliyor && r.CikisTarihi < bugun)
             {
-                BilgiNotu = "Çıkış tarihi geçti; misafirin çıkışı henüz yapılmadı.";
+                BilgiNotu = Dil.T("Çıkış tarihi geçti; misafirin çıkışı henüz yapılmadı.");
             }
             else if ((Onayli || Opsiyonlu) && r.GirisTarihi < bugun)
             {
-                BilgiNotu = "Giriş tarihi geçti; misafir henüz gelmedi (no-show olabilir).";
+                BilgiNotu = Dil.T("Giriş tarihi geçti; misafir henüz gelmedi (no-show olabilir).");
             }
 
             Kalemler.Clear();
-            Kalemler.Add(new FolyoKalemi($"Konaklama · {r.Oda.OdaTipi.KategoriAdi}", $"{gece} gece",
+            Kalemler.Add(new FolyoKalemi(Dil.F("Konaklama · {0}", Dil.T(r.Oda.OdaTipi.KategoriAdi)), Dil.Sayi(gece, "{0} gece", "{0} night"),
                 Bicim.TL0(r.GecelikFiyat), Bicim.TL0(konaklama)));
             // Hesap açıkken (fatura kesilmeden) yanlış eklenen hizmet silinebilir
             bool hesapAcik = r.Durum is RezervasyonDurumu.Konakliyor or RezervasyonDurumu.Onayli or RezervasyonDurumu.Opsiyonlu;
             foreach (var e in r.Ekstralar.OrderBy(x => x.Tarih))
             {
                 var ekstraId = e.Id;
-                var ad = e.EkstraHizmet.Ad;
+                var ad = Dil.T(e.EkstraHizmet.Ad);
                 IRelayCommand? sil = hesapAcik
                     ? new AsyncRelayCommand(() => IslemYapAsync(() => _servis.EkstraSilAsync(_rezervasyonId, ekstraId),
-                        $"{ad} hesaptan çıkarıldı."))
+                        Dil.F("{0} hesaptan çıkarıldı.", ad)))
                     : null;
                 Kalemler.Add(new FolyoKalemi(ad, e.Adet.ToString(), Bicim.TL0(e.BirimFiyat), Bicim.TL0(e.Tutar), sil));
             }
@@ -194,7 +194,7 @@ public partial class FolyoViewModel : ViewModelBase
 
             Odemeler.Clear();
             foreach (var o in r.Odemeler.OrderBy(x => x.Tarih))
-                Odemeler.Add(new OdemeKalemi(o.Tarih.ToLocalTime().ToString("dd.MM.yyyy"), o.Yontem.ToString(), Bicim.TL(o.Tutar)));
+                Odemeler.Add(new OdemeKalemi(o.Tarih.ToLocalTime().ToString("dd.MM.yyyy"), Dil.T(o.Yontem.ToString()), Bicim.TL(o.Tutar)));
             OdemeYok = Odemeler.Count == 0;
 
             CheckInYapilabilir = (Onayli || Opsiyonlu) && r.GirisTarihi <= bugun;
@@ -217,7 +217,7 @@ public partial class FolyoViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            HataMesaji = "Rezervasyon yüklenemedi: " + ex.Message;
+            HataMesaji = Dil.T("Rezervasyon yüklenemedi: ") + ex.Message;
         }
     }
 
@@ -240,7 +240,7 @@ public partial class FolyoViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            HataMesaji = "İşlem yapılamadı: " + ex.Message;
+            HataMesaji = Dil.T("İşlem yapılamadı: ") + ex.Message;
         }
         finally
         {
@@ -250,7 +250,7 @@ public partial class FolyoViewModel : ViewModelBase
 
     [RelayCommand]
     private Task CheckInAsync() =>
-        IslemYapAsync(() => _servis.CheckInAsync(_rezervasyonId), "Giriş yapıldı. Oda artık dolu görünüyor.");
+        IslemYapAsync(() => _servis.CheckInAsync(_rezervasyonId), Dil.T("Giriş yapıldı. Oda artık dolu görünüyor."));
 
     [RelayCommand]
     private Task EkstraEkleAsync()
@@ -259,7 +259,7 @@ public partial class FolyoViewModel : ViewModelBase
         var hizmet = SeciliHizmet;
         var adet = (int)(EkstraAdet ?? 1);
         return IslemYapAsync(() => _servis.EkstraEkleAsync(_rezervasyonId, hizmet.Id, adet),
-            $"{hizmet.Ad} hesaba eklendi.");
+            Dil.F("{0} hesaba eklendi.", Dil.T(hizmet.Ad)));
     }
 
     [RelayCommand]
@@ -268,7 +268,7 @@ public partial class FolyoViewModel : ViewModelBase
         var tutar = OdemeTutari ?? 0;
         var yontem = Bicim.OdemeYontemiCevir(OdemeYontemi);
         return IslemYapAsync(() => _servis.OdemeAlAsync(_rezervasyonId, tutar, yontem),
-            $"{Bicim.TL(tutar)} ödeme alındı.");
+            Dil.F("{0} ödeme alındı.", Bicim.TL(tutar)));
     }
 
     [RelayCommand]
@@ -278,7 +278,7 @@ public partial class FolyoViewModel : ViewModelBase
         return IslemYapAsync(async () =>
         {
             _faturaId = await _servis.CheckOutAsync(_rezervasyonId, yontem);
-        }, "Çıkış yapıldı, fatura kesildi ve oda temizliğe gönderildi.");
+        }, Dil.T("Çıkış yapıldı, fatura kesildi ve oda temizliğe gönderildi."));
     }
 
     [RelayCommand]
@@ -289,7 +289,7 @@ public partial class FolyoViewModel : ViewModelBase
 
     [RelayCommand]
     private Task IptalOnaylaAsync() =>
-        IslemYapAsync(() => _servis.IptalEtAsync(_rezervasyonId), "Rezervasyon iptal edildi.");
+        IslemYapAsync(() => _servis.IptalEtAsync(_rezervasyonId), Dil.T("Rezervasyon iptal edildi."));
 
     [RelayCommand]
     private async Task FaturaPdfAsync()
@@ -299,11 +299,11 @@ public partial class FolyoViewModel : ViewModelBase
         try
         {
             var yol = await FaturaPdfServisi.KaydetVeAcAsync(_faturaId.Value);
-            Mesaj = $"Fatura kaydedildi: {yol}";
+            Mesaj = Dil.F("Fatura kaydedildi: {0}", yol);
         }
         catch (Exception ex)
         {
-            HataMesaji = "PDF oluşturulamadı: " + ex.Message;
+            HataMesaji = Dil.T("PDF oluşturulamadı: ") + ex.Message;
         }
     }
 }

@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:SolennaBay.Ceviri"
              xmlns:vm="using:SolennaBay.ViewModels"
              xmlns:v="using:SolennaBay.Views"
              x:Class="SolennaBay.Views.GirisView"
@@ -27,9 +28,9 @@
                 <v:Logo DockPanel.Dock="Top" Boyut="44" Foreground="White" HorizontalAlignment="Left" />
                 <StackPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom" MaxWidth="440"
                             HorizontalAlignment="Left" Spacing="14">
-                    <TextBlock Text="Ege’nin en sıcak gün batımına hoş geldiniz." TextWrapping="Wrap"
+                    <TextBlock Text="{c:T 'Ege’nin en sıcak gün batımına hoş geldiniz.'}" TextWrapping="Wrap"
                                FontFamily="{DynamicResource BaslikFontu}" FontSize="42" Foreground="White" />
-                    <TextBlock Text="Rezervasyon, oda ve misafir yönetimi tek uygulamada. Yapay zeka asistanı Sole her zaman yanınızda."
+                    <TextBlock Text="{c:T 'Rezervasyon, oda ve misafir yönetimi tek uygulamada. Yapay zeka asistanı Sole her zaman yanınızda.'}"
                                TextWrapping="Wrap" FontSize="15" LineHeight="22" Foreground="#F3EBE3" />
                 </StackPanel>
             </DockPanel>
@@ -38,9 +39,9 @@
         <!-- ===== Sağ: giriş formu ===== -->
         <StackPanel Grid.Column="1" Width="380" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="18">
             <StackPanel Spacing="8">
-                <TextBlock Classes="baslik" Text="Hoş geldiniz" FontSize="34" />
+                <TextBlock Classes="baslik" Text="{c:T 'Hoş geldiniz'}" FontSize="34" />
                 <TextBlock Classes="soluk" FontSize="14" TextWrapping="Wrap"
-                           Text="Personel yönetim paneline, misafirler kendi rezervasyon ekranına yönlenir." />
+                           Text="{c:T 'Personel yönetim paneline, misafirler kendi rezervasyon ekranına yönlenir.'}" />
             </StackPanel>
 
             <!-- Ziyaretçi oda seçip rezervasyon yapmak istediyse -->
@@ -53,25 +54,25 @@
             <Border Background="{DynamicResource Kum}" CornerRadius="12" Padding="4">
                 <Grid ColumnDefinitions="*,6,*">
                     <Button Grid.Column="0" Classes="sekme" Classes.secili="{Binding PersonelSecili}"
-                            Content="Personel" Command="{Binding PersonelSecCommand}" />
+                            Content="{c:T 'Personel'}" Command="{Binding PersonelSecCommand}" />
                     <Button Grid.Column="2" Classes="sekme" Classes.secili="{Binding MisafirSecili}"
-                            Content="Misafir" Command="{Binding MisafirSecCommand}" />
+                            Content="{c:T 'Misafir'}" Command="{Binding MisafirSecCommand}" />
                 </Grid>
             </Border>
 
             <StackPanel Spacing="6">
-                <TextBlock Text="E-posta" FontSize="13" FontWeight="Medium" />
-                <TextBox Text="{Binding Eposta}" Watermark="ornek@solennabay.com" />
+                <TextBlock Text="{c:T 'E-posta'}" FontSize="13" FontWeight="Medium" />
+                <TextBox Text="{Binding Eposta}" Watermark="{c:T 'ornek@solennabay.com'}" />
             </StackPanel>
 
             <StackPanel Spacing="6">
-                <TextBlock Text="Şifre" FontSize="13" FontWeight="Medium" />
+                <TextBlock Text="{c:T 'Şifre'}" FontSize="13" FontWeight="Medium" />
                 <TextBox Text="{Binding Sifre}" PasswordChar="•" Watermark="••••••" />
             </StackPanel>
 
             <Grid ColumnDefinitions="*,Auto">
-                <CheckBox Content="Beni hatırla" IsChecked="True" FontSize="13" />
-                <Button Grid.Column="1" Classes="baglanti" Content="Şifremi unuttum"
+                <CheckBox Content="{c:T 'Beni hatırla'}" IsChecked="True" FontSize="13" />
+                <Button Grid.Column="1" Classes="baglanti" Content="{c:T 'Şifremi unuttum'}"
                         Command="{Binding SifremiUnuttumCommand}" />
             </Grid>
 
@@ -81,21 +82,24 @@
                 <TextBlock Text="{Binding HataMesaji}" Foreground="#8C3F21" FontSize="13" TextWrapping="Wrap" />
             </Border>
 
-            <Button Classes="birincil" Content="Giriş Yap" HorizontalAlignment="Stretch" MinHeight="48" FontSize="15"
+            <Button Classes="birincil" Content="{c:T 'Giriş Yap'}" HorizontalAlignment="Stretch" MinHeight="48" FontSize="15"
                     Command="{Binding GirisYapCommand}" IsDefault="True" />
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6" IsVisible="{Binding MisafirSecili}">
-                <TextBlock Classes="soluk" FontSize="13" Text="Hesabınız yok mu?" VerticalAlignment="Center" />
-                <Button Classes="ikincil" Content="Hesap oluşturun" MinHeight="34" Padding="14,0" FontSize="13"
+                <TextBlock Classes="soluk" FontSize="13" Text="{c:T 'Hesabınız yok mu?'}" VerticalAlignment="Center" />
+                <Button Classes="ikincil" Content="{c:T 'Hesap oluşturun'}" MinHeight="34" Padding="14,0" FontSize="13"
                         Command="{Binding KayitOlCommand}" />
             </StackPanel>
 
-            <Button Classes="baglanti" HorizontalAlignment="Center" Content="Giriş yapmadan odalara ve fiyatlara göz atın ›"
+            <Button Classes="baglanti" HorizontalAlignment="Center" Content="{c:T 'Giriş yapmadan odalara ve fiyatlara göz atın ›'}"
                     Command="{Binding ZiyaretciOlarakGezCommand}" />
 
             <TextBlock Classes="soluk" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
-                       Text="Demo hesaplar · şifre: 123456&#x0a;yonetici@ · neva.yildiz@ · ayten.koc@ (kat hiz.) · burcu.sahin@ (muhasebe) solennabay.com&#x0a;Misafir: deniz.kaya@mail.com"
+                       Text="{c:T 'Demo hesaplar · şifre: 123456&#x0a;yonetici@ · neva.yildiz@ · ayten.koc@ (kat hiz.) · burcu.sahin@ (muhasebe) solennabay.com&#x0a;Misafir: deniz.kaya@mail.com'}"
                        FontSize="11" LineHeight="18" />
         </StackPanel>
+
+        <!-- Dil seçici (Türkçe / English) -->
+        <v:DilSecici Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,24,28,0" />
     </Grid>
 </UserControl>

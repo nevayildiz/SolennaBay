@@ -184,7 +184,7 @@ public static class TahminServisi
     {
         var tumu = EgitimVerisi(veri, bugun);
         if (tumu.Count < 100)
-            throw new InvalidOperationException("Tahmin için yeterli geçmiş rezervasyon verisi yok.");
+            throw new InvalidOperationException(Dil.T("Tahmin için yeterli geçmiş rezervasyon verisi yok."));
 
         // 1) Doğruluk ölçümü: son 45 günü ayırıp önceki günlerle eğit, ayrılan günlerde test et
         var testBaslangici = bugun.AddDays(-45);

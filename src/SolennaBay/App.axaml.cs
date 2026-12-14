@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using SolennaBay.Services;
 using SolennaBay.ViewModels;
 using SolennaBay.Views;
 
@@ -12,6 +13,9 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
+        // Kayıtlı dili (Türkçe / İngilizce) yükle
+        Dil.Baslat();
+
         // Touchpad'le takvim/sayı kutusu kaydırılırken kontrolsüz ilerlemeyi engelle
         KaydirmaYavaslatici.Etkinlestir();
 

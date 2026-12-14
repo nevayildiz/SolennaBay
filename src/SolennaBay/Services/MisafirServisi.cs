@@ -28,21 +28,21 @@ public class MisafirServisi
         var eposta = k.Eposta.Trim().ToLowerInvariant();
 
         if (string.IsNullOrWhiteSpace(k.Ad) || string.IsNullOrWhiteSpace(k.Soyad))
-            throw new IsKuraliHatasi("Ad ve soyad zorunludur.");
+            throw new IsKuraliHatasi(Dil.T("Ad ve soyad zorunludur."));
         if (!eposta.Contains('@') || !eposta.Contains('.'))
-            throw new IsKuraliHatasi("Geçerli bir e-posta adresi girin.");
+            throw new IsKuraliHatasi(Dil.T("Geçerli bir e-posta adresi girin."));
         if (k.Sifre.Length < 6)
-            throw new IsKuraliHatasi("Şifre en az 6 karakter olmalı.");
+            throw new IsKuraliHatasi(Dil.T("Şifre en az 6 karakter olmalı."));
         if (k.TurkVatandasi && !Misafir.TcKimlikGecerliMi(k.TcKimlikNo?.Trim()))
-            throw new IsKuraliHatasi("T.C. kimlik numarası geçersiz.");
+            throw new IsKuraliHatasi(Dil.T("T.C. kimlik numarası geçersiz."));
         if (!k.TurkVatandasi && (string.IsNullOrWhiteSpace(k.PasaportNo) || string.IsNullOrWhiteSpace(k.Uyruk)))
-            throw new IsKuraliHatasi("Pasaport numarası ve uyruk zorunludur.");
+            throw new IsKuraliHatasi(Dil.T("Pasaport numarası ve uyruk zorunludur."));
 
         await using var db = new OtelDbContext();
         await using var islem = await db.Database.BeginTransactionAsync();
 
         if (await db.Kullanicilar.AnyAsync(x => x.Eposta == eposta))
-            throw new IsKuraliHatasi("Bu e-posta adresiyle zaten bir hesap var. Giriş yapmayı deneyin.");
+            throw new IsKuraliHatasi(Dil.T("Bu e-posta adresiyle zaten bir hesap var. Giriş yapmayı deneyin."));
 
         // Daha önce resepsiyondan kaydedilmiş bir misafirse aynı kaydı hesaba bağla (geçmiş konaklamaları görünsün)
         var tc = k.TcKimlikNo?.Trim();
@@ -52,7 +52,7 @@ public class MisafirServisi
             : await db.Misafirler.FirstOrDefaultAsync(m => m.PasaportNo == pasaport);
 
         if (misafir?.KullaniciId is not null)
-            throw new IsKuraliHatasi("Bu kimlik bilgisiyle zaten bir hesap açılmış. Giriş yapmayı deneyin.");
+            throw new IsKuraliHatasi(Dil.T("Bu kimlik bilgisiyle zaten bir hesap açılmış. Giriş yapmayı deneyin."));
 
         var kullanici = new Kullanici
         {
@@ -144,7 +144,7 @@ public class MisafirServisi
             .ToList();
 
         if (bosOdalar.Count == 0)
-            throw new IsKuraliHatasi("Üzgünüz, bu oda tipinde seçtiğiniz tarihlerde boş oda kalmadı.");
+            throw new IsKuraliHatasi(Dil.T("Üzgünüz, bu oda tipinde seçtiğiniz tarihlerde boş oda kalmadı."));
 
         foreach (var u in bosOdalar.Take(5))
         {
@@ -160,7 +160,7 @@ public class MisafirServisi
                 // Çakışma: sıradaki boş odayı dene
             }
         }
-        throw new IsKuraliHatasi("Oda ayrılamadı, lütfen tekrar deneyin.");
+        throw new IsKuraliHatasi(Dil.T("Oda ayrılamadı, lütfen tekrar deneyin."));
     }
 
     // ------------------------------------------------------------------ Rezervasyon işlemleri (sahiplik kontrollü)
@@ -170,7 +170,7 @@ public class MisafirServisi
         await using var db = new OtelDbContext();
         var r = await db.Rezervasyonlar.AsNoTracking().FirstOrDefaultAsync(x => x.Id == rezervasyonId);
         if (r is null || r.MisafirId != misafirId)
-            throw new IsKuraliHatasi("Bu rezervasyon size ait değil.");
+            throw new IsKuraliHatasi(Dil.T("Bu rezervasyon size ait değil."));
         return r;
     }
 
@@ -179,7 +179,7 @@ public class MisafirServisi
         var r = await SahipKontroluAsync(misafirId, rezervasyonId);
         int kalanGun = r.GirisTarihi.DayNumber - RezervasyonServisi.Bugun.DayNumber;
         if (kalanGun < UcretsizIptalGun)
-            throw new IsKuraliHatasi($"Girişe {UcretsizIptalGun} günden az kaldığı için online iptal yapılamıyor. Lütfen resepsiyonla iletişime geçin.");
+            throw new IsKuraliHatasi(Dil.F("Girişe {0} günden az kaldığı için online iptal yapılamıyor. Lütfen resepsiyonla iletişime geçin.", UcretsizIptalGun));
 
         await _rezervasyon.IptalEtAsync(rezervasyonId);
     }

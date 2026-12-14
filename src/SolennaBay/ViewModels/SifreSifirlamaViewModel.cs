@@ -42,7 +42,7 @@ public partial class SifreSifirlamaViewModel : ViewModelBase
         HataMesaji = null;
         if (YeniSifre != YeniSifreTekrar)
         {
-            HataMesaji = "Yeni şifreler birbiriyle aynı değil.";
+            HataMesaji = Dil.T("Yeni şifreler birbiriyle aynı değil.");
             return;
         }
 
@@ -58,11 +58,11 @@ public partial class SifreSifirlamaViewModel : ViewModelBase
         }
         catch (NpgsqlException)
         {
-            HataMesaji = "Veritabanına bağlanılamadı. PostgreSQL çalışıyor mu?";
+            HataMesaji = Dil.T("Veritabanına bağlanılamadı. PostgreSQL çalışıyor mu?");
         }
         catch (Exception ex)
         {
-            HataMesaji = "Beklenmeyen hata: " + ex.Message;
+            HataMesaji = Dil.T("Beklenmeyen hata: ") + ex.Message;
         }
     }
 

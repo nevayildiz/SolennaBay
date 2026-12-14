@@ -25,19 +25,20 @@ public partial class RezervasyonKarti : ObservableObject
         Tamamlandi = r.Durum == RezervasyonDurumu.Tamamlandi;
         Iptal = r.Durum == RezervasyonDurumu.Iptal;
 
-        Oda = $"{r.Oda.OdaTipi.Ad} · Oda {r.Oda.OdaNo}";
+        Oda = Dil.F("{0} · Oda {1}", Dil.T(r.Oda.OdaTipi.Ad), r.Oda.OdaNo);
         Tarihler = $"{r.GirisTarihi.ToString("d MMM yyyy", Bicim.Tr)} – {r.CikisTarihi.ToString("d MMM yyyy", Bicim.Tr)}";
-        Gece = $"{r.GeceSayisi} gece · {r.Yetiskin} yetişkin{(r.Cocuk > 0 ? $", {r.Cocuk} çocuk" : "")}";
+        Gece = Dil.Sayi(r.GeceSayisi, "{0} gece", "{0} night") + " · " + Dil.F("{0} yetişkin", r.Yetiskin) +
+               (r.Cocuk > 0 ? ", " + Dil.F("{0} çocuk", r.Cocuk) : "");
         Toplam = Bicim.TL0(r.ToplamTutar + r.EkstraToplami);
         Odenen = Bicim.TL0(r.OdenenTutar);
         var kalan = Math.Max(0, r.ToplamTutar + r.EkstraToplami - r.OdenenTutar);
         KalanTutar = kalan;
         Kalan = Bicim.TL0(kalan);
-        Ekstralar = r.Ekstralar.Count == 0 ? "" : "Eklenen hizmetler: " + string.Join(", ", r.Ekstralar.Select(e => e.EkstraHizmet.Ad));
+        Ekstralar = r.Ekstralar.Count == 0 ? "" : Dil.T("Eklenen hizmetler: ") + string.Join(", ", r.Ekstralar.Select(e => Dil.T(e.EkstraHizmet.Ad)));
 
-        GeriSayim = Konakliyor ? "Konaklamanız sürüyor, iyi tatiller!"
-                  : aktif && kalanGun > 0 ? $"Girişinize {kalanGun} gün"
-                  : aktif && kalanGun <= 0 ? "Giriş günü geldi"
+        GeriSayim = Konakliyor ? Dil.T("Konaklamanız sürüyor, iyi tatiller!")
+                  : aktif && kalanGun > 0 ? Dil.F("Girişinize {0} gün", kalanGun)
+                  : aktif && kalanGun <= 0 ? Dil.T("Giriş günü geldi")
                   : "";
 
         IptalEdilebilir = aktif && kalanGun >= MisafirServisi.UcretsizIptalGun;
@@ -89,16 +90,16 @@ public class HizmetKarti
     public HizmetKarti(EkstraHizmet h, Func<HizmetKarti, Task> ekle)
     {
         Hizmet = h;
-        Ad = h.Ad;
+        Ad = Dil.T(h.Ad);
         Fiyat = Bicim.TL0(h.Fiyat);
         Aciklama = h.Kategori switch
         {
-            EkstraKategori.Transfer => "Milas-Bodrum Havalimanı'ndan özel araçla karşılama",
-            EkstraKategori.Spa => "Ege masajı, hamam ve sauna keyfi",
-            EkstraKategori.Restoran => "İskelede gün batımı eşliğinde",
-            EkstraKategori.GecCikis => "Odanızı 16:00'ya kadar kullanın",
-            EkstraKategori.Minibar => "Odanıza içecek ve atıştırmalık",
-            _ => "Bodrum koylarında keyifli bir gün"
+            EkstraKategori.Transfer => Dil.T("Milas-Bodrum Havalimanı'ndan özel araçla karşılama"),
+            EkstraKategori.Spa => Dil.T("Ege masajı, hamam ve sauna keyfi"),
+            EkstraKategori.Restoran => Dil.T("İskelede gün batımı eşliğinde"),
+            EkstraKategori.GecCikis => Dil.T("Odanızı 16:00'ya kadar kullanın"),
+            EkstraKategori.Minibar => Dil.T("Odanıza içecek ve atıştırmalık"),
+            _ => Dil.T("Bodrum koylarında keyifli bir gün")
         };
         EkleCommand = new AsyncRelayCommand(() => ekle(this));
     }
@@ -132,8 +133,8 @@ public partial class RezervasyonlarimViewModel : ViewModelBase
 
     public bool GecmisSecili => !YaklasanSecili;
 
-    [ObservableProperty] private string _yaklasanBaslik = "Yaklaşan";
-    [ObservableProperty] private string _gecmisBaslik = "Geçmiş";
+    [ObservableProperty] private string _yaklasanBaslik = Dil.T("Yaklaşan");
+    [ObservableProperty] private string _gecmisBaslik = Dil.T("Geçmiş");
     [ObservableProperty] private bool _bos;
     [ObservableProperty] private string? _mesaj;
     [ObservableProperty] private string? _hataMesaji;
@@ -152,8 +153,8 @@ public partial class RezervasyonlarimViewModel : ViewModelBase
             bool YaklasanMi(Rezervasyon r) => r.CikisTarihi >= bugun &&
                 r.Durum is RezervasyonDurumu.Onayli or RezervasyonDurumu.Opsiyonlu or RezervasyonDurumu.Konakliyor;
 
-            YaklasanBaslik = $"Yaklaşan ({_tumu.Count(YaklasanMi)})";
-            GecmisBaslik = $"Geçmiş ({_tumu.Count(r => !YaklasanMi(r))})";
+            YaklasanBaslik = Dil.F("Yaklaşan ({0})", _tumu.Count(YaklasanMi));
+            GecmisBaslik = Dil.F("Geçmiş ({0})", _tumu.Count(r => !YaklasanMi(r)));
 
             var liste = YaklasanSecili
                 ? _tumu.Where(YaklasanMi).OrderBy(r => r.GirisTarihi)
@@ -176,7 +177,7 @@ public partial class RezervasyonlarimViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            HataMesaji = "Rezervasyonlar yüklenemedi: " + ex.Message;
+            HataMesaji = Dil.T("Rezervasyonlar yüklenemedi: ") + ex.Message;
         }
     }
 
@@ -197,17 +198,17 @@ public partial class RezervasyonlarimViewModel : ViewModelBase
             await YukleAsync();
         }
         catch (IsKuraliHatasi ex) { HataMesaji = ex.Message; }
-        catch (Exception ex) { HataMesaji = "İşlem yapılamadı: " + ex.Message; }
+        catch (Exception ex) { HataMesaji = Dil.T("İşlem yapılamadı: ") + ex.Message; }
     }
 
     public Task IptalEtAsync(RezervasyonKarti k) =>
-        IslemAsync(() => _servis.IptalEtAsync(_nav.MisafirId, k.Id), $"{k.RezervasyonNo} iptal edildi. Ön ödemeniz 3-5 iş günü içinde iade edilir.");
+        IslemAsync(() => _servis.IptalEtAsync(_nav.MisafirId, k.Id), Dil.F("{0} iptal edildi. Ön ödemeniz 3-5 iş günü içinde iade edilir.", k.RezervasyonNo));
 
     public Task CheckInAsync(RezervasyonKarti k) =>
-        IslemAsync(() => _servis.OnlineCheckInAsync(_nav.MisafirId, k.Id), "Online check-in tamamlandı! Resepsiyondan oda kartınızı alabilirsiniz.");
+        IslemAsync(() => _servis.OnlineCheckInAsync(_nav.MisafirId, k.Id), Dil.T("Online check-in tamamlandı! Resepsiyondan oda kartınızı alabilirsiniz."));
 
     public Task KalaniOdeAsync(RezervasyonKarti k) =>
-        IslemAsync(() => _servis.OnlineOdemeAsync(_nav.MisafirId, k.Id, k.KalanTutar), $"{k.Kalan} online ödeme alındı. Teşekkür ederiz!");
+        IslemAsync(() => _servis.OnlineOdemeAsync(_nav.MisafirId, k.Id, k.KalanTutar), Dil.F("{0} online ödeme alındı. Teşekkür ederiz!", k.Kalan));
 
     public async Task FaturaAcAsync(RezervasyonKarti k)
     {
@@ -216,19 +217,19 @@ public partial class RezervasyonlarimViewModel : ViewModelBase
         try
         {
             var yol = await FaturaPdfServisi.KaydetVeAcAsync(k.FaturaId.Value);
-            Mesaj = $"Fatura kaydedildi: {yol}";
+            Mesaj = Dil.F("Fatura kaydedildi: {0}", yol);
         }
-        catch (Exception ex) { HataMesaji = "PDF oluşturulamadı: " + ex.Message; }
+        catch (Exception ex) { HataMesaji = Dil.T("PDF oluşturulamadı: ") + ex.Message; }
     }
 
     private Task HizmetEkleAsync(HizmetKarti h)
     {
         if (_hizmetRezervasyonId is not int id)
         {
-            HataMesaji = "Hizmet eklemek için önce bir rezervasyon yapmalısınız.";
+            HataMesaji = Dil.T("Hizmet eklemek için önce bir rezervasyon yapmalısınız.");
             return Task.CompletedTask;
         }
         return IslemAsync(() => _servis.EkstraTalepEtAsync(_nav.MisafirId, id, h.Hizmet.Id, 1),
-            $"{h.Ad} konaklamanıza eklendi ({h.Fiyat}). Ücreti çıkışta hesabınıza yansır.");
+            Dil.F("{0} konaklamanıza eklendi ({1}). Ücreti çıkışta hesabınıza yansır.", h.Ad, h.Fiyat));
     }
 }
