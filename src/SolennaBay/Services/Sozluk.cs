@@ -839,5 +839,8 @@ public static partial class Dil
         ["Online misafir"] = "Online guest",
         ["Sistem"] = "System",
         ["Gösterge Paneli"] = "Dashboard",
+        ["{0}. kat"] = "floor {0}",
+        ["{0} oda · {1} kat"] = "{0} rooms · {1} floors",
+        ["{0:0.0} gece"] = "{0:0.0} nights",
     };
 }

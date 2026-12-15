@@ -80,6 +80,7 @@ public static partial class Dil
         if (string.IsNullOrEmpty(turkce)) return turkce ?? string.Empty;
         if (!Ingilizce) return turkce;
         if (Sozluk.TryGetValue(turkce, out var en)) return en;
+        if (KayitSozlugu.TryGetValue(turkce, out en)) return en;
         // Kesme işareti farkı (' ile ’) yüzünden kaçmasın
         var alternatif = turkce.Contains('\'') ? turkce.Replace('\'', '’') : turkce.Replace('’', '\'');
         return Sozluk.TryGetValue(alternatif, out en) ? en : turkce;

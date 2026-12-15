@@ -134,7 +134,7 @@ public class GecmisGorunumu
             ? Dil.T(g.KisiAlt[..^" · ayrıldı".Length]) + Dil.T(" · ayrıldı")
             : Dil.T(g.KisiAlt);
         IslemAdi = Dil.T(IslemKaydi.IslemAdiGetir(g.Islem));
-        Aciklama = g.Aciklama;
+        Aciklama = Dil.Kayit(g.Aciklama);
         Rezervasyon = g.Islem is IslemTuru.Rezervasyon;
         Giris = g.Islem is IslemTuru.CheckIn;
         Cikis = g.Islem is IslemTuru.CheckOut;

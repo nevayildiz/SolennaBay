@@ -192,7 +192,7 @@ public partial class RaporlarViewModel : ViewModelBase
             RezervasyonSayisi = r.RezervasyonSayisi.ToString("N0", Bicim.Tr);
             IptalOrani = r.RezervasyonSayisi > 0 ? Dil.Yuzde(Math.Round(100.0 * r.IptalSayisi / r.RezervasyonSayisi, 1)) : "—";
             OnlineOrani = Dil.Yuzde(Math.Round(r.OnlineOran * 100));
-            OrtalamaGece = r.OrtalamaGece.ToString("0.0", Bicim.Tr) + " gece";
+            OrtalamaGece = Dil.F("{0} gece", r.OrtalamaGece.ToString("0.0", Bicim.Tr));
 
             var enYuksek = r.SonOnIkiAy.Count > 0 ? r.SonOnIkiAy.Max(a => a.Gelir) : 0;
             Aylar.Clear();

@@ -31,7 +31,8 @@ public partial class MisafirRezervasyonViewModel : ViewModelBase
         int gece = cikis.DayNumber - giris.DayNumber;
         OdaTipiAdi = Dil.T(tip.Ad);
         TarihMetni = $"{giris.ToString("d MMMM yyyy, dddd", Bicim.Tr)} – {cikis.ToString("d MMMM yyyy, dddd", Bicim.Tr)}";
-        GeceMetni = $"{gece} gece · {(cocuk > 0 ? $"{yetiskin} yetişkin, {cocuk} çocuk" : $"{yetiskin} yetişkin")}";
+        GeceMetni = Dil.Sayi(gece, "{0} gece", "{0} night") + " · " +
+                    (cocuk > 0 ? Dil.F("{0} yetişkin, {1} çocuk", yetiskin, cocuk) : Dil.F("{0} yetişkin", yetiskin));
         ToplamMetni = Bicim.TL0(toplam);
         GecelikMetni = Dil.F("Gecelik ortalama {0}", Bicim.TL0(Math.Round(toplam / gece)));
         OnOdemeTutari = Math.Round(toplam * OnOdemeOrani / 10m) * 10m;

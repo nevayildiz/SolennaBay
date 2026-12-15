@@ -19,7 +19,7 @@ public partial class OdaSecenegi : ObservableObject
     public Oda Oda { get; }
     public UygunTipKarti Kart { get; }
     public string OdaNo => Oda.OdaNo;
-    public string KatBilgisi => $"{Oda.Kat}. kat";
+    public string KatBilgisi => Dil.F("{0}. kat", Oda.Kat);
 
     [ObservableProperty] private bool _secili;
 
@@ -323,7 +323,7 @@ public partial class YeniRezervasyonViewModel : ViewModelBase
         int gece = Cikis.DayNumber - Giris.DayNumber;
         OzetMisafir = SeciliMisafir.AdSoyad + (SeciliMisafir.VipMi ? "  ★ VIP" : "");
         OzetOda = $"Oda {SeciliOda.OdaNo} · {kart.TipAdi}";
-        OzetTarih = $"{Giris.ToString("d MMMM yyyy", Bicim.Tr)} – {Cikis.ToString("d MMMM yyyy", Bicim.Tr)} ({gece} gece)";
+        OzetTarih = $"{Giris.ToString("d MMMM yyyy", Bicim.Tr)} – {Cikis.ToString("d MMMM yyyy", Bicim.Tr)} (" + Dil.Sayi(gece, "{0} gece", "{0} night") + ")";
         OzetKisi = KisiMetni();
         OzetTutar = kart.ToplamMetni;
         OzetGecelik = kart.GecelikMetni;

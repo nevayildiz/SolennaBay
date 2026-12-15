@@ -47,7 +47,7 @@ public class GirisSatiri
         Vip = r.Misafir.VipMi;
         OdaNo = r.Oda.OdaNo;
         OdaTipi = Dil.T(r.Oda.OdaTipi.Ad);
-        Gece = r.GeceSayisi + " gece";
+        Gece = Dil.Sayi(r.GeceSayisi, "{0} gece", "{0} night");
         GirisYapti = r.Durum is RezervasyonDurumu.Konakliyor or RezervasyonDurumu.Tamamlandi;
         DurumMetni = GirisYapti ? Dil.T("Giriş yaptı") : r.Oda.Durum == OdaDurumu.Temizlikte ? Dil.T("Oda temizleniyor") : Dil.T("Bekleniyor");
     }

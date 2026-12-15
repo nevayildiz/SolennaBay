@@ -116,7 +116,7 @@ Giriş ekranındaki **"Giriş yapmadan odalara ve fiyatlara göz atın"** bağla
 - Tüm ekranlar, hata mesajları, tarih ve sayı biçimleri, oda / hizmet adları, fatura ve rapor PDF'leri seçilen dile göre gösterilir
 - Sole, uygulama İngilizceyken İngilizce yanıt verir
 - Altyapı: `Services/Dil.cs` (dil seçimi, kültür), `Services/Sozluk.cs` (Türkçe → İngilizce sözlük), AXAML'de `{c:T 'Metin'}` işaretleme uzantısı
-- İşlem geçmişine yazılan kayıtlar ve misafir notları girildikleri dilde (Türkçe) kalır
+- İşlem geçmişi kayıtları veritabanında Türkçe saklanır, İngilizce ekranda gösterilirken çevrilir (`Services/DilKayit.cs`); misafir notları yazıldıkları dilde kalır
 
 ## Yapay zeka
 

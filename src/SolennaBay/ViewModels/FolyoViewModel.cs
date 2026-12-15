@@ -100,7 +100,7 @@ public partial class FolyoViewModel : ViewModelBase
             {
                 // Açıklamadaki tekrar eden rezervasyon numarasını çıkar: "Giriş yapıldı · SB-2026-01234 · Oda 104" → "Giriş yapıldı · Oda 104"
                 var aciklama = k.Aciklama.Replace($" · {RezervasyonNo}", "");
-                Gecmis.Add(new GecmisKalemi(k.Zaman.ToLocalTime().ToString("dd.MM.yyyy HH:mm"), k.Kisi, aciklama));
+                Gecmis.Add(new GecmisKalemi(k.Zaman.ToLocalTime().ToString("dd.MM.yyyy HH:mm"), Dil.T(k.Kisi), Dil.Kayit(aciklama)));
             }
             GecmisVar = Gecmis.Count > 0;
         }

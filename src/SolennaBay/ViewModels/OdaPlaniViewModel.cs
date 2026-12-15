@@ -105,7 +105,7 @@ public class OdaDetayi
 
         if (k.Siradaki is { } s)
         {
-            Siradaki = $"{s.GirisTarihi.ToString("d MMM", Tr)} · {s.Misafir.AdSoyad} · {s.GeceSayisi} gece";
+            Siradaki = $"{s.GirisTarihi.ToString("d MMM", Tr)} · {s.Misafir.AdSoyad} · " + Dil.Sayi(s.GeceSayisi, "{0} gece", "{0} night");
         }
     }
 
@@ -186,7 +186,7 @@ public partial class OdaPlaniViewModel : ViewModelBase
             DoluSayisi = _tumOdalar.Count(k => k.Dolu);
             TemizlikSayisi = _tumOdalar.Count(k => k.Temizlikte);
             ArizaSayisi = _tumOdalar.Count(k => k.Arizali);
-            Ozet = $"{_tumOdalar.Count} oda · {_tumOdalar.Select(k => k.Oda.Kat).Distinct().Count()} kat";
+            Ozet = Dil.F("{0} oda · {1} kat", _tumOdalar.Count, _tumOdalar.Select(k => k.Oda.Kat).Distinct().Count());
 
             KatlariOlustur();
 

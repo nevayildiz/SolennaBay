@@ -109,7 +109,7 @@ public static class RaporPdfServisi
                     txt.Span(Dil.T("   ·   Online pay: ")).FontColor(Soluk);
                     txt.Span(Dil.Yuzde(Math.Round(r.OnlineOran * 100))).Bold();
                     txt.Span(Dil.T("   ·   Ortalama konaklama: ")).FontColor(Soluk);
-                    txt.Span($"{r.OrtalamaGece:0.0} gece").Bold();
+                    txt.Span(Dil.F("{0:0.0} gece", r.OrtalamaGece)).Bold();
                 });
 
                 // Kırılımlar (iki sütun)

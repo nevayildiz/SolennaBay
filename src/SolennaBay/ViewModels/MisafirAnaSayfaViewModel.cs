@@ -103,7 +103,7 @@ public partial class MisafirAnaSayfaViewModel : ViewModelBase
             int kalan = r.GirisTarihi.DayNumber - RezervasyonServisi.Bugun.DayNumber;
             RezervasyonNo = r.RezervasyonNo;
             KalanGun = kalan > 0 ? Dil.F("{0} gün", kalan) : Dil.T("Konaklamanız sürüyor");
-            Tarihler = $"{r.GirisTarihi.ToString("d MMM yyyy", Bicim.Tr)} – {r.CikisTarihi.ToString("d MMM yyyy", Bicim.Tr)} · {r.GeceSayisi} gece";
+            Tarihler = $"{r.GirisTarihi.ToString("d MMM yyyy", Bicim.Tr)} – {r.CikisTarihi.ToString("d MMM yyyy", Bicim.Tr)} · " + Dil.Sayi(r.GeceSayisi, "{0} gece", "{0} night");
             OdaBilgisi = Dil.F("{0} · Oda {1}", Dil.T(r.Oda.OdaTipi.Ad), r.Oda.OdaNo);
             Toplam = Bicim.TL0(r.ToplamTutar);
             OdemeDurumu = r.OdenenTutar >= r.ToplamTutar ? Dil.T("Ödendi") : Dil.F("{0} ön ödeme alındı", Bicim.TL0(r.OdenenTutar));

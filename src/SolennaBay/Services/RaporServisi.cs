@@ -135,7 +135,7 @@ public class RaporServisi
         var kanallar = gecerli
             .GroupBy(r => r.Kanal == RezervasyonKanali.Online ? "Online (web sitesi)" : "Resepsiyon / telefon")
             .Select(g => new KirilimSatiri(g.Key, g.Sum(r => r.ToplamTutar), (double)g.Count() / Math.Max(1, gecerli.Count),
-                $"{g.Count()} rezervasyon"))
+                Dil.F("{0} rezervasyon", g.Count())))
             .OrderByDescending(k => k.Deger).ToList();
 
         var uyrukGruplari = gecerli.GroupBy(r => r.Uyruk).OrderByDescending(g => g.Count()).ToList();
