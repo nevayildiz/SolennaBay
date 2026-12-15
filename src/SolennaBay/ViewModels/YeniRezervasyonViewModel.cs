@@ -322,7 +322,7 @@ public partial class YeniRezervasyonViewModel : ViewModelBase
         var kart = SeciliOda.Kart;
         int gece = Cikis.DayNumber - Giris.DayNumber;
         OzetMisafir = SeciliMisafir.AdSoyad + (SeciliMisafir.VipMi ? "  ★ VIP" : "");
-        OzetOda = $"Oda {SeciliOda.OdaNo} · {kart.TipAdi}";
+        OzetOda = Dil.F("Oda {0}", SeciliOda.OdaNo) + " · " + kart.TipAdi;
         OzetTarih = $"{Giris.ToString("d MMMM yyyy", Bicim.Tr)} – {Cikis.ToString("d MMMM yyyy", Bicim.Tr)} (" + Dil.Sayi(gece, "{0} gece", "{0} night") + ")";
         OzetKisi = KisiMetni();
         OzetTutar = kart.ToplamMetni;

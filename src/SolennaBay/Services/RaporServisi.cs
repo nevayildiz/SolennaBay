@@ -148,7 +148,7 @@ public class RaporServisi
 
         var odaTipleri = tipKirilim
             .Select(t => new KirilimSatiri(t.Key, t.Value.Gelir, ozet.OdaGeliri > 0 ? (double)(t.Value.Gelir / ozet.OdaGeliri) : 0,
-                Dil.F("{0} gece · ADR {1}", t.Value.Gece, IslemGunlugu.TL(t.Value.Gece > 0 ? t.Value.Gelir / t.Value.Gece : 0))))
+                Dil.F("{0} gece · ADR {1}", t.Value.Gece, (t.Value.Gece > 0 ? t.Value.Gelir / t.Value.Gece : 0).ToString("C0", Dil.Kultur))))
             .OrderByDescending(k => k.Deger).ToList();
 
         var ekstraDonem = ekstraGunluk.Where(x => x.Gun >= bas && x.Gun < bit).ToList();

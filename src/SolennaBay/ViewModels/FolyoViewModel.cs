@@ -127,7 +127,7 @@ public partial class FolyoViewModel : ViewModelBase
 
             Misafir = r.Misafir.AdSoyad + (r.Misafir.VipMi ? "  ★ VIP" : "");
             MisafirIletisim = string.Join(" · ", new[] { r.Misafir.Telefon, r.Misafir.Eposta }.Where(x => !string.IsNullOrEmpty(x)));
-            Oda = $"Oda {r.Oda.OdaNo} · {r.Oda.OdaTipi.Ad}";
+            Oda = Dil.F("Oda {0}", r.Oda.OdaNo) + " · " + Dil.T(r.Oda.OdaTipi.Ad);
             Tarihler = $"{r.GirisTarihi.ToString("d MMM yyyy", Bicim.Tr)} – {r.CikisTarihi.ToString("d MMM yyyy", Bicim.Tr)}";
             Kisi = r.Cocuk > 0 ? Dil.F("{0} yetişkin, {1} çocuk", r.Yetiskin, r.Cocuk) : Dil.F("{0} yetişkin", r.Yetiskin);
             Kanal = r.Kanal == RezervasyonKanali.Online ? Dil.T("Online") : Dil.T("Resepsiyon");

@@ -75,7 +75,7 @@ public class OdaDetayi
     public OdaDetayi(OdaKutusu k)
     {
         var o = k.Oda;
-        Baslik = $"Oda {o.OdaNo}";
+        Baslik = Dil.F("Oda {0}", o.OdaNo);
         AltBaslik = Dil.F("{0} · {1} m² · {2}. kat", Dil.T(o.OdaTipi.Ad), o.OdaTipi.Metrekare, o.Kat);
         DurumMetni = k.Durum switch
         {
