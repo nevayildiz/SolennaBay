@@ -28,7 +28,7 @@ Nesne Tabanlı Programlama dersi dönem projesi.
 Kaynak kodu derlemeden denemek için [Releases](https://github.com/nevayildiz/SolennaBay/releases) sayfasındaki `SolennaBay-1.0.0-osx-arm64.dmg` dosyası indirilir (Intel Mac için `osx-x64`). Gerekli olan tek şey Docker Desktop'tır.
 
 1. `.dmg` açılır, **Solenna Bay** simgesi **Applications** klasörüne sürüklenir.
-2. **Veritabanı Kurulumu** klasörü Belgeler'e kopyalanır; içindeki `kurulum.command` sağ tık → **Aç** ile çalıştırılır. Betik bu bilgisayara özel bir veritabanı şifresi üretir, PostgreSQL'i Docker'da başlatır, örnek veriyi yükler ve ayar dosyasını `~/Library/Application Support/SolennaBay/appsettings.json` konumuna yazar.
+2. **Veritabanı Kurulumu** klasörü kullanıcının ana klasörüne (ev simgeli klasör) kopyalanır; içindeki `kurulum.command` sağ tık → **Aç** ile çalıştırılır. Betik bu bilgisayara özel bir veritabanı şifresi üretir, PostgreSQL'i Docker'da başlatır, örnek veriyi yükler ve ayar dosyasını `~/Library/Application Support/SolennaBay/appsettings.json` konumuna yazar.
 3. Uygulama ilk seferde sağ tık → **Aç** ile açılır (Apple geliştirici imzası olmadığı için macOS bunu bir kez ister).
 
 Paketi kaynaktan üretmek için (macOS'ta, .NET SDK kurulu):

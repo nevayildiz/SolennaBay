@@ -9,7 +9,8 @@ Gerekenler
    "Solenna Bay" simgesini yandaki "Applications" (Uygulamalar) klasörüne sürükleyin.
 
 2. Veritabanı klasörünü kopyalayın
-   "Veritabanı Kurulumu" klasörünü örneğin Belgeler klasörüne sürükleyin.
+   "Veritabanı Kurulumu" klasörünü Finder'da kenar çubuğundaki ev simgeli
+   kullanıcı klasörünüze sürükleyin (iCloud'a eşitlenen Belgeler/Masaüstü yerine).
    (Disk görüntüsü salt okunurdur; kurulum bu klasöre dosya yazar.)
 
 3. Veritabanını kurun
