@@ -26,8 +26,12 @@ DMG="$CIKTI/SolennaBay-$SURUM-$MIMARI.dmg"
 
 echo "==> 1/5 Derleniyor ($MIMARI, kendi içinde .NET çalışma ortamıyla)"
 rm -rf "$YAYIN" "$HAZIRLIK" "$DMG"
+# ML.NET'in derleme betiği Apple Silicon (arm64) hedefini reddeder; uygulamada
+# kullanılan SDCA regresyonu yönetilen (managed) kodla çalıştığından bu kontrol kapatılır.
+# Rider'dan çalıştırırken de uygulama zaten arm64 olarak çalışmaktadır.
 dotnet publish "$PROJE" -c Release -r "$MIMARI" --self-contained true \
-    -p:UseAppHost=true -p:DebugType=None -o "$YAYIN"
+    -p:UseAppHost=true -p:DebugType=None \
+    -p:EnableMLUnsupportedPlatformTargetCheck=false -o "$YAYIN"
 rm -f "$YAYIN/appsettings.json"
 
 echo "==> 2/5 Uygulama paketi (.app) hazırlanıyor"
