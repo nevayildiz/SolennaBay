@@ -843,5 +843,6 @@ public static partial class Dil
         ["{0} oda · {1} kat"] = "{0} rooms · {1} floors",
         ["{0:0.0} gece"] = "{0:0.0} nights",
         ["Oda {0}"] = "Room {0}",
+        ["appsettings.json bulunamadı. Gizli bilgiler (veritabanı şifresi, API anahtarı) içerdiği için bu dosya uygulamayla birlikte dağıtılmaz. appsettings.example.json dosyasını appsettings.json adıyla şu klasöre kopyalayıp kendi bilgilerinizi yazın, sonra uygulamayı yeniden başlatın: {0}"] = "appsettings.json was not found. Because it contains secrets (the database password and the API key), this file is not shipped with the app. Copy appsettings.example.json into the following folder as appsettings.json, fill in your own details, then restart the app: {0}",
     };
 }

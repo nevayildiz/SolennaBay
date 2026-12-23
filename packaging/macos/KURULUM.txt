@@ -1,0 +1,38 @@
+SOLENNA BAY HOTEL & SPA – KURULUM (macOS)
+=========================================
+
+Gerekenler
+- macOS 11 veya üzeri
+- Docker Desktop (veritabanı için): https://www.docker.com/products/docker-desktop/
+
+1. Uygulamayı kurun
+   "Solenna Bay" simgesini yandaki "Applications" (Uygulamalar) klasörüne sürükleyin.
+
+2. Veritabanı klasörünü kopyalayın
+   "Veritabanı Kurulumu" klasörünü örneğin Belgeler klasörüne sürükleyin.
+   (Disk görüntüsü salt okunurdur; kurulum bu klasöre dosya yazar.)
+
+3. Veritabanını kurun
+   Docker Desktop'ı açın. Kopyaladığınız klasördeki "kurulum.command" dosyasına
+   sağ tıklayıp "Aç"ı seçin. Betik veritabanını başlatır, örnek verileri yükler
+   ve uygulamanın ayar dosyasını yazar. İsterseniz Sole için Gemini API anahtarını
+   da sorar (boş bırakılabilir).
+
+4. Uygulamayı açın
+   İlk açılışta Uygulamalar klasöründe "Solenna Bay"e sağ tıklayıp "Aç"ı seçin.
+   Uygulama Apple'a kayıtlı bir geliştirici imzası taşımadığı için macOS bunu
+   ilk seferde ister; sonraki açılışlar normaldir.
+
+Demo hesaplar (şifre: 123456)
+- yonetici@solennabay.com (yönetici)
+- neva.yildiz@solennabay.com (ön büro)
+- ayten.koc@solennabay.com (kat hizmetleri)
+- burcu.sahin@solennabay.com (muhasebe)
+- Misafir: deniz.kaya@mail.com
+
+Sorun giderme
+- "Veritabanına bağlanılamadı": Docker Desktop açık mı? Terminal'de
+  "docker ps" komutunda solennabay-db görünmeli.
+- Ayar dosyası: ~/Library/Application Support/SolennaBay/appsettings.json
+  Gemini anahtarını sonradan buradaki "ApiAnahtari" alanına yazabilirsiniz.
+- Kaynak kod: https://github.com/nevayildiz/SolennaBay

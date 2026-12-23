@@ -23,7 +23,24 @@ Nesne Tabanlı Programlama dersi dönem projesi.
 
 > Hocanın izniyle Visual Studio / Windows Forms / DevExpress yerine, macOS'ta çalışan Rider ve Avalonia kullanıldı.
 
-## Kurulum ve çalıştırma
+## Hazır kurulum paketi (macOS .dmg)
+
+Kaynak kodu derlemeden denemek için [Releases](https://github.com/nevayildiz/SolennaBay/releases) sayfasındaki `SolennaBay-1.0.0-osx-arm64.dmg` dosyası indirilir (Intel Mac için `osx-x64`). Gerekli olan tek şey Docker Desktop'tır.
+
+1. `.dmg` açılır, **Solenna Bay** simgesi **Applications** klasörüne sürüklenir.
+2. **Veritabanı Kurulumu** klasörü Belgeler'e kopyalanır; içindeki `kurulum.command` sağ tık → **Aç** ile çalıştırılır. Betik bu bilgisayara özel bir veritabanı şifresi üretir, PostgreSQL'i Docker'da başlatır, örnek veriyi yükler ve ayar dosyasını `~/Library/Application Support/SolennaBay/appsettings.json` konumuna yazar.
+3. Uygulama ilk seferde sağ tık → **Aç** ile açılır (Apple geliştirici imzası olmadığı için macOS bunu bir kez ister).
+
+Paketi kaynaktan üretmek için (macOS'ta, .NET SDK kurulu):
+
+```bash
+./packaging/macos/build-dmg.sh            # Apple Silicon
+./packaging/macos/build-dmg.sh osx-x64    # Intel Mac
+```
+
+Çıktı `dist/` klasörüne yazılır. Gizli bilgiler (`appsettings.json`, `.env`) pakete konmaz; betik bunu ayrıca kontrol eder.
+
+## Kaynaktan kurulum ve çalıştırma
 
 ### 1. Veritabanı (Docker ile, önerilen)
 Projeye ait PostgreSQL konteyneri tek komutla kurulur; tablolar ve örnek veri otomatik yüklenir.
@@ -136,6 +153,7 @@ Giriş ekranındaki **"Giriş yapmadan odalara ve fiyatlara göz atın"** bağla
 ## Proje yapısı (katmanlı mimari)
 
 ```
+packaging/macos/               .dmg kurulum paketi: build-dmg.sh, kurulum.command, ikon
 docker-compose.yml             Projeye ait PostgreSQL konteyneri (ilk açılışta betikleri çalıştırır)
 database/
   01_sema.sql                  Tablolar, ilişkiler, kısıtlar

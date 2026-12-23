@@ -16,3 +16,7 @@ obj/
 appsettings.json
 appsettings.*.local.json
 .env
+
+# Kurulum paketi çıktıları (.dmg GitHub Releases sayfasına yüklenir)
+dist/
+*.dmg
